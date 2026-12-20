@@ -42,7 +42,7 @@ export function Faq() {
             <FaqItem key={f.question} question={f.question} answer={f.answer} />
           ))}
         </div>
-        <TextLink href="#" className="mt-6 inline-block py-2">
+        <TextLink href="#" className="mt-6 py-2">
           See all questions
         </TextLink>
       </Container>

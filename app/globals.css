@@ -106,7 +106,10 @@ h3 {
 }
 .faq[open] summary::after { transform: rotate(45deg); }
 
+/* Reduced motion: no looping animations, no smooth scroll, near-instant hover transitions.
+   Animations are removed rather than paused, so every illustration shows its finished frame. */
 @media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
   .marquee-row { animation: none; }
   html { scroll-behavior: auto; }
   .motif * { animation: none !important; }

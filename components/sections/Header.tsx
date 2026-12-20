@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { MobileMenu } from "@/components/ui/MobileMenu";
 
 const links = ["Services", "Industries", "Where we ship", "About", "Contact"];
 
@@ -12,7 +13,7 @@ export function Header() {
         <Link
           href="#"
           aria-label="FlyHigh Freight Services, home"
-          className="flex shrink-0 items-center font-display text-[26px] font-bold tracking-[-0.02em] text-navy"
+          className="flex min-h-11 shrink-0 items-center font-display text-[26px] font-bold tracking-[-0.02em] text-navy"
         >
           Fly<span className="text-tan">High</span>
         </Link>
@@ -29,9 +30,12 @@ export function Header() {
           ))}
         </nav>
 
-        <Button href="#" size="sm">
-          Get a quote
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button href="#" size="sm">
+            Get a quote
+          </Button>
+          <MobileMenu links={links} />
+        </div>
       </Container>
     </header>
   );

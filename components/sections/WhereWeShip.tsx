@@ -40,7 +40,7 @@ export function WhereWeShip() {
               </li>
             ))}
           </ul>
-          <TextLink href="#" className="mt-6 inline-block py-2">
+          <TextLink href="#" className="mt-6 py-2">
             See where we ship
           </TextLink>
         </div>

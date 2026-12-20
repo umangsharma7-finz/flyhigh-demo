@@ -12,7 +12,7 @@ export function TextLink({ href, children, className = "" }: TextLinkProps) {
   return (
     <Link
       href={href}
-      className={`font-semibold text-blue-deep underline decoration-[1.5px] underline-offset-[3px] hover:text-navy ${className}`}
+      className={`inline-flex min-h-11 items-center font-semibold text-blue-deep underline decoration-[1.5px] underline-offset-[3px] hover:text-navy ${className}`}
     >
       {children}
     </Link>

@@ -42,7 +42,7 @@ export function IndustryBlock({
             <ClientChip key={name} name={name} index={i} />
           ))}
         </ul>
-        <TextLink href="#" className="mt-6 inline-block py-2">
+        <TextLink href="#" className="mt-6 py-2">
           {linkText}
         </TextLink>
       </div>
@@ -72,7 +72,7 @@ export function AlsoShippedCard({ title, text, linkText, scene }: AlsoShippedCar
         </p>
         <h3 className="mt-3 text-2xl sm:text-3xl">{title}</h3>
         <p className="mt-3 text-soft">{text}</p>
-        <TextLink href="#" className="mt-4 inline-block py-2">
+        <TextLink href="#" className="mt-4 py-2">
           {linkText}
         </TextLink>
       </div>
