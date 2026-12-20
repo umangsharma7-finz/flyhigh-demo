@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type MobileMenuProps = {
-  links: string[];
+  links: { label: string; href: string }[];
 };
 
 /** Hamburger + dropdown menu, shown below the lg breakpoint (1024px). */
@@ -65,10 +65,10 @@ export function MobileMenu({ links }: MobileMenuProps) {
           aria-label="Menu"
           className="absolute top-[54px] right-0 w-[min(280px,calc(100vw-40px))] rounded-2xl border border-line bg-white p-2 shadow-xl"
         >
-          {links.map((label) => (
+          {links.map(({ label, href }) => (
             <Link
               key={label}
-              href="#"
+              href={href}
               onClick={close}
               className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium hover:bg-blue-wash"
             >

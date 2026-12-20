@@ -2,18 +2,24 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
+import { serviceHref, services } from "@/lib/services";
 
-const services = ["Air freight", "Sea freight", "Customs clearance", "Warehousing", "ATA Carnet", "Transport"];
+type FooterLink = { label: string; href: string };
+
+const serviceLinks: FooterLink[] = services.map((s) => ({ label: s.name, href: serviceHref(s.slug) }));
+
+// Pages that don't exist yet point to "#".
+const toHash = (labels: string[]): FooterLink[] => labels.map((label) => ({ label, href: "#" }));
 
 const columns = [
-  { title: "Services", links: services },
+  { title: "Services", links: serviceLinks },
   {
     title: "Industries",
-    links: ["Film and entertainment", "Engineering goods", "Chemicals and pharmaceuticals", "Auto parts", "Garments and merchandise"],
+    links: toHash(["Film and entertainment", "Engineering goods", "Chemicals and pharmaceuticals", "Auto parts", "Garments and merchandise"]),
   },
   {
     title: "Company",
-    links: ["About", "Where we ship", "Track a shipment", "Questions", "Glossary", "Contact"],
+    links: toHash(["About", "Where we ship", "Track a shipment", "Questions", "Glossary", "Contact"]),
   },
 ];
 
@@ -31,13 +37,13 @@ export function Footer() {
             Air, sea, customs, warehousing, carnets and transport, run by one team out of Sahar Cargo.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {services.map((s) => (
-              <li key={s}>
+            {serviceLinks.map(({ label, href }) => (
+              <li key={label}>
                 <Link
-                  href="#"
+                  href={href}
                   className="inline-flex min-h-11 items-center rounded-full border border-ink/25 bg-white px-4 text-[15px] font-semibold hover:border-ink"
                 >
-                  {s}
+                  {label}
                 </Link>
               </li>
             ))}
@@ -68,9 +74,9 @@ export function Footer() {
             <nav key={col.title} aria-label={col.title}>
               <Eyebrow className="text-white/60!">{col.title}</Eyebrow>
               <ul className="mt-3">
-                {col.links.map((label) => (
+                {col.links.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href="#" className="flex min-h-11 items-center text-white/85 hover:text-white">
+                    <Link href={href} className="flex min-h-11 items-center text-white/85 hover:text-white">
                       {label}
                     </Link>
                   </li>

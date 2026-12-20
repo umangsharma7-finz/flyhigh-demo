@@ -3,7 +3,13 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 
-const links = ["Services", "Industries", "Where we ship", "About", "Contact"];
+const links = [
+  { label: "Services", href: "/#services" },
+  { label: "Industries", href: "#" },
+  { label: "Where we ship", href: "#" },
+  { label: "About", href: "#" },
+  { label: "Contact", href: "#" },
+];
 
 export function Header() {
   return (
@@ -11,7 +17,7 @@ export function Header() {
       <Container className="flex h-[76px] items-center justify-between gap-4">
         {/* Logo placeholder: wordmark instead of the reference image */}
         <Link
-          href="#"
+          href="/"
           aria-label="FlyHigh Freight Services, home"
           className="flex min-h-11 shrink-0 items-center font-display text-[26px] font-bold tracking-[-0.02em] text-navy"
         >
@@ -19,10 +25,10 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {links.map((label) => (
+          {links.map(({ label, href }) => (
             <Link
               key={label}
-              href="#"
+              href={href}
               className="rounded-lg px-3 py-3 text-[15px] font-medium text-ink hover:bg-blue-wash"
             >
               {label}

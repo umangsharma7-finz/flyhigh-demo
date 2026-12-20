@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { cardClasses } from "@/components/ui/Card";
 
 type ServiceCardProps = {
   number: string;
@@ -19,7 +20,7 @@ export function ServiceCard({
   return (
     <Link
       href={href}
-      className="service-card flex flex-col rounded-2xl border border-line bg-white p-4 transition-[border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[3px] hover:border-blue hover:shadow-[0_14px_30px_-22px_#0c1b2e8c] sm:p-5"
+      className={`service-card ${cardClasses} flex flex-col p-4 sm:p-5`}
     >
       {illustration}
       <span className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">

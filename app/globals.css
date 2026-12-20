@@ -94,6 +94,21 @@ h3 {
 }
 @keyframes marquee { to { transform: translateX(-100%); } }
 
+/* Tick list ("What is covered"): an L-shaped border rotated into a tick. */
+.tick { list-style: none; padding: 0; }
+.tick li { position: relative; margin-top: 10px; padding-left: 28px; }
+.tick li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 2px;
+  width: 14px;
+  height: 8px;
+  border-left: 2.5px solid var(--color-blue);
+  border-bottom: 2.5px solid var(--color-blue);
+  transform: rotate(-45deg) translateY(-3px);
+}
+
 /* FAQ accordion: native <details>, "+" turns into "×" when open. */
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
