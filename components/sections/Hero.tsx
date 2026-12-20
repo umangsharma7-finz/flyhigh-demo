@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 
 const stats = [
   { value: "2017", label: "The year FlyHigh was formed" },
@@ -26,16 +27,17 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="#">Get a quote</Button>
-              <Button href="#" variant="secondary">
+              <Button href="#services" variant="secondary">
                 See the services
               </Button>
             </div>
           </div>
 
           {/* 3D port scene placeholder */}
-          <div className="relative flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-blue-wash lg:aspect-[5/4]">
-            <span className="font-mono text-xs text-soft">3D: port scene</span>
-          </div>
+          <ScenePlaceholder
+            label="3D: port scene"
+            className="aspect-[4/3] lg:aspect-[5/4]"
+          />
         </div>
 
         <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-4">

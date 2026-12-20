@@ -7,6 +7,7 @@
   --color-ink: #0c1b2e;
   --color-soft: #47566e;
   --color-line: #d8e0ea;
+  --color-blue: #0090dc;
   --color-blue-deep: #00629c;
   --color-blue-wash: #e4f2fb;
   --color-navy: #0f2742;
@@ -15,6 +16,11 @@
   --font-sans: var(--font-plex), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* clears the sticky header */
 }
 
 body {
@@ -32,4 +38,50 @@ h3 {
   letter-spacing: -0.02em;
   line-height: 1.08;
   text-wrap: balance;
+}
+
+/* Service illustrations: slow, subtle CSS loops. */
+.motif [class*="fh-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fh-bob { animation: fh-bob 3.4s ease-in-out infinite; }
+.fh-trail { animation: fh-trail 1.2s linear infinite; }
+.fh-clouds { animation: fh-clouds 14s linear infinite; transform-box: view-box; }
+.fh-wave { animation: fh-wave 2.4s linear infinite; transform-box: view-box; }
+.fh-wave-slow { animation: fh-wave 3.6s linear infinite reverse; transform-box: view-box; }
+.fh-stamp { animation: fh-stamp 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.fh-gate { animation: fh-gate 3.6s ease-in-out infinite; transform-origin: left center; }
+.fh-drop { animation: fh-drop 4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.fh-late { animation-delay: 1.8s; }
+.fh-roll { animation: fh-roll 0.6s ease-in-out infinite; }
+.fh-spin { animation: fh-spin 0.9s linear infinite; }
+
+/* Hovering a card speeds the main motion up a little. */
+.service-card:hover .fh-bob { animation-duration: 1.6s; }
+
+@keyframes fh-bob { 50% { transform: translateY(-3px) rotate(-1deg); } }
+@keyframes fh-trail { to { stroke-dashoffset: -26px; } }
+@keyframes fh-clouds { to { transform: translateX(-160px); } }
+@keyframes fh-wave { to { transform: translateX(40px); } }
+@keyframes fh-stamp {
+  0%, 25% { opacity: 0; transform: scale(0); }
+  38% { opacity: 1; transform: scale(1.18); }
+  46%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fh-gate {
+  0%, 40% { transform: rotate(0); }
+  55%, 85% { transform: rotate(-62deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes fh-drop {
+  0%, 20% { opacity: 0; transform: translateY(-30px); }
+  34%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fh-roll { 50% { transform: translateY(-1px); } }
+@keyframes fh-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motif * { animation: none !important; }
 }
