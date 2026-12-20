@@ -12,6 +12,7 @@
   --color-blue-wash: #e4f2fb;
   --color-navy: #0f2742;
   --color-tan: #bf9f62;
+  --color-tan-deep: #7a6130;
 
   --font-sans: var(--font-plex), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -81,7 +82,20 @@ h3 {
 @keyframes fh-roll { 50% { transform: translateY(-1px); } }
 @keyframes fh-spin { to { transform: rotate(1turn); } }
 
+/* Client marquee: two identical rows slide left by their own width, so the loop is seamless. */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.marquee-row {
+  animation: marquee 25s linear infinite;
+}
+.marquee:hover .marquee-row {
+  animation-play-state: paused;
+}
+@keyframes marquee { to { transform: translateX(-100%); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-row { animation: none; }
   html { scroll-behavior: auto; }
   .motif * { animation: none !important; }
 }
