@@ -94,6 +94,18 @@ h3 {
 }
 @keyframes marquee { to { transform: translateX(-100%); } }
 
+/* FAQ accordion: native <details>, "+" turns into "×" when open. */
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--color-blue-deep);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq[open] summary::after { transform: rotate(45deg); }
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-row { animation: none; }
   html { scroll-behavior: auto; }

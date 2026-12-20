@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "white" | "outline-light";
   size?: "md" | "sm";
   className?: string;
 };
@@ -15,6 +15,9 @@ const base =
 const variants = {
   primary: "border-transparent bg-blue-deep text-white hover:bg-navy",
   secondary: "border-ink bg-transparent text-ink hover:bg-ink hover:text-white",
+  // For dark (navy) backgrounds:
+  white: "border-transparent bg-white text-navy hover:bg-blue-wash",
+  "outline-light": "border-white/40 bg-transparent text-white hover:bg-white/10",
 };
 
 const sizes = {
