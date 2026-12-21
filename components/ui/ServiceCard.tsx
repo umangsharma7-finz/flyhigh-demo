@@ -23,7 +23,7 @@ export function ServiceCard({
       className={`service-card ${cardClasses} flex flex-col p-4 sm:p-5`}
     >
       {illustration}
-      <span className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+      <span className="mt-5 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
         {number}
       </span>
       <h3 className="mt-2 text-2xl">{title}</h3>

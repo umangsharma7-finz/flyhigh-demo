@@ -1,0 +1,43 @@
+import { AlsoShippedCard, IndustryBlock } from "@/components/ui/IndustryBlock";
+import { industries, industryHref } from "@/lib/industries";
+
+/**
+ * The three big industry blocks (scene side alternating) and the two "Also shipped"
+ * cards. Shared by the homepage and /industries; only the heading level differs.
+ */
+export function IndustryBlocks({ headingLevel }: { headingLevel: "h2" | "h3" }) {
+  const featured = industries.filter((i) => i.featured);
+  const alsoShipped = industries.filter((i) => !i.featured);
+
+  return (
+    <div className="grid gap-5">
+      {featured.map((industry, i) => (
+        <IndustryBlock
+          key={industry.slug}
+          label={`${String(i + 1).padStart(2, "0")} · ${industry.clients.length} clients`}
+          title={industry.name}
+          text={industry.summary}
+          clients={industry.clients}
+          href={industryHref(industry.slug)}
+          linkText={industry.linkText}
+          scene={industry.scene}
+          headingLevel={headingLevel}
+          sceneRight={i % 2 === 1}
+        />
+      ))}
+      <div className="grid gap-5 md:grid-cols-2">
+        {alsoShipped.map((industry) => (
+          <AlsoShippedCard
+            key={industry.slug}
+            title={industry.name}
+            text={industry.summary}
+            href={industryHref(industry.slug)}
+            linkText={industry.linkText}
+            scene={industry.scene}
+            headingLevel={headingLevel}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

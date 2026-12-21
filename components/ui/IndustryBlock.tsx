@@ -2,13 +2,18 @@ import { ClientChip } from "@/components/ui/ClientChip";
 import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import { TextLink } from "@/components/ui/TextLink";
 
+/** Block titles are h3 on the homepage (under the section h2) and h2 on /industries. */
+type HeadingLevel = "h2" | "h3";
+
 type IndustryBlockProps = {
   label: string;
   title: string;
   text: string;
   clients: string[];
+  href: string;
   linkText: string;
   scene: string;
+  headingLevel?: HeadingLevel;
   /** Put the 3D scene on the right (desktop only). */
   sceneRight?: boolean;
 };
@@ -18,8 +23,10 @@ export function IndustryBlock({
   title,
   text,
   clients,
+  href,
   linkText,
   scene,
+  headingLevel: Heading = "h3",
   sceneRight = false,
 }: IndustryBlockProps) {
   return (
@@ -32,17 +39,17 @@ export function IndustryBlock({
         />
       </div>
       <div className="p-6 sm:p-9">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
           {label}
         </p>
-        <h3 className="mt-3 text-3xl sm:text-4xl">{title}</h3>
+        <Heading className="mt-3 text-3xl sm:text-4xl">{title}</Heading>
         <p className="mt-3 max-w-[52ch] text-soft">{text}</p>
         <ul className="mt-6 grid gap-2 sm:grid-cols-2">
           {clients.map((name, i) => (
             <ClientChip key={name} name={name} index={i} />
           ))}
         </ul>
-        <TextLink href="#" className="mt-6 py-2">
+        <TextLink href={href} className="mt-6 py-2">
           {linkText}
         </TextLink>
       </div>
@@ -53,12 +60,21 @@ export function IndustryBlock({
 type AlsoShippedCardProps = {
   title: string;
   text: string;
+  href: string;
   linkText: string;
   scene: string;
+  headingLevel?: HeadingLevel;
 };
 
 /** Smaller industry card under the three big blocks. */
-export function AlsoShippedCard({ title, text, linkText, scene }: AlsoShippedCardProps) {
+export function AlsoShippedCard({
+  title,
+  text,
+  href,
+  linkText,
+  scene,
+  headingLevel: Heading = "h3",
+}: AlsoShippedCardProps) {
   return (
     <article className="overflow-hidden rounded-[20px] border border-line bg-white">
       <ScenePlaceholder
@@ -67,12 +83,12 @@ export function AlsoShippedCard({ title, text, linkText, scene }: AlsoShippedCar
         className="aspect-[4/3] sm:aspect-[16/10]"
       />
       <div className="p-6 sm:p-8">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
           Also shipped
         </p>
-        <h3 className="mt-3 text-2xl sm:text-3xl">{title}</h3>
+        <Heading className="mt-3 text-2xl sm:text-3xl">{title}</Heading>
         <p className="mt-3 text-soft">{text}</p>
-        <TextLink href="#" className="mt-4 py-2">
+        <TextLink href={href} className="mt-4 py-2">
           {linkText}
         </TextLink>
       </div>

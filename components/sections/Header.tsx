@@ -5,7 +5,7 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 
 const links = [
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "#" },
+  { label: "Industries", href: "/industries" },
   { label: "Where we ship", href: "#" },
   { label: "About", href: "#" },
   { label: "Contact", href: "#" },

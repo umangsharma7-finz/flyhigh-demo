@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Cta } from "@/components/sections/Cta";
-import { HowItWorks } from "@/components/sections/service/HowItWorks";
+import { DetailSection } from "@/components/sections/DetailSection";
+import { LinkCardSection } from "@/components/sections/LinkCardSection";
+import { PageHeroSkeleton } from "@/components/sections/PageHero";
 import { OtherServices } from "@/components/sections/service/OtherServices";
-import { ServiceHero, ServiceHeroSkeleton } from "@/components/sections/service/ServiceHero";
+import { ServiceHero } from "@/components/sections/service/ServiceHero";
 import { WhatToSend } from "@/components/sections/service/WhatToSend";
-import { WhoUsesIt } from "@/components/sections/service/WhoUsesIt";
+import { TickList } from "@/components/ui/TickList";
+import { getIndustry, industryHref } from "@/lib/industries";
 import { getService, services } from "@/lib/services";
 
 export function generateStaticParams() {
@@ -38,7 +41,7 @@ export async function generateMetadata({
 export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
   return (
     <main id="main">
-      <Suspense fallback={<ServiceHeroSkeleton />}>
+      <Suspense fallback={<PageHeroSkeleton eyebrow="Service" />}>
         <ServiceContent params={params} />
       </Suspense>
       <Cta />
@@ -50,12 +53,21 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
   const service = getService((await params).slug);
   if (!service) notFound();
 
+  const usedBy = service.usedBy.map((slug) => getIndustry(slug)!);
+
   return (
     <>
       <ServiceHero service={service} />
-      <HowItWorks service={service} />
+      <DetailSection
+        title="How it works"
+        paragraphs={service.howItWorks}
+        aside={{ title: "What is covered", content: <TickList items={service.covered} className="mt-4" /> }}
+      />
       <WhatToSend items={service.sendUs} />
-      <WhoUsesIt usedBy={service.usedBy} />
+      <LinkCardSection
+        title="Who uses it"
+        items={usedBy.map((i) => ({ href: industryHref(i.slug), title: i.name, text: i.summary }))}
+      />
       <OtherServices current={service.slug} />
     </>
   );

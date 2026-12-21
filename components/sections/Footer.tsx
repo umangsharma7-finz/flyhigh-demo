@@ -2,21 +2,20 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
+import { industries, industryHref } from "@/lib/industries";
 import { serviceHref, services } from "@/lib/services";
 
 type FooterLink = { label: string; href: string };
 
 const serviceLinks: FooterLink[] = services.map((s) => ({ label: s.name, href: serviceHref(s.slug) }));
+const industryLinks: FooterLink[] = industries.map((i) => ({ label: i.name, href: industryHref(i.slug) }));
 
 // Pages that don't exist yet point to "#".
 const toHash = (labels: string[]): FooterLink[] => labels.map((label) => ({ label, href: "#" }));
 
 const columns = [
   { title: "Services", links: serviceLinks },
-  {
-    title: "Industries",
-    links: toHash(["Film and entertainment", "Engineering goods", "Chemicals and pharmaceuticals", "Auto parts", "Garments and merchandise"]),
-  },
+  { title: "Industries", links: industryLinks },
   {
     title: "Company",
     links: toHash(["About", "Where we ship", "Track a shipment", "Questions", "Glossary", "Contact"]),
@@ -33,10 +32,11 @@ export function Footer() {
           <h2 id="everything" className="mt-3 max-w-3xl text-3xl sm:text-5xl">
             One forwarder for the airport, the port and the road between
           </h2>
-          <p className="mt-5 max-w-[62ch] text-lg text-soft">
+          <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">
             Air, sea, customs, warehousing, carnets and transport, run by one team out of Sahar Cargo.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
+          {/* Mobile only: from md up the reference shows these as pins on its 3D scene. */}
+          <ul className="mt-6 flex flex-wrap gap-2 md:hidden">
             {serviceLinks.map(({ label, href }) => (
               <li key={label}>
                 <Link
@@ -49,7 +49,7 @@ export function Footer() {
             ))}
           </ul>
         </Container>
-        <div className="mx-auto mt-8 max-w-[1500px] px-2">
+        <div className="mx-auto max-w-[1500px] px-2">
           <ScenePlaceholder
             label="3D: footer scene"
             className="aspect-[3/2] sm:aspect-video lg:aspect-[16/7]"
@@ -76,7 +76,7 @@ export function Footer() {
               <ul className="mt-3">
                 {col.links.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className="flex min-h-11 items-center text-white/85 hover:text-white">
+                    <Link href={href} className="flex min-h-10 items-center text-white/85 hover:text-white">
                       {label}
                     </Link>
                   </li>

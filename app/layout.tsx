@@ -36,6 +36,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
     >
       <body>
+        {/* First focusable element on every page; hidden until it gets keyboard focus. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
         <Header />
         {children}
         <Footer />

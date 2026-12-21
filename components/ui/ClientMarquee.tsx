@@ -1,9 +1,14 @@
 type ClientMarqueeProps = {
   names: string[];
+  /**
+   * Seconds per loop. The reference runs its 22 names in 60s; the homepage list
+   * (9 names, from content.md) uses 25s to keep roughly the same speed.
+   */
+  duration?: number;
 };
 
 /** Endless sideways scroll of client names. The second row is a copy for the seamless loop. */
-export function ClientMarquee({ names }: ClientMarqueeProps) {
+export function ClientMarquee({ names, duration = 25 }: ClientMarqueeProps) {
   return (
     <div
       className="marquee flex overflow-hidden border-y border-line py-3.5"
@@ -14,6 +19,7 @@ export function ClientMarquee({ names }: ClientMarqueeProps) {
           key={String(isCopy)}
           aria-hidden={isCopy || undefined}
           className="marquee-row flex flex-none items-center"
+          style={{ animationDuration: `${duration}s` }}
         >
           {names.map((name) => (
             <li

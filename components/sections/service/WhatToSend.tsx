@@ -13,7 +13,7 @@ export function WhatToSend({ items }: { items: string[] }) {
           <ol className="mt-6 grid gap-4 sm:grid-cols-2">
             {items.map((item, i) => (
               <li key={item} className="flex gap-4 rounded-xl bg-white p-5">
-                <span className="pt-0.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+                <span className="pt-0.5 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>{item}</span>

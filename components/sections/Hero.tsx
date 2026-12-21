@@ -20,7 +20,7 @@ export function Hero() {
             <h1 className="mt-4 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
               Freight forwarding from Mumbai, door to door.
             </h1>
-            <p className="mt-6 max-w-[62ch] text-lg text-soft">
+            <p className="mt-6 max-w-[62ch] text-[1.125rem] text-soft">
               FlyHigh Freight Services moves export and import cargo by air and
               sea. One team picks it up, clears customs at both ends and
               delivers it.

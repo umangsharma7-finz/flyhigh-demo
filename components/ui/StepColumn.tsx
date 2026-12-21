@@ -7,7 +7,7 @@ type StepColumnProps = {
 export function StepColumn({ step, title, text }: StepColumnProps) {
   return (
     <li className="border-t-2 border-blue pt-3">
-      <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+      <span className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
         Step {step}
       </span>
       <p className="mt-1 font-display text-lg font-bold">{title}</p>

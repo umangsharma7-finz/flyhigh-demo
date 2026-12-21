@@ -2,38 +2,10 @@
  * The six services. Drives the homepage cards, the footer links and the
  * /services/[slug] pages. Page text is copied word for word from the reference
  * service pages; `summary` is the homepage card text from content.md.
+ * Industry data lives in lib/industries.ts.
  */
 
-export type IndustryKey =
-  | "film"
-  | "engineering"
-  | "chemicals"
-  | "auto"
-  | "garments";
-
-/** The short industry blurbs shown in "Who uses it" (same text as the homepage). */
-export const industries: Record<IndustryKey, { name: string; text: string }> = {
-  film: {
-    name: "Film and entertainment",
-    text: "Shoot equipment out of India and back, on an ATA Carnet.",
-  },
-  engineering: {
-    name: "Engineering goods",
-    text: "Machinery and industrial goods, imported and exported.",
-  },
-  chemicals: {
-    name: "Chemicals and pharmaceuticals",
-    text: "Regulated goods, with paperwork that has to be right first time.",
-  },
-  auto: {
-    name: "Auto parts",
-    text: "Parts and components for exporters and importers.",
-  },
-  garments: {
-    name: "Garments and merchandise",
-    text: "Seasonal goods that have to reach the shelf on a date.",
-  },
-};
+import type { IndustrySlug } from "@/lib/industries";
 
 export type Service = {
   slug: string;
@@ -47,7 +19,8 @@ export type Service = {
   howItWorks: string[];
   covered: string[];
   sendUs: string[];
-  usedBy: IndustryKey[];
+  /** Industries listed under "Who uses it". */
+  usedBy: IndustrySlug[];
 };
 
 export const services: Service[] = [
@@ -75,7 +48,7 @@ export const services: Service[] = [
       "Pickup address and the destination airport or door",
       "The date it has to arrive",
     ],
-    usedBy: ["film", "chemicals", "auto", "garments"],
+    usedBy: ["films-entertainment", "pharmaceuticals", "automotive", "apparel-textiles"],
   },
   {
     slug: "sea",
@@ -101,7 +74,7 @@ export const services: Service[] = [
       "Port of loading and port of discharge",
       "Whether you need pickup, delivery and clearance too",
     ],
-    usedBy: ["engineering", "auto", "garments"],
+    usedBy: ["engineering", "automotive", "apparel-textiles"],
   },
   {
     slug: "customs",
@@ -127,7 +100,7 @@ export const services: Service[] = [
       "Port or airport of arrival or departure",
       "Your import export code details",
     ],
-    usedBy: ["film", "engineering", "chemicals"],
+    usedBy: ["films-entertainment", "engineering", "pharmaceuticals"],
   },
   {
     slug: "warehouse",
@@ -153,7 +126,7 @@ export const services: Service[] = [
       "Any temperature or handling needs",
       "Where the goods come from and go next",
     ],
-    usedBy: ["chemicals", "garments"],
+    usedBy: ["pharmaceuticals", "apparel-textiles"],
   },
   {
     slug: "carnet",
@@ -179,7 +152,7 @@ export const services: Service[] = [
       "When it has to leave and when it returns",
       "Whether it travels by air or by sea",
     ],
-    usedBy: ["film"],
+    usedBy: ["films-entertainment"],
   },
   {
     slug: "road",
@@ -205,7 +178,7 @@ export const services: Service[] = [
       "When the cargo is ready",
       "Whether it connects to a flight or a sailing",
     ],
-    usedBy: ["engineering", "auto"],
+    usedBy: ["engineering", "automotive"],
   },
 ];
 

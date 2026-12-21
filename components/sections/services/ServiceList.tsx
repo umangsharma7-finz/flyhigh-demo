@@ -15,7 +15,7 @@ export function ServiceList() {
             href={serviceHref(s.slug)}
             className={`${cardClasses} grid gap-4 p-6 sm:p-8 md:grid-cols-[80px_1fr_1.4fr] md:items-start`}
           >
-            <span className="pt-1 font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep">
+            <span className="pt-1 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>

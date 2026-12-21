@@ -9,7 +9,7 @@ type EyebrowProps = {
 export function Eyebrow({ children, className = "" }: EyebrowProps) {
   return (
     <p
-      className={`font-mono text-xs font-medium uppercase tracking-[0.12em] text-blue-deep ${className}`}
+      className={`font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep ${className}`}
     >
       {children}
     </p>
