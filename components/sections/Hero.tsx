@@ -27,7 +27,7 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="#">Get a quote</Button>
-              <Button href="#services" variant="secondary">
+              <Button href="/services" variant="secondary">
                 See the services
               </Button>
             </div>

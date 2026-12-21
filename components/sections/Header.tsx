@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 
 const links = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Industries", href: "#" },
   { label: "Where we ship", href: "#" },
   { label: "About", href: "#" },
