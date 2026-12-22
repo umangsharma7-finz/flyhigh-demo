@@ -17,9 +17,11 @@ type PageHeroProps = {
    * industry pages have one button that keeps its own width (pass "").
    */
   actionsClassName?: string;
+  /** Size of the scene. Most pages use 4:3; /routes has a square globe. */
+  sceneClassName?: string;
 };
 
-/** Inner-page hero: breadcrumb, then text on the left and a 4:3 scene on the right. */
+/** Inner-page hero: breadcrumb, then text on the left and a scene (4:3 by default) on the right. */
 export function PageHero({
   breadcrumb,
   eyebrow,
@@ -28,6 +30,7 @@ export function PageHero({
   scene,
   actions,
   actionsClassName = "flex flex-col gap-3 sm:flex-row",
+  sceneClassName = "aspect-[4/3]",
 }: PageHeroProps) {
   return (
     <section className="pt-8">
@@ -40,7 +43,7 @@ export function PageHero({
             <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">{intro}</p>
             {actions && <div className={`mt-8 ${actionsClassName}`}>{actions}</div>}
           </div>
-          <ScenePlaceholder label={scene} className="aspect-[4/3]" />
+          <ScenePlaceholder label={scene} className={sceneClassName} />
         </div>
       </Container>
     </section>

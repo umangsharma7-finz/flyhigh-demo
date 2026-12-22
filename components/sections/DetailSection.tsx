@@ -7,6 +7,10 @@ type DetailSectionProps = {
   paragraphs: string[];
   /** Optional card on the right, e.g. "What is covered" or "Clients in this industry". */
   aside?: { title: string; content: ReactNode };
+  /** Anything else for the right column, e.g. the portrait card on /about. */
+  side?: ReactNode;
+  /** Column split. Defaults to 1.2fr / 1fr; /routes uses two equal columns. */
+  gridClassName?: string;
 };
 
 /**
@@ -14,10 +18,16 @@ type DetailSectionProps = {
  * Used for "How it works" (services) and "How we handle it" (industries). The grid
  * keeps its two columns even without a card, as on the reference.
  */
-export function DetailSection({ title, paragraphs, aside }: DetailSectionProps) {
+export function DetailSection({
+  title,
+  paragraphs,
+  aside,
+  side,
+  gridClassName = "lg:grid-cols-[1.2fr_1fr]",
+}: DetailSectionProps) {
   return (
     <section className="mt-16">
-      <Container className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <Container className={`grid gap-10 ${gridClassName}`}>
         <div>
           <h2 className="text-3xl sm:text-4xl">{title}</h2>
           {paragraphs.map((para) => (
@@ -32,6 +42,7 @@ export function DetailSection({ title, paragraphs, aside }: DetailSectionProps) 
             {aside.content}
           </div>
         )}
+        {side}
       </Container>
     </section>
   );

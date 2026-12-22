@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 /*
  * Flat service illustrations, drawn for this project.
  * All share a 160x90 viewBox on a light-blue box; motion lives in globals.css (.fh-*).
+ * Motif and the colours C are reused by AboutIllustrations.
  */
 
-const C = {
+export const C = {
   navy: "#0F2742",
   deep: "#00629C",
   blue: "#0090DC",
@@ -16,7 +17,7 @@ const C = {
   white: "#FFFFFF",
 };
 
-function Motif({ children }: { children: ReactNode }) {
+export function Motif({ children }: { children: ReactNode }) {
   return (
     <svg
       aria-hidden="true"

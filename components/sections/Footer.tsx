@@ -18,7 +18,11 @@ const columns = [
   { title: "Industries", links: industryLinks },
   {
     title: "Company",
-    links: toHash(["About", "Where we ship", "Track a shipment", "Questions", "Glossary", "Contact"]),
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Where we ship", href: "/routes" },
+      ...toHash(["Track a shipment", "Questions", "Glossary", "Contact"]),
+    ],
   },
 ];
 

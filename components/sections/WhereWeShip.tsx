@@ -2,21 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
-
-const lanes = [
-  {
-    title: "China to India",
-    text: "Imports of machinery, door to door. One was a polymer machine for a client in engineering.",
-  },
-  {
-    title: "India to Ajman, UAE",
-    text: "Regular export logistics for a client's Ajman office, with customs fees handled.",
-  },
-  {
-    title: "Africa, the Gulf and Europe",
-    text: "Air and sea freight to inland locations in these regions is a speciality.",
-  },
-];
+import { lanes } from "@/lib/lanes";
 
 export function WhereWeShip() {
   return (
@@ -40,7 +26,7 @@ export function WhereWeShip() {
               </li>
             ))}
           </ul>
-          <TextLink href="#" className="mt-6 py-2">
+          <TextLink href="/routes" className="mt-6 py-2">
             See where we ship
           </TextLink>
         </div>

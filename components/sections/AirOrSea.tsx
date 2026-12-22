@@ -21,10 +21,10 @@ export function AirOrSea() {
             intro="We ask about these before we quote, then suggest the mode that fits."
           />
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href="#" variant="secondary">
+            <Button href="/services/air" variant="secondary">
               Air freight
             </Button>
-            <Button href="#" variant="secondary">
+            <Button href="/services/sea" variant="secondary">
               Sea freight
             </Button>
           </div>
