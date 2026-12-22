@@ -25,7 +25,7 @@ export default function IndustriesPage() {
       <section className="mt-12">
         <Container>
           {/* All 22 clients, as on the reference overview, at its 60s loop. */}
-          <ClientMarquee names={allClients} duration={60} />
+          <ClientMarquee names={allClients} />
           <div className="mt-8">
             <IndustryBlocks headingLevel="h2" />
           </div>

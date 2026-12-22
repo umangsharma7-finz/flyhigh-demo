@@ -87,7 +87,7 @@ h3 {
   mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
 }
 .marquee-row {
-  animation: marquee 25s linear infinite;
+  animation: marquee 60s linear infinite;
 }
 .marquee:hover .marquee-row {
   animation-play-state: paused;

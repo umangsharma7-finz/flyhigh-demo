@@ -149,6 +149,26 @@ export const industries: Industry[] = [
 /** Every client across the three featured industries, in order (22 names). */
 export const allClients = industries.flatMap((i) => i.clients);
 
+/**
+ * Clients the reference shows with a logo (an 84x48 box; "dark" sits on navy).
+ * We draw a placeholder in that box instead of the logo. The rest get an initials mark.
+ */
+export const clientLogos: Record<string, "light" | "dark"> = {
+  "Viacom 18 Media Pvt Ltd": "light",
+  "Star India Ltd": "light",
+  "Panorama Studios P. Ltd": "light",
+  "Salman Khan Films": "light",
+  "E-factor Adventures": "light",
+  "Fuji Electric Consul Neowatt P. Ltd": "light",
+  "NHB Ball & Roller Ltd": "light",
+  "Rajiv Plastic Industries": "light",
+  "Vama Industries Ltd": "light",
+  "Amararaja Battery": "dark",
+  "Atul Ltd": "light",
+  "Gem Aromatics Pvt Ltd": "light",
+  "PI Industries Ltd": "light",
+};
+
 export function getIndustry(slug: string): Industry | undefined {
   return industries.find((i) => i.slug === slug);
 }

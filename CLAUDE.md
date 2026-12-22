@@ -36,7 +36,7 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "EVERYTHING WE DO" band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 12)
+## Current state (after step 13)
 All 23 pages of the reference are built and match it, so the "Homepage only" and "#" rules above no longer apply; inner-page text comes from the reference pages, not content.md. Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
@@ -47,11 +47,11 @@ Things that are easy to break:
 - SEO: lib/site.ts holds SITE_URL (a placeholder: change it there only), the default title/description, and pageMetadata() which every page uses (canonical, Open Graph, Twitter, share image). app/robots.ts, app/sitemap.ts, app/icon.tsx, app/apple-icon.tsx and app/opengraph-image.tsx are generated from it.
 - The quote form never posts anywhere: it builds WhatsApp / mailto links client-side, like the reference.
 
-### 3D placeholders (to be replaced in the 3D phase)
-All are `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Labels for service and industry scenes live in lib/services.ts and lib/industries.ts (`scene`).
+### 3D scenes
+Built so far: the homepage hero port scene (step 13). The rest are still placeholders, all `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Labels for service and industry scenes live in lib/services.ts and lib/industries.ts (`scene`).
 | Page | Where | Label |
 | --- | --- | --- |
-| / | Hero | 3D: port scene |
+| / | Hero | 3D: port scene (BUILT: components/three/scenes/PortScene.tsx) |
 | / | Door to door | 3D: road with 5 steps |
 | / and /industries | Industry blocks (3 big + 2 "Also shipped") | 3D: film set, 3D: factory, 3D: chemical plant, 3D: auto parts, 3D: garments |
 | / | Where we ship | 3D: globe |
@@ -65,11 +65,21 @@ All are `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria
 | /track | Hero | 3D: tracking |
 | every page | Footer "Everything we do" band | 3D: footer scene |
 
+How a scene is built (components/three/), so every later scene looks and behaves the same:
+- look.ts: PALETTE, CAMERA (orthographic, 35° elevation, -30° azimuth, `viewWidth` world units across the box) and LIGHTS. Lights are tuned so a lit top face shows its palette colour. No three import.
+- parts.tsx: low-poly parts made of shared boxes/cylinders and cached flat-shaded Lambert materials: Box, Cyl, Platform (rounded slab), Container, ContainerStack, Truck (cargoRef), Plane, LampPost, Worker, Bollard, Crane (trolley/hoist/load refs, GANTRY sizes), Ship.
+- motion.tsx: one SceneClock per scene; `useSceneFrame(t => ...)` with `loop()` / `ease()`. The clock only runs while frames draw, and stays at STILL_TIME under prefers-reduced-motion.
+- Stage.tsx: the shared Canvas (transparent, `flat`, soft shadows, dpr [1, 2], frameloop "always" only when on screen and motion is allowed, else "demand"). A scene is `export default function XScene(props: SceneProps) { return <Stage {...props} target=... viewWidth=...>...</Stage> }`.
+- SceneCanvas.tsx: client wrapper with no three import. It mounts the scene 300px before it scrolls in, pauses it off screen, and keeps the ScenePlaceholder underneath until the first frame (no layout shift). With no WebGL, or if the scene errors, the placeholder stays.
+- A wrapper per scene (e.g. HeroPortScene.tsx) does `dynamic(() => import("./scenes/X"), { ssr: false })` and renders `<SceneCanvas label="3D: ..." className=<same size classes as the placeholder> scene={X} />`. three.js (~245 KB gzip) loads only in that lazy chunk.
+- Known console line: "THREE.Clock: This module has been deprecated" comes from inside @react-three/fiber 9.8, not our code.
+
 Not 3D: the service and about-page drawings are hand-drawn SVGs (components/illustrations/), and Warris Sayed's photo is a grey placeholder in components/ui/Portrait.tsx.
 
 ### Code layout
 - app/: one folder per route (page.tsx + metadata), plus layout.tsx (header, footer, fonts, skip link), not-found.tsx, robots.ts, sitemap.ts, icon/apple-icon/opengraph-image.tsx. proxy.ts at the root.
 - components/sections/: page sections. Shared across pages: PageHero, DetailSection, LinkCardSection, InfoColumns, IndustryBlocks, LegalPage, Cta, Header, Footer. Page-specific ones sit in subfolders (service/, services/, industry/, about/, contact/, quote/, routes/).
 - components/ui/: small shared pieces (Button, Container, Eyebrow, Card classes, TextLink, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
+- components/three/: the 3D foundation and scenes (see "3D scenes" above).
 - components/illustrations/: the flat SVG drawings.
 - lib/: all data and settings: services.ts, industries.ts, testimonials.ts, lanes.ts, faq.ts, glossary.ts, contact.ts (phone, email, WhatsApp and Maps links), site.ts (URL, SEO), brandImage.tsx (icon and share-image drawing).
