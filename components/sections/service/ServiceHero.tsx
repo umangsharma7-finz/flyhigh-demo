@@ -16,8 +16,8 @@ export function ServiceHero({ service }: { service: Service }) {
       scene={service.scene}
       actions={
         <>
-          <Button href="#">Get a quote</Button>
-          <Button href="#" variant="secondary">
+          <Button href="/quote">Get a quote</Button>
+          <Button href="/contact" variant="secondary">
             Contact details
           </Button>
         </>

@@ -59,7 +59,7 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
         title={industry.name}
         intro={industry.intro}
         scene={industry.scene}
-        actions={<Button href="#">Get a quote</Button>}
+        actions={<Button href="/quote">Get a quote</Button>}
         actionsClassName=""
       />
       <DetailSection

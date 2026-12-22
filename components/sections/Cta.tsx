@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { whatsappHello } from "@/lib/contact";
 
 export function Cta() {
   return (
@@ -12,10 +13,10 @@ export function Cta() {
             with a plan and a price.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="#" variant="white">
+            <Button href="/quote" variant="white">
               Get a quote
             </Button>
-            <Button href="https://wa.me/919322627766" variant="outline-light">
+            <Button href={whatsappHello} variant="outline-light" external>
               WhatsApp +91 93226 27766
             </Button>
           </div>

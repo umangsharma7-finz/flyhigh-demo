@@ -26,7 +26,7 @@ export default function RoutesPage() {
         intro="FlyHigh moves cargo between India and the rest of the world by air and by sea. The businesses we serve are in over 100 countries."
         scene="3D: globe"
         sceneClassName="mx-auto aspect-square max-w-[520px]"
-        actions={<Button href="#">Get a quote for your route</Button>}
+        actions={<Button href="/quote">Get a quote for your route</Button>}
         actionsClassName=""
       />
       <LaneCards />
@@ -51,7 +51,7 @@ export default function RoutesPage() {
                   "The date they are needed",
                 ]}
               />
-              <Button href="#" className="mt-8">
+              <Button href="/quote" className="mt-8">
                 Get a quote
               </Button>
             </>

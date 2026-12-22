@@ -20,7 +20,7 @@ export function WhatToSend({ items }: { items: string[] }) {
               </li>
             ))}
           </ol>
-          <Button href="#" className="mt-8">
+          <Button href="/quote" className="mt-8">
             Get a quote
           </Button>
         </div>

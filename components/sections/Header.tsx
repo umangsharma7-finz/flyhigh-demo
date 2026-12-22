@@ -8,7 +8,7 @@ const links = [
   { label: "Industries", href: "/industries" },
   { label: "Where we ship", href: "/routes" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "#" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
@@ -37,7 +37,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href="#" size="sm">
+          <Button href="/quote" size="sm">
             Get a quote
           </Button>
           <MobileMenu links={links} />

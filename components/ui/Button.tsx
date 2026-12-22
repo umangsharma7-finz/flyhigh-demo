@@ -7,6 +7,8 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "white" | "outline-light";
   size?: "md" | "sm";
   className?: string;
+  /** Opens in a new tab (WhatsApp, Google Maps). */
+  external?: boolean;
 };
 
 const base =
@@ -31,12 +33,18 @@ export function Button({
   variant = "primary",
   size = "md",
   className = "",
+  external = false,
 }: ButtonProps) {
+  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener" className={classes}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-    >
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );

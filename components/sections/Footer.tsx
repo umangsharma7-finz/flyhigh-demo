@@ -21,7 +21,9 @@ const columns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Where we ship", href: "/routes" },
-      ...toHash(["Track a shipment", "Questions", "Glossary", "Contact"]),
+      { label: "Track a shipment", href: "/track" },
+      ...toHash(["Questions", "Glossary"]),
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
