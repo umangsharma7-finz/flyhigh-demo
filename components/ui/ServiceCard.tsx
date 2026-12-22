@@ -7,7 +7,7 @@ type ServiceCardProps = {
   title: string;
   text: string;
   illustration: ReactNode;
-  href?: string;
+  href: string;
 };
 
 export function ServiceCard({
@@ -15,7 +15,7 @@ export function ServiceCard({
   title,
   text,
   illustration,
-  href = "#",
+  href,
 }: ServiceCardProps) {
   return (
     <Link

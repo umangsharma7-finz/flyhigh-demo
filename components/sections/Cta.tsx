@@ -2,16 +2,22 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { whatsappHello } from "@/lib/contact";
 
-export function Cta() {
+type CtaProps = {
+  title?: string;
+  text?: string;
+};
+
+/** Navy band near the end of most pages. The FAQ page swaps in its own heading and text. */
+export function Cta({
+  title = "Tell us what has to move",
+  text = "Send the goods, the two places and the date. We'll come back with a plan and a price.",
+}: CtaProps) {
   return (
     <section className="mt-24">
       <Container>
         <div className="rounded-3xl bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
-          <h2 className="text-3xl sm:text-4xl">Tell us what has to move</h2>
-          <p className="mt-4 max-w-xl text-lg text-white/80">
-            Send the goods, the two places and the date. We&apos;ll come back
-            with a plan and a price.
-          </p>
+          <h2 className="text-3xl sm:text-4xl">{title}</h2>
+          <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/quote" variant="white">
               Get a quote

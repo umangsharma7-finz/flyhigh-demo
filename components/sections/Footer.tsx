@@ -10,9 +10,6 @@ type FooterLink = { label: string; href: string };
 const serviceLinks: FooterLink[] = services.map((s) => ({ label: s.name, href: serviceHref(s.slug) }));
 const industryLinks: FooterLink[] = industries.map((i) => ({ label: i.name, href: industryHref(i.slug) }));
 
-// Pages that don't exist yet point to "#".
-const toHash = (labels: string[]): FooterLink[] => labels.map((label) => ({ label, href: "#" }));
-
 const columns = [
   { title: "Services", links: serviceLinks },
   { title: "Industries", links: industryLinks },
@@ -22,7 +19,8 @@ const columns = [
       { label: "About", href: "/about" },
       { label: "Where we ship", href: "/routes" },
       { label: "Track a shipment", href: "/track" },
-      ...toHash(["Questions", "Glossary"]),
+      { label: "Questions", href: "/resources/faq" },
+      { label: "Glossary", href: "/resources/glossary" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -100,8 +98,8 @@ export function Footer() {
               <a href="mailto:flyhighfreightservices@gmail.com" className="py-3 break-all hover:text-white">
                 flyhighfreightservices@gmail.com
               </a>
-              <Link href="#" className="py-3 hover:text-white">Privacy</Link>
-              <Link href="#" className="py-3 hover:text-white">Terms</Link>
+              <Link href="/legal/privacy" className="py-3 hover:text-white">Privacy</Link>
+              <Link href="/legal/terms" className="py-3 hover:text-white">Terms</Link>
             </p>
           </Container>
         </div>

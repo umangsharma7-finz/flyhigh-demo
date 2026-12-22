@@ -9,7 +9,8 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   intro: string;
-  scene: string;
+  /** Label for the 3D placeholder. Leave out for text-only heroes (FAQ, glossary, legal). */
+  scene?: string;
   /** Optional buttons under the intro. */
   actions?: ReactNode;
   /**
@@ -21,7 +22,10 @@ type PageHeroProps = {
   sceneClassName?: string;
 };
 
-/** Inner-page hero: breadcrumb, then text on the left and a scene (4:3 by default) on the right. */
+/**
+ * Inner-page hero: breadcrumb, then text on the left and a scene (4:3 by default) on the right.
+ * Without a scene the text runs full width.
+ */
 export function PageHero({
   breadcrumb,
   eyebrow,
@@ -36,14 +40,14 @@ export function PageHero({
     <section className="pt-8">
       <Container>
         <Breadcrumb items={breadcrumb} />
-        <div className="mt-6 grid items-center gap-8 lg:grid-cols-2">
+        <div className={scene ? "mt-6 grid items-center gap-8 lg:grid-cols-2" : "mt-6"}>
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
             <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">{intro}</p>
             {actions && <div className={`mt-8 ${actionsClassName}`}>{actions}</div>}
           </div>
-          <ScenePlaceholder label={scene} className={sceneClassName} />
+          {scene && <ScenePlaceholder label={scene} className={sceneClassName} />}
         </div>
       </Container>
     </section>
