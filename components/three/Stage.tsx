@@ -2,7 +2,8 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import { useLayoutEffect, type ReactNode } from "react";
-import { CAMERA, LIGHTS } from "@/components/three/look";
+import { Vector3 } from "three";
+import { CAMERA, FIT, LIGHTS } from "@/components/three/look";
 import { SceneClock } from "@/components/three/motion";
 
 /** What SceneCanvas passes to every scene. */
@@ -16,30 +17,60 @@ export type SceneProps = {
 };
 
 type Vec3 = [number, number, number];
+/** A scene's ground as [min corner, max corner] in world units: what the camera fits to. */
+export type Bounds = [Vec3, Vec3];
 
-function cameraPosition(target: Vec3): Vec3 {
+const UP = new Vector3(0, 1, 0);
+
+/** Unit vector from the look-at point towards the camera. */
+function viewDirection() {
   const el = (CAMERA.elevationDeg * Math.PI) / 180;
   const az = (CAMERA.azimuthDeg * Math.PI) / 180;
-  return [
-    target[0] + Math.sin(az) * Math.cos(el) * CAMERA.distance,
-    target[1] + Math.sin(el) * CAMERA.distance,
-    target[2] + Math.cos(az) * Math.cos(el) * CAMERA.distance,
-  ];
+  return new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
 }
 
-/** Keeps the orthographic camera aimed at `target`, with `viewWidth` world units across the canvas. */
-function CameraRig({ target, viewWidth }: { target: Vec3; viewWidth: number }) {
+/**
+ * Fit the camera to `bounds` in a `width` x `height` box (CSS pixels): project the
+ * box's 8 corners onto the screen axes, zoom so they fill the width (or 90% of the
+ * height if that is tighter), then aim so their centre sits FIT.drop below the middle.
+ */
+export function fitCamera([min, max]: Bounds, width: number, height: number) {
+  const toCamera = viewDirection();
+  const right = new Vector3().crossVectors(toCamera.clone().negate(), UP).normalize();
+  const up = new Vector3().crossVectors(right, toCamera.clone().negate()).normalize();
+  let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+  for (const x of [min[0], max[0]])
+    for (const y of [min[1], max[1]])
+      for (const z of [min[2], max[2]]) {
+        const p = new Vector3(x, y, z);
+        const sx = p.dot(right);
+        const sy = p.dot(up);
+        [x0, x1, y0, y1] = [Math.min(x0, sx), Math.max(x1, sx), Math.min(y0, sy), Math.max(y1, sy)];
+      }
+  const zoom = Math.min((width * (1 - 2 * FIT.side)) / (x1 - x0), (height * FIT.maxHeight) / (y1 - y0));
+  const target = right
+    .multiplyScalar((x0 + x1) / 2)
+    .add(up.multiplyScalar((y0 + y1) / 2 + (FIT.drop * height) / zoom));
+  return { target, position: target.clone().add(toCamera.multiplyScalar(CAMERA.distance)), zoom };
+}
+
+/** Keeps the orthographic camera fitted to `bounds` whenever the box changes size. */
+function CameraRig({ bounds }: { bounds: Bounds }) {
   const get = useThree((s) => s.get);
   const width = useThree((s) => s.size.width);
-  const [x, y, z] = target;
+  const height = useThree((s) => s.size.height);
+  const key = bounds.flat().join(",");
   useLayoutEffect(() => {
     const { camera, invalidate } = get();
-    camera.position.set(...cameraPosition([x, y, z]));
-    camera.lookAt(x, y, z);
-    camera.zoom = width / viewWidth;
+    const fit = fitCamera(bounds, width, height);
+    camera.position.copy(fit.position);
+    camera.lookAt(fit.target);
+    camera.zoom = fit.zoom;
     camera.updateProjectionMatrix();
     invalidate();
-  }, [get, width, x, y, z, viewWidth]);
+    // `key` stands in for `bounds`, so a new array with the same numbers does not refit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [get, width, height, key]);
   return null;
 }
 
@@ -71,7 +102,8 @@ function Lights() {
 
 /**
  * The shared canvas every scene renders into: transparent background, flat colours
- * (no tone mapping), soft shadows, pixel ratio capped at 2, and the isometric camera.
+ * (no tone mapping), soft shadows, pixel ratio capped at 2, and the isometric camera
+ * fitted to the scene's `bounds` (see FIT in look.ts).
  * It only runs the render loop while active and motion is allowed; otherwise it
  * draws on demand (once when shown, again on resize).
  */
@@ -79,10 +111,9 @@ export function Stage({
   active,
   reducedMotion,
   onReady,
-  target = [0, 0, 0],
-  viewWidth = CAMERA.viewWidth,
+  bounds,
   children,
-}: SceneProps & { target?: Vec3; viewWidth?: number; children: ReactNode }) {
+}: SceneProps & { bounds: Bounds; children: ReactNode }) {
   return (
     <Canvas
       orthographic
@@ -91,7 +122,7 @@ export function Stage({
       dpr={[1, 2]}
       frameloop={active && !reducedMotion ? "always" : "demand"}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-      camera={{ position: cameraPosition(target), near: 0.1, far: 200, zoom: 1 }}
+      camera={{ position: [0, CAMERA.distance, CAMERA.distance], near: 0.1, far: 200, zoom: 1 }}
       onCreated={() => {
         // Two frames later the first picture is on screen.
         requestAnimationFrame(() => requestAnimationFrame(onReady));
@@ -100,7 +131,7 @@ export function Stage({
       aria-hidden="true"
       style={{ position: "absolute", inset: 0 }}
     >
-      <CameraRig target={target} viewWidth={viewWidth} />
+      <CameraRig bounds={bounds} />
       <Lights />
       <SceneClock still={reducedMotion}>{children}</SceneClock>
     </Canvas>

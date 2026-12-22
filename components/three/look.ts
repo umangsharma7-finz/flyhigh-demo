@@ -47,16 +47,23 @@ export const CONTAINER_COLOURS = [
 ] as const;
 
 /**
- * Isometric-style orthographic camera, matched to the reference hero: about 35 degrees
- * above the ground, turned about 30 degrees from straight-on. `viewWidth` is how many
- * world units fit across the canvas, so every scene scales with its box.
+ * Isometric-style orthographic camera, matched to the reference hero: 40 degrees above
+ * the ground, turned 23 degrees from straight-on (the reference's edge slopes). The
+ * reference uses a perspective camera; this is the closest orthographic match.
  */
 export const CAMERA = {
-  elevationDeg: 35,
-  azimuthDeg: -30,
+  elevationDeg: 40,
+  azimuthDeg: -23,
   distance: 60,
-  viewWidth: 19,
 } as const;
+
+/**
+ * How a scene's ground (`bounds` on Stage) is fitted into its box, as measured on the
+ * reference: it fills the width with a hair of margin each side (`side`, a fraction of
+ * the width), and its centre sits `drop` (a fraction of the box height) below the box's
+ * middle, which leaves the sky above it for cranes, lamp posts and the plane.
+ */
+export const FIT = { side: 0.01, drop: 0.12, maxHeight: 0.9 } as const;
 
 /** Soft daylight from the front left; shadows fall back and to the right. Tuned so a lit top face shows its palette colour. */
 export const LIGHTS = {
