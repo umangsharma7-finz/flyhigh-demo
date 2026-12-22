@@ -19,8 +19,13 @@ function PhotoChip({ children, className = "" }: { children: string; className?:
 export function Portrait({ caption }: { caption: ReactNode }) {
   return (
     <div className="relative isolate min-h-[440px] overflow-hidden bg-[radial-gradient(circle_at_50%_34%,#1f5f96,#123459_55%,#0b1d33)] lg:min-h-[520px]">
-      <div className="absolute bottom-0 left-1/2 flex h-[92%] w-[62%] -translate-x-1/2 items-center justify-center rounded-t-[999px] bg-[#8a96a8]">
-        <span className="font-mono text-xs text-white/80">Photo: Warris Sayed</span>
+      {/* Photo placeholder, announced with the reference photo's alt text. */}
+      <div
+        role="img"
+        aria-label="Warris Sayed, who runs FlyHigh Freight Services"
+        className="absolute bottom-0 left-1/2 flex h-[92%] w-[62%] -translate-x-1/2 items-center justify-center rounded-t-[999px] bg-[#8a96a8]"
+      >
+        <span aria-hidden="true" className="font-mono text-xs text-white/80">Photo: Warris Sayed</span>
       </div>
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1d33] to-transparent" />
       <PhotoChip className="absolute top-4 left-4 sm:top-6 sm:left-6">Since 2017</PhotoChip>

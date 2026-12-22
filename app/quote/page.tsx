@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { QuoteForm } from "@/components/sections/quote/QuoteForm";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
@@ -6,16 +5,13 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { TickList } from "@/components/ui/TickList";
 import { contact } from "@/lib/contact";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Get a quote | FlyHigh Freight Services";
 const description =
   "Ask FlyHigh Freight Services for a freight quote. Send the goods, the origin, the destination and the date by WhatsApp or email.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/quote" });
 
 /** Unlike other inner pages there is no scene: the form takes the right column. */
 export default function QuotePage() {

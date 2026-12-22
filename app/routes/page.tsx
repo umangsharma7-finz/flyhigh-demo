@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
 import { Cta } from "@/components/sections/Cta";
 import { DetailSection } from "@/components/sections/DetailSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { LaneCards } from "@/components/sections/routes/LaneCards";
 import { Button } from "@/components/ui/Button";
 import { TickList } from "@/components/ui/TickList";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Where we ship | FlyHigh Freight Services";
 const description =
   "FlyHigh Freight Services ships by air and sea from India to destinations worldwide, with a speciality in inland locations in Africa, the Gulf and Europe.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/routes" });
 
 export default function RoutesPage() {
   return (

@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
 import { Cta } from "@/components/sections/Cta";
 import { IndustryBlocks } from "@/components/sections/IndustryBlocks";
 import { PageHero } from "@/components/sections/PageHero";
 import { ClientMarquee } from "@/components/ui/ClientMarquee";
 import { Container } from "@/components/ui/Container";
 import { allClients } from "@/lib/industries";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Industries | FlyHigh Freight Services";
 const description =
   "FlyHigh Freight Services ships for film and entertainment, engineering, chemical and pharmaceutical companies, and takes on auto parts and garments.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/industries" });
 
 export default function IndustriesPage() {
   return (

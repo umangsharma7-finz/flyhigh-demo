@@ -1,18 +1,14 @@
-import type { Metadata } from "next";
 import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceList } from "@/components/sections/services/ServiceList";
 import { WhatClientsGet } from "@/components/sections/services/WhatClientsGet";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Services | FlyHigh Freight Services";
 const description =
   "Air freight, sea freight, customs clearance, warehousing, ATA Carnet and transport from FlyHigh Freight Services, Mumbai.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/services" });
 
 export default function ServicesPage() {
   return (

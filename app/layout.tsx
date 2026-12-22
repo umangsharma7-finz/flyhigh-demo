@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { SHARE_IMAGE, sharedOpenGraph, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -22,16 +23,27 @@ const plexMono = IBM_Plex_Mono({
   weight: ["500"],
 });
 
+/*
+ * Site-wide defaults. Pages override title, description and canonical with
+ * pageMetadata() from lib/site.ts; the 404 page keeps these.
+ */
 export const metadata: Metadata = {
-  title: "FlyHigh Freight Services",
-  description:
-    "Freight forwarding from Mumbai, door to door. Air and sea freight, customs, warehousing and transport.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: { ...sharedOpenGraph, title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
     >

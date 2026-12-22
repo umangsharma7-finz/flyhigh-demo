@@ -35,3 +35,41 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 10. FAQ: 6 questions as an accordion, "See all questions" link.
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "EVERYTHING WE DO" band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
+
+## Current state (after step 12)
+All 23 pages of the reference are built and match it, so the "Homepage only" and "#" rules above no longer apply; inner-page text comes from the reference pages, not content.md. Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
+
+Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
+
+Things that are easy to break:
+- next.config has cacheComponents + partialPrefetching. The two [slug] pages export `ensureStatic = "navigation"` and await params at the top (no Suspense), so they prerender in full. proxy.ts rewrites unknown slugs to the 404 page so the first request gets status 404 with real HTML. Run `npx next typegen` after adding a route.
+- Tailwind `text-xs` / `text-lg` / `text-base` set their own line-height. Where the reference only sets a font size (mono labels, lead paragraphs, form fields), use `text-[12px]`, `text-[1.125rem]`, `text-[16px]` so the body's 1.6 line-height applies.
+- SEO: lib/site.ts holds SITE_URL (a placeholder: change it there only), the default title/description, and pageMetadata() which every page uses (canonical, Open Graph, Twitter, share image). app/robots.ts, app/sitemap.ts, app/icon.tsx, app/apple-icon.tsx and app/opengraph-image.tsx are generated from it.
+- The quote form never posts anywhere: it builds WhatsApp / mailto links client-side, like the reference.
+
+### 3D placeholders (to be replaced in the 3D phase)
+All are `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Labels for service and industry scenes live in lib/services.ts and lib/industries.ts (`scene`).
+| Page | Where | Label |
+| --- | --- | --- |
+| / | Hero | 3D: port scene |
+| / | Door to door | 3D: road with 5 steps |
+| / and /industries | Industry blocks (3 big + 2 "Also shipped") | 3D: film set, 3D: factory, 3D: chemical plant, 3D: auto parts, 3D: garments |
+| / | Where we ship | 3D: globe |
+| /services | Hero | 3D: services overview |
+| /services/[slug] | Hero | 3D: air freight, 3D: sea freight, 3D: customs clearance, 3D: warehouse, 3D: ATA Carnet, 3D: road transport |
+| /industries | Hero | 3D: industries overview |
+| /industries/[slug] | Hero | same five labels as the industry blocks |
+| /routes | Hero (square) | 3D: globe |
+| /about | Hero | 3D: about |
+| /contact | Hero | 3D: contact |
+| /track | Hero | 3D: tracking |
+| every page | Footer "Everything we do" band | 3D: footer scene |
+
+Not 3D: the service and about-page drawings are hand-drawn SVGs (components/illustrations/), and Warris Sayed's photo is a grey placeholder in components/ui/Portrait.tsx.
+
+### Code layout
+- app/: one folder per route (page.tsx + metadata), plus layout.tsx (header, footer, fonts, skip link), not-found.tsx, robots.ts, sitemap.ts, icon/apple-icon/opengraph-image.tsx. proxy.ts at the root.
+- components/sections/: page sections. Shared across pages: PageHero, DetailSection, LinkCardSection, InfoColumns, IndustryBlocks, LegalPage, Cta, Header, Footer. Page-specific ones sit in subfolders (service/, services/, industry/, about/, contact/, quote/, routes/).
+- components/ui/: small shared pieces (Button, Container, Eyebrow, Card classes, TextLink, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
+- components/illustrations/: the flat SVG drawings.
+- lib/: all data and settings: services.ts, industries.ts, testimonials.ts, lanes.ts, faq.ts, glossary.ts, contact.ts (phone, email, WhatsApp and Maps links), site.ts (URL, SEO), brandImage.tsx (icon and share-image drawing).

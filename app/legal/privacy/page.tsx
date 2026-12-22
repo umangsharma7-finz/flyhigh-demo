@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/sections/LegalPage";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { contact } from "@/lib/contact";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Privacy | FlyHigh Freight Services";
 const description =
   "How the FlyHigh Freight Services website handles your information. The site stores nothing you type into it.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/legal/privacy" });
 
 export default function PrivacyPage() {
   return (

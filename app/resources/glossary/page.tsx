@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -6,16 +5,13 @@ import { cardClasses } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { glossary } from "@/lib/glossary";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Freight terms explained | FlyHigh Freight Services";
 const description =
   "Plain definitions of freight terms: FCL, LCL, break bulk, ICD, HS code, ATA Carnet, bill of lading, air waybill, Incoterms and more.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/resources/glossary" });
 
 export default function GlossaryPage() {
   return (

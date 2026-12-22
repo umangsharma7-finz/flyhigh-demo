@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Cta } from "@/components/sections/Cta";
 import { DetailSection } from "@/components/sections/DetailSection";
 import { IndustryQuote } from "@/components/sections/industry/IndustryQuote";
 import { LinkCardSection } from "@/components/sections/LinkCardSection";
-import { PageHero, PageHeroSkeleton } from "@/components/sections/PageHero";
+import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
-import { getIndustry, industries } from "@/lib/industries";
+import { getIndustry, industries, industryHref } from "@/lib/industries";
 import { getService, serviceHref } from "@/lib/services";
+import { pageMetadata } from "@/lib/site";
+
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -22,33 +24,24 @@ export async function generateMetadata({
   // Reference pattern: "Freight forwarding for <industry, lower case> | FlyHigh Freight Services",
   // with the hero intro as the description.
   const title = `Freight forwarding for ${industry.name.toLowerCase()} | FlyHigh Freight Services`;
-  return {
-    title,
-    description: industry.intro,
-    openGraph: { title, description: industry.intro },
-  };
+  return pageMetadata({ title, description: industry.intro, path: industryHref(industry.slug) });
 }
 
-// Same Suspense pattern as the service pages: only <IndustryContent> awaits params.
-export default function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
-  return (
-    <main id="main">
-      <Suspense fallback={<PageHeroSkeleton eyebrow="Industry" />}>
-        <IndustryContent params={params} />
-      </Suspense>
-      <Cta />
-    </main>
-  );
-}
-
-async function IndustryContent({ params }: { params: PageProps<"/industries/[slug]">["params"] }) {
+/*
+ * Every slug is listed in generateStaticParams and ensureStatic = "navigation" makes
+ * the whole route static, so the page can await params directly: each page is
+ * prerendered in full at build time (h1 and text in the HTML, no Suspense swap).
+ * An unknown slug is rendered on its first request before anything is sent, so
+ * notFound() gives a real 404 status straight away.
+ */
+export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
   const industry = getIndustry((await params).slug);
   if (!industry) notFound();
 
   const services = industry.services.map((slug) => getService(slug)!);
 
   return (
-    <>
+    <main id="main">
       <PageHero
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -87,6 +80,7 @@ async function IndustryContent({ params }: { params: PageProps<"/industries/[slu
         title="Services this cargo uses"
         items={services.map((s) => ({ href: serviceHref(s.slug), title: s.name, text: s.summary }))}
       />
-    </>
+      <Cta />
+    </main>
   );
 }

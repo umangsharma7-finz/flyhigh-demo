@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoColumns, infoParagraphClasses } from "@/components/sections/InfoColumns";
 import { PageHero } from "@/components/sections/PageHero";
@@ -7,16 +6,13 @@ import { Container } from "@/components/ui/Container";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { TickList } from "@/components/ui/TickList";
 import { contact, whatsappHref } from "@/lib/contact";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Track a shipment | FlyHigh Freight Services";
 const description =
   "Ask FlyHigh Freight Services where your shipment is. Send your reference by WhatsApp or call the office.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/track" });
 
 export default function TrackPage() {
   return (

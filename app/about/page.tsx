@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { MissionVision } from "@/components/sections/about/MissionVision";
 import { WhyClientsChoose } from "@/components/sections/about/WhyClientsChoose";
 import { Cta } from "@/components/sections/Cta";
@@ -6,16 +5,13 @@ import { DetailSection } from "@/components/sections/DetailSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { cardClasses } from "@/components/ui/Card";
 import { Portrait } from "@/components/ui/Portrait";
+import { pageMetadata } from "@/lib/site";
 
 const title = "About | FlyHigh Freight Services";
 const description =
   "FlyHigh Freight Services was formed in 2017 in Mumbai. It offers exporters and importers a single window for their supply chain, by air and by sea.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/about" });
 
 export default function AboutPage() {
   return (

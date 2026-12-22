@@ -1,19 +1,15 @@
-import type { Metadata } from "next";
 import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { FaqItem } from "@/components/ui/FaqItem";
 import { faqs } from "@/lib/faq";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Questions and answers | FlyHigh Freight Services";
 const description =
   "Answers about FlyHigh Freight Services: air or sea, container sizes, customs, ATA Carnets, pickup hours, storage and how to get a quote.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/resources/faq" });
 
 export default function FaqPage() {
   return (

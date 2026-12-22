@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
 import { ContactCards } from "@/components/sections/contact/ContactCards";
 import { InfoColumns, infoParagraphClasses } from "@/components/sections/InfoColumns";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { TickList } from "@/components/ui/TickList";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Contact | FlyHigh Freight Services";
 const description =
   "Contact FlyHigh Freight Services at Arjun House, Sahar Cargo, Andheri East, Mumbai 400099. Phone, WhatsApp and email.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/contact" });
 
 export default function ContactPage() {
   return (

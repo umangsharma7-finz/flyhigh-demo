@@ -6,10 +6,14 @@ type ScenePlaceholderProps = {
   bleed?: boolean;
 };
 
-/** Stand-in for one of the reference's 3D WebGL scenes. */
+/**
+ * Stand-in for one of the reference's 3D WebGL scenes. Decorative, like the
+ * reference's canvas, so screen readers skip it (aria-hidden).
+ */
 export function ScenePlaceholder({ label, className = "", bleed = false }: ScenePlaceholderProps) {
   return (
     <div
+      aria-hidden="true"
       className={`flex w-full items-center justify-center bg-blue-wash ${bleed ? "" : "rounded-xl border border-line"} ${className}`}
     >
       <span className="font-mono text-xs text-soft">{label}</span>

@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/sections/LegalPage";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { contact } from "@/lib/contact";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Terms of use | FlyHigh Freight Services";
 const description =
   "Terms for using the FlyHigh Freight Services website. The site gives general information; a shipment is governed by the quote and documents for that job.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata = pageMetadata({ title, description, path: "/legal/terms" });
 
 export default function TermsPage() {
   return (
