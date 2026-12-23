@@ -2,6 +2,7 @@ import { Cta } from "@/components/sections/Cta";
 import { DetailSection } from "@/components/sections/DetailSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { LaneCards } from "@/components/sections/routes/LaneCards";
+import { LaneGlobe } from "@/components/three/LaneGlobe";
 import { Button } from "@/components/ui/Button";
 import { TickList } from "@/components/ui/TickList";
 import { pageMetadata } from "@/lib/site";
@@ -20,8 +21,7 @@ export default function RoutesPage() {
         eyebrow="Reach"
         title="Where we ship"
         intro="FlyHigh moves cargo between India and the rest of the world by air and by sea. The businesses we serve are in over 100 countries."
-        scene="3D: globe"
-        sceneClassName="mx-auto aspect-square max-w-[520px]"
+        scene={<LaneGlobe className="mx-auto aspect-square max-w-[520px]" />}
         actions={<Button href="/quote">Get a quote for your route</Button>}
         actionsClassName=""
       />

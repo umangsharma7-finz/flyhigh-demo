@@ -36,7 +36,7 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "EVERYTHING WE DO" band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 15)
+## Current state (after step 16)
 All 23 pages of the reference are built and match it, so the "Homepage only" and "#" rules above no longer apply; inner-page text comes from the reference pages, not content.md. Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
@@ -48,22 +48,22 @@ Things that are easy to break:
 - The quote form never posts anywhere: it builds WhatsApp / mailto links client-side, like the reference.
 
 ### 3D scenes
-Built so far: the homepage hero port scene (step 13), the Door to door road scene (step 14) and the five industry scenes (step 15). The rest are still placeholders, all `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Service scene labels live in lib/services.ts (`scene`). In lib/industries.ts `scene` is a key (film, factory, chemicals, autoParts, garments) that components/three/IndustryScene.tsx maps to the scene and its label.
+Built so far: the homepage hero port scene (step 13), the Door to door road scene (step 14), the five industry scenes (step 15), and the globe and footer scenes (step 16). The rest are still placeholders, all `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Service scene labels live in lib/services.ts (`scene`). In lib/industries.ts `scene` is a key (film, factory, chemicals, autoParts, garments) that components/three/IndustryScene.tsx maps to the scene and its label.
 | Page | Where | Label |
 | --- | --- | --- |
 | / | Hero | 3D: port scene (BUILT: components/three/scenes/PortScene.tsx) |
 | / | Door to door | 3D: road with 5 steps (BUILT: components/three/scenes/RoadScene.tsx) |
 | / and /industries | Industry blocks (3 big + 2 "Also shipped") | 3D: film set, 3D: factory, 3D: chemical plant, 3D: auto parts, 3D: garments (BUILT: scenes/FilmScene, FactoryScene, ChemicalScene, AutoPartsScene, GarmentScene) |
-| / | Where we ship | 3D: globe |
+| / | Where we ship | 3D: globe (BUILT: scenes/GlobeScene.tsx, wrapper LaneGlobe.tsx) |
 | /services | Hero | 3D: services overview |
 | /services/[slug] | Hero | 3D: air freight, 3D: sea freight, 3D: customs clearance, 3D: warehouse, 3D: ATA Carnet, 3D: road transport |
 | /industries | Hero | 3D: industries overview |
 | /industries/[slug] | Hero | same five scenes as the industry blocks (BUILT) |
-| /routes | Hero (square) | 3D: globe |
+| /routes | Hero (square) | 3D: globe (BUILT, same scene) |
 | /about | Hero | 3D: about |
 | /contact | Hero | 3D: contact |
 | /track | Hero | 3D: tracking |
-| every page | Footer "Everything we do" band | 3D: footer scene |
+| every page | Footer "Everything we do" band | 3D: footer scene (BUILT: scenes/FooterScene.tsx, wrapper FooterBand.tsx) |
 
 How a scene is built (components/three/), so every later scene looks and behaves the same:
 - look.ts: PALETTE, CAMERA (orthographic, 40° elevation, -23° azimuth; the reference is perspective, this is the closest ortho match), FIT and LIGHTS. Lights are tuned so a lit top face shows its palette colour. No three import.
@@ -72,6 +72,9 @@ How a scene is built (components/three/), so every later scene looks and behaves
 - merge.tsx: `<Static>` bakes everything inside it into one or two vertex-coloured meshes. Wrap all non-moving parts in it; mark moving groups `userData={{ dynamic: true }}` so they're left alone. The port scene went from 291 to 26 draw calls per frame.
 - yard.tsx: what the industry scenes share: the 16 x 10 slab (YardGround), the drifting camera from the left or right (Yard), and lorries going up and down the road (RoadTrip). Their keyframe times count from the first frame: use yardTime().
 - Moving groups also get their own `<Static>` inside, so they draw in one or two calls and no shared material keeps a closed scene's renderer in memory.
+- pins.tsx: HTML links pinned to points in a scene (the footer's six service pins, md and up).
+- Globe: arcs come from `places` in lib/lanes.ts, plus `otherPlaces` (arcs the reference shows that belong to no lane). Land dots are in landDots.ts, made from Natural Earth 1:110m land (public domain). Not linked to the lane list, like the reference.
+- `<Static single>` bakes into one mesh instead of two; use it for small moving things.
 - motion.tsx: one SceneClock per scene; `useSceneFrame(t => ...)` with `loop()` / `ease()` / `track()` (keyframes). The clock only runs while frames draw, and stays at STILL_TIME under prefers-reduced-motion.
 - Stage.tsx: the shared Canvas (transparent, `flat`, soft shadows, dpr [1, 2], frameloop "always" only when on screen and motion is allowed, else "demand"; "never" until the shaders have compiled in the background). `resize={{ scroll: false }}` matters: without it scenes do not open until scrolling stops. A scene is `export default function XScene(props: SceneProps) { return <Stage {...props} bounds={...}>...</Stage> }`. Optional per scene: `view` (another camera angle), `fit` (other margins) and `sway` (slow camera drift); the road scene uses all three, the hero none.
 - SceneCanvas.tsx: client wrapper with no three import. It mounts the scene 300px before it scrolls in, pauses it off screen, closes it (freeing its WebGL context) when it is over 900px away or its page is left, and keeps the ScenePlaceholder underneath until the first frame (no layout shift). With no WebGL, or if the scene errors, the placeholder stays.

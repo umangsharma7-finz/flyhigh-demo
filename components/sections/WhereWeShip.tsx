@@ -1,5 +1,5 @@
+import { LaneGlobe } from "@/components/three/LaneGlobe";
 import { Container } from "@/components/ui/Container";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { lanes } from "@/lib/lanes";
@@ -8,10 +8,7 @@ export function WhereWeShip() {
   return (
     <section className="mt-24">
       <Container className="grid items-center gap-8 lg:grid-cols-2">
-        <ScenePlaceholder
-          label="3D: globe"
-          className="mx-auto aspect-square max-w-[520px]"
-        />
+        <LaneGlobe className="mx-auto aspect-square max-w-[520px]" />
         <div>
           <SectionHeading
             eyebrow="Where we ship"

@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { FooterBand } from "@/components/three/FooterBand";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import { industries, industryHref } from "@/lib/industries";
 import { serviceHref, services } from "@/lib/services";
 
@@ -39,7 +39,7 @@ export function Footer() {
           <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">
             Air, sea, customs, warehousing, carnets and transport, run by one team out of Sahar Cargo.
           </p>
-          {/* Mobile only: from md up the reference shows these as pins on its 3D scene. */}
+          {/* Mobile only: from md up these are pins on the 3D scene. */}
           <ul className="mt-6 flex flex-wrap gap-2 md:hidden">
             {serviceLinks.map(({ label, href }) => (
               <li key={label}>
@@ -54,10 +54,7 @@ export function Footer() {
           </ul>
         </Container>
         <div className="mx-auto max-w-[1500px] px-2">
-          <ScenePlaceholder
-            label="3D: footer scene"
-            className="aspect-[3/2] sm:aspect-video lg:aspect-[16/7]"
-          />
+          <FooterBand className="aspect-[3/2] sm:aspect-video lg:aspect-[16/7]" />
         </div>
       </section>
 

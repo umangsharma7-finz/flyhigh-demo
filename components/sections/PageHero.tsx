@@ -18,8 +18,6 @@ type PageHeroProps = {
    * industry pages have one button that keeps its own width (pass "").
    */
   actionsClassName?: string;
-  /** Size of the placeholder. Most pages use 4:3; /routes has a square globe. */
-  sceneClassName?: string;
 };
 
 /**
@@ -34,7 +32,6 @@ export function PageHero({
   scene,
   actions,
   actionsClassName = "flex flex-col gap-3 sm:flex-row",
-  sceneClassName = "aspect-[4/3]",
 }: PageHeroProps) {
   return (
     <section className="pt-8">
@@ -47,7 +44,7 @@ export function PageHero({
             <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">{intro}</p>
             {actions && <div className={`mt-8 ${actionsClassName}`}>{actions}</div>}
           </div>
-          {typeof scene === "string" ? <ScenePlaceholder label={scene} className={sceneClassName} /> : scene}
+          {typeof scene === "string" ? <ScenePlaceholder label={scene} className="aspect-[4/3]" /> : scene}
         </div>
       </Container>
     </section>

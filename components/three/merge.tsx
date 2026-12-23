@@ -20,9 +20,12 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  *
  * Anything that animates must stay separate: mark its group with
  * `userData={{ dynamic: true }}` and it (and everything under it) is left as is.
+ *
+ * `single` puts everything in one shadow-casting mesh, which saves a draw call; worth it
+ * for small moving things.
  */
 
-function bake(root: Group) {
+function bake(root: Group, single: boolean) {
   root.updateWorldMatrix(true, true);
   const toRoot = new Matrix4().copy(root.matrixWorld).invert();
   const buckets: Record<"cast" | "plain", BufferGeometry[]> = { cast: [], plain: [] };
@@ -43,7 +46,7 @@ function bake(root: Group) {
         for (let i = 0; i < n; i++) colours.set([r, gr, b], i * 3);
         g.setAttribute("color", new BufferAttribute(colours, 3));
       }
-      buckets[o.castShadow ? "cast" : "plain"].push(g);
+      buckets[single || o.castShadow ? "cast" : "plain"].push(g);
       o.visible = false;
       hidden.push(o);
     }
@@ -75,11 +78,11 @@ function bake(root: Group) {
   };
 }
 
-export function Static({ children }: { children: ReactNode }) {
+export function Static({ single = false, children }: { single?: boolean; children: ReactNode }) {
   const root = useRef<Group>(null);
   useLayoutEffect(() => {
     if (!root.current) return;
-    return bake(root.current);
-  }, []);
+    return bake(root.current, single);
+  }, [single]);
   return <group ref={root}>{children}</group>;
 }

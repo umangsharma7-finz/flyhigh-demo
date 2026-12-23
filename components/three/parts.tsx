@@ -355,12 +355,15 @@ export function Crane({
   hoistRef,
   loadRef,
   loadColor = PALETTE.orange,
+  cableRef,
 }: {
   position: Vec3;
   trolleyRef?: Ref<Group>;
   hoistRef?: Ref<Group>;
   loadRef?: Ref<Group>;
   loadColor?: string;
+  /** One unit of cable below the trolley: set its scale.y to follow the hoist (instead of the short fixed ones). */
+  cableRef?: Ref<Group>;
 }) {
   const { height: H, span, depth, reach, front } = GANTRY;
   const blue = PALETTE.craneBlue;
@@ -407,10 +410,21 @@ export function Crane({
         <Static>
           <Box size={[span + 0.1, 0.3, 0.55]} position={[0, -0.2, 0]} color={PALETTE.white} />
         </Static>
+        {cableRef && (
+          <group ref={cableRef}>
+            <Static>
+              {[-0.3, 0.3].map((x) => (
+                <Box key={x} size={[0.02, 1, 0.02]} position={[x, -0.5, 0]} color={PALETTE.steel} shadow={false} />
+              ))}
+            </Static>
+          </group>
+        )}
         <group ref={hoistRef} position={[0, -1.2, 0]}>
           <Static>
-            <Box size={[0.02, 1, 0.02]} position={[-0.3, 0.55, 0]} color={PALETTE.steel} shadow={false} />
-            <Box size={[0.02, 1, 0.02]} position={[0.3, 0.55, 0]} color={PALETTE.steel} shadow={false} />
+            {!cableRef &&
+              [-0.3, 0.3].map((x) => (
+                <Box key={x} size={[0.02, 1, 0.02]} position={[x, 0.55, 0]} color={PALETTE.steel} shadow={false} />
+              ))}
             <Box size={[BOX.short - 0.1, 0.07, BOX.w + 0.06]} position={[0, 0.04, 0]} color={PALETTE.yellow} />
           </Static>
           <group ref={loadRef}>
