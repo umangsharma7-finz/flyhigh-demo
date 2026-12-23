@@ -2,6 +2,7 @@ import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceList } from "@/components/sections/services/ServiceList";
 import { WhatClientsGet } from "@/components/sections/services/WhatClientsGet";
+import { HeroScene } from "@/components/three/HeroScene";
 import { pageMetadata } from "@/lib/site";
 
 const title = "Services | FlyHigh Freight Services";
@@ -18,7 +19,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Six freight services from one Mumbai forwarder"
         intro="Import and export freight forwarding, by air and sea. Take one service, or hand over the whole movement door to door."
-        scene="3D: services overview"
+        scene={<HeroScene scene="services" />}
       />
       <ServiceList />
       <WhatClientsGet />

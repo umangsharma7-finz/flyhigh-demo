@@ -3,6 +3,7 @@ import { IndustryBlocks } from "@/components/sections/IndustryBlocks";
 import { PageHero } from "@/components/sections/PageHero";
 import { ClientMarquee } from "@/components/ui/ClientMarquee";
 import { Container } from "@/components/ui/Container";
+import { HeroScene } from "@/components/three/HeroScene";
 import { allClients } from "@/lib/industries";
 import { pageMetadata } from "@/lib/site";
 
@@ -20,7 +21,7 @@ export default function IndustriesPage() {
         eyebrow="Industries"
         title="Industries we ship for"
         intro="A camera kit has to come back, a machine can't be jolted and a chemical needs its papers in order. FlyHigh ships for film, engineering, chemical and pharmaceutical companies, and takes on auto parts and garments."
-        scene="3D: industries overview"
+        scene={<HeroScene scene="industries" />}
       />
       <section className="mt-12">
         <Container>

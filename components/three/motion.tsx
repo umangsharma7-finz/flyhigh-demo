@@ -2,6 +2,7 @@
 
 import { useFrame } from "@react-three/fiber";
 import { createContext, useContext, useRef, type ReactNode, type RefObject } from "react";
+import type { Group } from "three";
 import { STILL_TIME } from "@/components/three/look";
 
 /*
@@ -37,6 +38,13 @@ export function loop(t: number, period: number, offset = 0) {
 export function ease(p: number, from: number, to: number) {
   const x = Math.min(1, Math.max(0, (p - from) / (to - from)));
   return x * x * (3 - 2 * x);
+}
+
+/** Grow or shrink a load; at nothing it is hidden, which also saves its draw calls. */
+export function pop(group: Group | null, size: number) {
+  if (!group) return;
+  group.visible = size > 0.01;
+  group.scale.setScalar(Math.max(0.01, size));
 }
 
 /** Value at time `t` along [time, value] keyframes, easing in and out of each one. */

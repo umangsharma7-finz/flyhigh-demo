@@ -1,23 +1,24 @@
 "use client";
 
-import { useRef, type Ref } from "react";
+import { useRef } from "react";
 import type { Group } from "three";
+import { circuit } from "@/components/three/circuit";
 import { PALETTE } from "@/components/three/look";
 import { Static } from "@/components/three/merge";
-import { ease, loop, track, useSceneFrame } from "@/components/three/motion";
+import { ease, loop, pop, track, useSceneFrame } from "@/components/three/motion";
 import {
   Barrier,
   Booth,
   Box,
   ContainerStack,
-  Crane,
   Crate,
   Cyl,
   DocumentBoard,
   EdgedCase,
   Forklift,
-  GANTRY,
   LampPost,
+  Lorry,
+  Parcel,
   Plane,
   Platform,
   SHIP_DECK,
@@ -31,6 +32,7 @@ import {
 } from "@/components/three/parts";
 import { PinLinks, PinTracker, type Pin } from "@/components/three/pins";
 import { Stage, type Bounds, type SceneProps } from "@/components/three/Stage";
+import { UnloadingCrane } from "@/components/three/unloading";
 import { yardTime } from "@/components/three/yard";
 import { serviceHref, services } from "@/lib/services";
 
@@ -70,94 +72,25 @@ const PINS: Pin[] = services
 
 /* ---- The lorries' circuit: right along the front, up the side, back along the rear. ---- */
 const ROAD = { left: -11, right: 11.3, front: 5.1, rear: -0.75, corner: 1.3 };
-const LEGS = [ROAD.right - ROAD.left - 2 * ROAD.corner, ROAD.front - ROAD.rear - 2 * ROAD.corner];
-const BEND = (Math.PI / 2) * ROAD.corner;
-const LAP = 2 * (LEGS[0] + LEGS[1] + 2 * BEND);
+const TRACK = circuit(ROAD);
 const LAP_SECONDS = 35.5;
 const STOP = { x: -1.9, seconds: 1.8 };
-const SPEED = LAP / (LAP_SECONDS - STOP.seconds);
+const SPEED = TRACK.length / (LAP_SECONDS - STOP.seconds);
 const STOP_AT = (STOP.x - ROAD.left - ROAD.corner) / SPEED; // seconds into the lap
-
-/** Place and heading `d` along the circuit, from the start of the front road. */
-function onRoad(d: number) {
-  let x = ROAD.left + ROAD.corner;
-  let z = ROAD.front;
-  for (let side = 0; ; side++) {
-    const heading = (side * Math.PI) / 2; // 0 is +x, a quarter turn is -z
-    const leg = LEGS[side % 2];
-    const [dx, dz] = [Math.cos(heading), -Math.sin(heading)];
-    if (d <= leg || side === 3) {
-      const along = Math.min(d, leg);
-      const bend = Math.max(0, d - leg) / ROAD.corner;
-      return bend ? cornerAt(x + dx * leg, z + dz * leg, heading, bend) : { x: x + dx * along, z: z + dz * along, heading };
-    }
-    d -= leg;
-    const start = { x: x + dx * leg, z: z + dz * leg };
-    if (d <= BEND) return cornerAt(start.x, start.z, heading, d / ROAD.corner);
-    d -= BEND;
-    const end = cornerAt(start.x, start.z, heading, Math.PI / 2);
-    x = end.x;
-    z = end.z;
-  }
-}
-
-/** Turning left from (x, z): `angle` radians into the bend. */
-function cornerAt(x: number, z: number, heading: number, angle: number) {
-  const r = ROAD.corner;
-  const [cx, cz] = [x - Math.sin(heading) * r, z - Math.cos(heading) * r];
-  const h = heading + angle;
-  return { x: cx + Math.sin(h) * r, z: cz + Math.cos(h) * r, heading: h };
-}
 
 /** Seconds into its lap of each lorry in the first frame. */
 const LORRIES = [-0.5, 26.5, 16.3];
 
 const PLANE = { period: 46, x: 8.3, z: 4.4, height: 4.4 };
 
-/* ---- The crane: a box off the ship, down to the quay, back for the next. ---- */
-const CRANE = { x: 8.2, z: -2.6, scale: 0.75, period: 10.8 };
+/* ---- The crane and its ship. ---- */
+const CRANE = { x: 8.2, z: -2.6, scale: 0.75 };
 const OVER_SHIP = -3;
 const OVER_QUAY = 1.35;
 const SHIP = { x: 7.7, z: CRANE.z + OVER_SHIP * CRANE.scale, scale: 0.62 };
-const hoistFor = (floor: number) => floor / CRANE.scale - GANTRY.height + BOX.h;
-const RAISED = -0.9;
-const TROLLEY = [[0, OVER_QUAY], [1.6, OVER_QUAY], [3.6, OVER_SHIP], [6.4, OVER_SHIP], [8.6, OVER_QUAY], [10.8, OVER_QUAY]] as const;
-const ON_SHIP = hoistFor((SHIP_DECK + BOX.h) * SHIP.scale);
-const ON_QUAY = hoistFor(0);
-const HOIST = [[0, ON_QUAY], [0.4, ON_QUAY], [1.8, RAISED], [3.4, RAISED], [4.6, ON_SHIP], [5.2, ON_SHIP], [6.4, RAISED], [8.6, RAISED], [10.4, ON_QUAY], [10.8, ON_QUAY]] as const;
 
 const LIFT_PERIOD = 9;
 const FORK_PERIOD = 8;
-
-/** Grow or shrink a load; at nothing it is hidden, which also saves its draw calls. */
-function pop(group: Group | null, size: number) {
-  if (!group) return;
-  group.visible = size > 0.01;
-  group.scale.setScalar(Math.max(0.01, size));
-}
-
-/** A lorry baked into one mesh, centred on its group. */
-function Lorry({ ref, cab, box, length, stripe }: { ref: Ref<Group>; cab: string; box: string; length: number; stripe?: string }) {
-  return (
-    <group ref={ref}>
-      <Static single>
-        <group scale={0.9} position={[truckCentre(length) * 0.9, 0, 0]}>
-          <Truck cabColor={cab} containerColor={box} containerLength={length} stripe={stripe} />
-        </group>
-      </Static>
-    </group>
-  );
-}
-
-function Parcel({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      <Box size={[0.62, 0.05, 0.56]} position={[0, 0.025, 0]} color={steel} />
-      <Box size={[0.58, 0.5, 0.52]} position={[0, 0.3, 0]} color={white} />
-      <Box size={[0.59, 0.08, 0.53]} position={[0, 0.4, 0]} color={craneBlue} shadow={false} />
-    </group>
-  );
-}
 
 function Animated() {
   const orangeLorry = useRef<Group>(null);
@@ -165,11 +98,6 @@ function Animated() {
   const blueLorry = useRef<Group>(null);
   const arm = useRef<Group>(null);
   const plane = useRef<Group>(null);
-  const trolley = useRef<Group>(null);
-  const hoist = useRef<Group>(null);
-  const load = useRef<Group>(null);
-  const cable = useRef<Group>(null);
-  const dropped = useRef<Group>(null);
   const lift = useRef<Group>(null);
   const liftLoad = useRef<Group>(null);
   const forklift = useRef<Group>(null);
@@ -181,7 +109,7 @@ function Animated() {
     [orangeLorry, greenLorry, blueLorry].forEach((lorry, i) => {
       const t = loop(u, LAP_SECONDS, LORRIES[i]) * LAP_SECONDS;
       const driving = t < STOP_AT ? t : Math.max(STOP_AT, t - STOP.seconds);
-      const { x, z, heading } = onRoad(driving * SPEED);
+      const { x, z, heading } = TRACK.at(driving * SPEED);
       lorry.current?.position.set(x, 0, z);
       if (lorry.current) lorry.current.rotation.y = heading;
       open += ease(t, STOP_AT + 0.9, STOP_AT + 1.6) - ease(t, STOP_AT + 4.4, STOP_AT + 5.2);
@@ -194,14 +122,6 @@ function Animated() {
       plane.current.position.set(PLANE.x * Math.cos(a), PLANE.height, -3.9 + PLANE.z * Math.sin(a));
       plane.current.rotation.set(0.18, Math.atan2(-PLANE.z * Math.cos(a), -PLANE.x * Math.sin(a)), 0, "YXZ");
     }
-
-    const c = loop(u, CRANE.period) * CRANE.period;
-    const y = track(c, HOIST);
-    if (trolley.current) trolley.current.position.z = track(c, TROLLEY);
-    if (hoist.current) hoist.current.position.y = y;
-    if (cable.current) cable.current.scale.y = -y;
-    if (load.current) load.current.visible = c > 4.9 && c < 10.6;
-    pop(dropped.current, c >= 10.6 ? 1 : 1 - ease(c, 1.9, 2.6));
 
     // Scissor lift: a parcel up to the freighter's cargo door.
     const l = loop(u, LIFT_PERIOD) * LIFT_PERIOD;
@@ -220,17 +140,14 @@ function Animated() {
       <Lorry ref={blueLorry} cab={white} box={craneBlue} length={2.7} />
       <Static>
         <Barrier position={[-0.09, 0, 4.2]} length={1.1} armRef={arm} />
-        <group position={[CRANE.x, 0, CRANE.z]} scale={CRANE.scale}>
-          <Crane position={[0, 0, 0]} trolleyRef={trolley} hoistRef={hoist} loadRef={load} loadColor={orange} cableRef={cable} />
-        </group>
       </Static>
-      <group ref={dropped} position={[CRANE.x, 0, CRANE.z + OVER_QUAY * CRANE.scale]}>
-        <Static single>
-          <group scale={CRANE.scale}>
-            <ContainerStack layout={[[orange]]} length={BOX.short} />
-          </group>
-        </Static>
-      </group>
+      <UnloadingCrane
+        position={[CRANE.x, 0, CRANE.z]}
+        scale={CRANE.scale}
+        overShip={OVER_SHIP}
+        overQuay={OVER_QUAY}
+        shipFloor={(SHIP_DECK + BOX.h) * SHIP.scale}
+      />
       <group ref={plane}>
         <Static single>
           <Plane scale={0.62} />

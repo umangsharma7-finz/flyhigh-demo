@@ -86,11 +86,16 @@ type SceneCanvasProps = {
 
 export function SceneCanvas({ label, className = "", scene: Scene, bleed }: SceneCanvasProps) {
   const box = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false); // near the viewport
-  const [supported, setSupported] = useState(true);
+  // Which opening of the scene is on: 0 while closed, a new number each time it opens. The
+  // scene is keyed by it and `ready` belongs to one number, so the placeholder always fades
+  // out for the scene that is really there, even when closing and reopening come so close
+  // together that React handles them as one update.
+  const [session, setSession] = useState(0);
+  const [readySession, setReadySession] = useState(0);
+  const openings = useRef(0);
   const [visible, setVisible] = useState(false); // on screen right now
-  const [ready, setReady] = useState(false);
   const reducedMotion = useReducedMotion();
+  const ready = session !== 0 && readySession === session;
 
   useEffect(() => {
     const el = box.current;
@@ -99,17 +104,15 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
     const near = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        const ok = webglAvailable();
-        setSupported(ok);
-        setMounted(ok);
+        if (!webglAvailable()) return; // the placeholder stays
+        const next = ++openings.current;
+        setSession((open) => open || next);
       },
       { rootMargin: OPEN_MARGIN },
     );
     const far = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) return;
-        setMounted(false);
-        setReady(false);
+        if (!entry.isIntersecting) setSession(0);
       },
       { rootMargin: CLOSE_MARGIN },
     );
@@ -124,8 +127,7 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
       onScreen.disconnect();
       // Next keeps the page you just left hidden, and runs this when it hides it: close the
       // scene, or contexts would pile up while browsing. Coming back opens it again.
-      setMounted(false);
-      setReady(false);
+      setSession(0);
       setVisible(false);
     };
   }, []);
@@ -137,9 +139,9 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
         bleed={bleed}
         className={`absolute inset-0 h-full transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
       />
-      {mounted && supported && (
-        <SceneBoundary>
-          <Scene active={visible} reducedMotion={reducedMotion} onReady={() => setReady(true)} />
+      {session !== 0 && (
+        <SceneBoundary key={session}>
+          <Scene active={visible} reducedMotion={reducedMotion} onReady={() => setReadySession(session)} />
         </SceneBoundary>
       )}
     </div>

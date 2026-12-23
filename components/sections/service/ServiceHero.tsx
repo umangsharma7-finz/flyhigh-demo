@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
+import { HeroScene } from "@/components/three/HeroScene";
 import type { Service } from "@/lib/services";
 
 export function ServiceHero({ service }: { service: Service }) {
@@ -13,7 +14,7 @@ export function ServiceHero({ service }: { service: Service }) {
       eyebrow="Service"
       title={service.name}
       intro={service.intro}
-      scene={service.scene}
+      scene={<HeroScene scene={service.scene} />}
       actions={
         <>
           <Button href="/quote">Get a quote</Button>

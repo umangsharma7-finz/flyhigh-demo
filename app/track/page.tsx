@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { TickList } from "@/components/ui/TickList";
+import { HeroScene } from "@/components/three/HeroScene";
 import { contact, whatsappHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/site";
 
@@ -22,7 +23,7 @@ export default function TrackPage() {
         eyebrow="Tracking"
         title="Where is my shipment?"
         intro="FlyHigh gives every client tracking and documentation support through to delivery. Ask the team and they'll tell you where your cargo is and what happens next."
-        scene="3D: tracking"
+        scene={<HeroScene scene="track" />}
         actions={
           <>
             <Button

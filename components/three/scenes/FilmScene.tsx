@@ -5,7 +5,7 @@ import type { Group } from "three";
 import { PALETTE } from "@/components/three/look";
 import { Static } from "@/components/three/merge";
 import { ease, loop, track, useSceneFrame } from "@/components/three/motion";
-import { Box, Cyl, EdgedCase, LampPost, Tree, Truck, Worker, truckCentre } from "@/components/three/parts";
+import { Box, Clapperboard, Cyl, EdgedCase, LampPost, Tree, Truck, Worker, truckCentre } from "@/components/three/parts";
 import type { SceneProps } from "@/components/three/Stage";
 import { RoadTrip, Yard, YardGround, yardTime } from "@/components/three/yard";
 
@@ -202,18 +202,7 @@ export default function FilmScene(props: SceneProps) {
           <Box key={a} size={[1, 0.05, 0.06]} position={[4.94, 0.05, -0.57]} rotation={[0, a, 0]} color={steel} />
         ))}
         <Worker position={[5.45, 0, -1.1]} top={navy} hat={skin} />
-        <group position={[2.8, 0, 0.1]}>
-          <Cyl radius={0.025} height={0.4} position={[0, 0.2, -0.03]} color={steel} segments={6} />
-          <Box size={[0.75, 0.46, 0.06]} position={[0, 0.6, 0]} color={flightCase} />
-          {[0.68, 0.55].map((y, i) => (
-            <Box key={y} size={[i ? 0.52 : 0.3, 0.035, 0.02]} position={[i ? -0.02 : -0.13, y, 0.035]} color={white} shadow={false} />
-          ))}
-          <group position={[-0.36, 0.86, 0]} rotation={[0, 0, 0.62]}>
-            {Array.from({ length: 8 }, (_, i) => (
-              <Box key={i} size={[0.1, 0.1, 0.06]} position={[0.05 + i * 0.1, 0, 0]} color={i % 2 ? white : flightCase} />
-            ))}
-          </group>
-        </group>
+        <Clapperboard position={[2.8, 0, 0.1]} />
         <group position={[3.75, 0, 0]}>
           <Box size={[0.42, 0.05, 0.36]} position={[0, 0.34, 0]} color={navy} />
           {[-0.23, 0.23].map((x) => (

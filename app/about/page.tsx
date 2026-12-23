@@ -5,6 +5,7 @@ import { DetailSection } from "@/components/sections/DetailSection";
 import { PageHero } from "@/components/sections/PageHero";
 import { cardClasses } from "@/components/ui/Card";
 import { Portrait } from "@/components/ui/Portrait";
+import { HeroScene } from "@/components/three/HeroScene";
 import { pageMetadata } from "@/lib/site";
 
 const title = "About | FlyHigh Freight Services";
@@ -21,7 +22,7 @@ export default function AboutPage() {
         eyebrow="Since 2017"
         title="A Mumbai forwarder with partners around the world"
         intro="Formed in 2017, FlyHigh gives exporters and importers one window for the whole supply chain, by air and by sea."
-        scene="3D: about"
+        scene={<HeroScene scene="about" />}
       />
       <DetailSection
         title="What we do"

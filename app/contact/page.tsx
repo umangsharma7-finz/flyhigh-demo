@@ -4,6 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { TickList } from "@/components/ui/TickList";
+import { HeroScene } from "@/components/three/HeroScene";
 import { pageMetadata } from "@/lib/site";
 
 const title = "Contact | FlyHigh Freight Services";
@@ -20,7 +21,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Contact FlyHigh Freight Services"
         intro="The office is at Sahar Cargo in Andheri East, next to Mumbai's air cargo complex. Tell us what you need to ship."
-        scene="3D: contact"
+        scene={<HeroScene scene="contact" />}
       />
       <section>
         <Container>

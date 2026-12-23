@@ -2,14 +2,14 @@
 
 import { useRef, type ReactNode } from "react";
 import type { Group } from "three";
-import { PALETTE, STILL_TIME } from "@/components/three/look";
+import { PALETTE, STILL_TIME, type Fit, type View } from "@/components/three/look";
 import { ease, loop, useSceneFrame } from "@/components/three/motion";
 import { Box, Platform } from "@/components/three/parts";
 import { Stage, type Bounds, type SceneProps } from "@/components/three/Stage";
 
 /*
- * What the five industry scenes share: the same 16 x 10 slab, the same slowly drifting
- * camera (from the left or from the right), and a road along the front with lorries
+ * What the industry scenes and the service heroes share: the same 16 x 10 slab, the same
+ * slowly drifting camera (from the left, the right or an angle of its own), and a road along the front with lorries
  * driving up and down it. Measured on the reference. All of a scene's times count from
  * its first frame, which is also the still frame for reduced motion: use yardTime().
  */
@@ -35,25 +35,44 @@ const TURN = 0.8;
 /** Seconds since the scene's first frame. */
 export const yardTime = (t: number) => t - STILL_TIME;
 
-/** The canvas for a yard scene; `from` is the side it is filmed from. */
-export function Yard({ from, children, ...props }: SceneProps & { from: "left" | "right"; children: ReactNode }) {
+type YardProps = SceneProps & {
+  /** The side it is filmed from, or an exact camera angle. */
+  from: "left" | "right" | View;
+  /** Other margins than the industry scenes' (FIT above). */
+  fit?: Partial<Fit>;
+  children: ReactNode;
+};
+
+/** The canvas for a yard scene. */
+export function Yard({ from, fit, children, ...props }: YardProps) {
+  const view = typeof from === "string" ? { elevationDeg: ELEVATION, azimuthDeg: AZIMUTH[from] } : from;
   return (
-    <Stage {...props} bounds={BOUNDS} view={{ elevationDeg: ELEVATION, azimuthDeg: AZIMUTH[from] }} fit={FIT} sway={SWAY}>
+    <Stage {...props} bounds={BOUNDS} view={view} fit={{ ...FIT, ...fit }} sway={SWAY}>
       {children}
     </Stage>
   );
 }
 
+type YardGroundProps = {
+  road?: boolean;
+  dashes?: boolean;
+  /** Moves the road forwards or back. */
+  roadShift?: number;
+  depth?: number;
+  /** Slab colour: concrete, or water. */
+  color?: string;
+};
+
 /** The slab, with a road along the front unless `road` is false. Goes inside <Static>. */
-export function YardGround({ road = true, dashes = true }: { road?: boolean; dashes?: boolean }) {
+export function YardGround({ road = true, dashes = true, roadShift = 0, depth = DEPTH, color = PALETTE.concrete }: YardGroundProps) {
   return (
     <>
-      <Platform width={WIDTH} depth={DEPTH} color={PALETTE.concrete} radius={1.3} />
-      {road && <Box size={[ROAD.width, 0.02, ROAD.depth]} position={[0, 0.01, ROAD.z]} color={PALETTE.road} shadow={false} />}
+      <Platform width={WIDTH} depth={depth} color={color} radius={1.3} />
+      {road && <Box size={[ROAD.width, 0.02, ROAD.depth]} position={[0, 0.01, ROAD.z + roadShift]} color={PALETTE.road} shadow={false} />}
       {road &&
         dashes &&
         Array.from({ length: 7 }, (_, i) => (
-          <Box key={i} size={[0.74, 0.02, 0.06]} position={[-5.63 + i * 1.877, 0.025, ROAD.z]} color={PALETTE.marking} shadow={false} />
+          <Box key={i} size={[0.74, 0.02, 0.06]} position={[-5.63 + i * 1.877, 0.025, ROAD.z + roadShift]} color={PALETTE.marking} shadow={false} />
         ))}
     </>
   );

@@ -272,6 +272,68 @@ export const Truck = forwardRef<
   );
 });
 
+/** A lorry for a scene that drives it about or parks it: one mesh, centred on its group, at yard scale. */
+export function Lorry({
+  ref,
+  cab,
+  box,
+  length,
+  stripe,
+  position,
+  rotation,
+}: {
+  ref?: Ref<Group>;
+  cab: string;
+  box: string;
+  length: number;
+  stripe?: string;
+  position?: Vec3;
+  rotation?: Vec3;
+}) {
+  return (
+    <group ref={ref} position={position} rotation={rotation}>
+      <Static single>
+        <group scale={0.9} position={[truckCentre(length) * 0.9, 0, 0]}>
+          <Truck cabColor={cab} containerColor={box} containerLength={length} stripe={stripe} />
+        </group>
+      </Static>
+    </group>
+  );
+}
+
+/** Air cargo: a white box with a blue band on a metal base. */
+export function Parcel({ position }: { position?: Vec3 }) {
+  return (
+    <group position={position}>
+      <Box size={[0.62, 0.05, 0.56]} position={[0, 0.025, 0]} color={PALETTE.steel} />
+      <Box size={[0.58, 0.5, 0.52]} position={[0, 0.3, 0]} color={PALETTE.white} />
+      <Box size={[0.59, 0.08, 0.53]} position={[0, 0.4, 0]} color={PALETTE.craneBlue} shadow={false} />
+    </group>
+  );
+}
+
+/** Clapperboard on a stand, facing the viewer. Turn `armRef` by z to open it. */
+export function Clapperboard({ position, stand = 0.4, armRef }: { position: Vec3; stand?: number; armRef?: Ref<Group> }) {
+  return (
+    <group position={position}>
+      <Cyl radius={0.025} height={stand} position={[0, stand / 2, -0.03]} color={PALETTE.steel} segments={6} />
+      <group position={[0, stand - 0.4, 0]}>
+        <Box size={[0.75, 0.46, 0.06]} position={[0, 0.6, 0]} color={PALETTE.flightCase} />
+        {[0.68, 0.55].map((y, i) => (
+          <Box key={y} size={[i ? 0.52 : 0.3, 0.035, 0.02]} position={[i ? -0.02 : -0.13, y, 0.035]} color={PALETTE.white} shadow={false} />
+        ))}
+        <group ref={armRef} position={[-0.36, 0.86, 0]} rotation={[0, 0, 0.62]} userData={{ dynamic: !!armRef }}>
+          <Static single>
+            {Array.from({ length: 8 }, (_, i) => (
+              <Box key={i} size={[0.1, 0.1, 0.06]} position={[0.05 + i * 0.1, 0, 0]} color={i % 2 ? PALETTE.white : PALETTE.flightCase} />
+            ))}
+          </Static>
+        </group>
+      </group>
+    </group>
+  );
+}
+
 /** Twin-engine airliner, nose towards +x. */
 export const Plane = forwardRef<Group, { position?: Vec3; rotation?: Vec3; scale?: number }>(function Plane(
   { position, rotation, scale = 1 },
@@ -438,9 +500,12 @@ export function Crane({
   );
 }
 
+/** Default size of a ship's bridge. */
+const BRIDGE = { length: 1.05, height: 1.9 };
+
 /** x of deck row `r` (stern first) relative to the ship's centre. */
-export function shipRowX(length: number, r: number) {
-  return -length / 2 + 2.0 + r * (BOX.short + 0.1);
+export function shipRowX(length: number, r: number, box: number = BOX.short, bridge = BRIDGE.length) {
+  return -length / 2 + 0.25 + bridge + box / 2 + r * (box + 0.1);
 }
 
 /** Height of the deck the containers stand on, relative to the ship's position. */
@@ -451,13 +516,18 @@ export function Ship({
   position,
   length = 10.6,
   beam = 1.6,
+  boxLength = BOX.short,
+  bridge = BRIDGE,
   deckRows,
 }: {
   position: Vec3;
   length?: number;
   beam?: number;
-  /** Container rows on deck, stern to bow: each an array of [colour, height in boxes]. */
-  deckRows: [string, number][][];
+  /** Length of the containers on deck. */
+  boxLength?: number;
+  bridge?: { length: number; height: number };
+  /** Container rows on deck, stern to bow: each an array of [colour (or one per level), height in boxes]. */
+  deckRows: [string | string[], number][][];
 }) {
   const hull = useMemo(() => {
     const s = new Shape();
@@ -482,20 +552,20 @@ export function Ship({
       <mesh geometry={hull} material={material(PALETTE.hull)} scale={[1, hullHeight, 1]} position={[0, 0.1, 0]} castShadow receiveShadow />
       <mesh geometry={hull} material={material(PALETTE.deck)} scale={[0.985, 0.04, 0.95]} position={[0, 0.1 + hullHeight, 0]} receiveShadow />
       {/* Bridge, funnel and mast at the stern */}
-      <Box size={[1.05, 1.9, beam * 0.86]} position={[-l + 0.75, hullHeight + 1.05, 0]} color={PALETTE.white} />
-      <Box size={[0.03, 0.18, beam * 0.7]} position={[-l + 1.28, hullHeight + 1.65, 0]} color={PALETTE.glass} shadow={false} />
-      <Cyl radius={0.22} height={0.6} position={[-l + 0.45, hullHeight + 2.3, -0.2]} color={PALETTE.navy} segments={10} />
-      <Cyl radius={0.225} height={0.12} position={[-l + 0.45, hullHeight + 2.4, -0.2]} color={PALETTE.craneBlue} segments={10} />
-      <Cyl radius={0.03} height={0.8} position={[-l + 1.0, hullHeight + 2.3, 0.35]} color={PALETTE.steel} segments={4} />
+      <Box size={[bridge.length, bridge.height, beam * 0.86]} position={[-l + 0.225 + bridge.length / 2, hullHeight + 0.1 + bridge.height / 2, 0]} color={PALETTE.white} />
+      <Box size={[0.03, 0.18, beam * 0.7]} position={[-l + 0.23 + bridge.length, bridge.height + 0.55, 0]} color={PALETTE.glass} shadow={false} />
+      <Cyl radius={0.22} height={0.6} position={[-l + 0.45, bridge.height + 1.2, -0.2]} color={PALETTE.navy} segments={10} />
+      <Cyl radius={0.225} height={0.12} position={[-l + 0.45, bridge.height + 1.3, -0.2]} color={PALETTE.craneBlue} segments={10} />
+      <Cyl radius={0.03} height={0.8} position={[-l - 0.05 + bridge.length, bridge.height + 1.2, 0.35]} color={PALETTE.steel} segments={4} />
       {/* Containers on deck */}
       {deckRows.map((row, r) => {
-        const x = shipRowX(length, r);
+        const x = shipRowX(length, r, boxLength, bridge.length);
         return row.map(([color, count], i) =>
           Array.from({ length: count }, (_, level) => (
             <Container
               key={`${r}-${i}-${level}`}
-              color={color}
-              length={BOX.short}
+              color={typeof color === "string" ? color : color[level]}
+              length={boxLength}
               position={[x, SHIP_DECK + level * BOX.h, (i - (row.length - 1) / 2) * (BOX.w + BOX.gap)]}
             />
           )),
@@ -521,6 +591,49 @@ export function Tree({ position, radius = 0.5 }: { position: Vec3; radius?: numb
         castShadow
         receiveShadow
       />
+    </group>
+  );
+}
+
+/** A smooth boulder, half in the ground: `size` is its half-width, height and half-depth. */
+export function Rock({ position, size, color }: { position: Vec3; size: Vec3; color: string }) {
+  return <mesh geometry={crown} material={material(color)} scale={size} position={position} castShadow receiveShadow />;
+}
+
+const nose = new IcosahedronGeometry(1, 11); // fine enough to look round when flat-shaded
+
+/** Parked cargo plane, nose towards +x, dark cargo door on its near side. `position` is on the ground, mid-fuselage. */
+export function Freighter({ position }: { position: Vec3 }) {
+  const { white, steel, rubber, pane, craneBlue, flightCase } = PALETTE;
+  const y = 1.25;
+  const r = 0.6;
+  return (
+    <group position={position}>
+      <Cyl radius={r} height={6.3} position={[0.15, y, 0]} rotation={[0, 0, Math.PI / 2]} color={white} segments={56} />
+      <mesh geometry={nose} material={material(white)} scale={[1.05, r, r]} position={[3.3, y, 0]} castShadow receiveShadow />
+      <Cyl radius={0.16} radiusBottom={r} height={2.1} position={[-4.03, y + 0.18, 0]} rotation={[0, 0, Math.PI / 2 - 0.16]} color={white} segments={56} />
+      {/* Cockpit windows and cargo door */}
+      {[1, -1].map((side) => (
+        <Box key={side} size={[0.42, 0.18, 0.05]} position={[3.78, y + 0.25, side * 0.47]} rotation={[-side * 0.45, side * 0.42, 0]} color={pane} shadow={false} />
+      ))}
+      <Box size={[1.4, 0.36, 0.05]} position={[1.27, y + 0.2, 0.56]} rotation={[-0.35, 0, 0]} color={flightCase} shadow={false} />
+      {/* Wings with their engines, tailplane */}
+      {[1, -1].map((side) => (
+        <group key={side}>
+          <Box size={[1.6, 0.1, 4.7]} position={[-0.6, y - 0.28, side * 2.3]} rotation={[0, -side * 0.36, 0]} color={white} />
+          <Cyl radius={0.25} height={1.05} position={[0.35, 0.62, side * 1.6]} rotation={[0, 0, Math.PI / 2]} color={PALETTE.grey} segments={18} />
+          <Cyl radius={0.2} height={0.03} position={[0.88, 0.62, side * 1.6]} rotation={[0, 0, Math.PI / 2]} color={rubber} segments={18} shadow={false} />
+          <Box size={[0.8, 0.07, 1.6]} position={[-4.6, y + 0.3, side * 0.9]} rotation={[0, -side * 0.36, 0]} color={white} />
+        </group>
+      ))}
+      <Box size={[0.85, 1.65, 0.09]} position={[-4.55, y + 1.15, 0]} rotation={[0, 0, 0.45]} color={craneBlue} />
+      {/* Landing gear */}
+      {[[2.95, 0], [-0.7, 0.6], [-0.7, -0.6]].map(([x, z]) => (
+        <group key={`${x}${z}`} position={[x, 0, z]}>
+          <Cyl radius={0.05} height={0.6} position={[0, 0.5, 0]} color={steel} segments={6} />
+          <Cyl radius={0.17} height={0.16} position={[0, 0.17, 0]} rotation={[Math.PI / 2, 0, 0]} color={rubber} segments={14} />
+        </group>
+      ))}
     </group>
   );
 }

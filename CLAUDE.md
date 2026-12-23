@@ -6,7 +6,7 @@ Practice project: replicate the homepage of https://flyhigh-freight-redo.vercel.
 - ONE step per prompt. Explain the plan in a few lines, build only what the prompt asks, then stop.
 - Copy the reference as-is: same layout, spacing, type and colours. No redesign, no extra features.
 - Homepage only. Links to other pages can point to "#".
-- 3D scenes: the reference has ~9 small WebGL isometric scenes. Do NOT build them unless a prompt asks. Use a placeholder panel instead: a rounded rectangle in #E4F2FB with a faint 1px #D8E0EA border and a small mono label like "3D: port scene", at the same size and position.
+- 3D scenes: all built now (see "3D scenes" below). The placeholder panel is only the loading and no-WebGL state: a rounded rectangle in #E4F2FB with a faint 1px #D8E0EA border and a small mono label like "3D: port scene", at the same size and position.
 - All page text is in content.md. Use it word for word.
 - Client logos / photos: use simple placeholders (initials in a circle, grey boxes). Don't hotlink assets from the reference site.
 
@@ -36,7 +36,7 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "EVERYTHING WE DO" band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 16)
+## Current state (after step 17)
 All 23 pages of the reference are built and match it, so the "Homepage only" and "#" rules above no longer apply; inner-page text comes from the reference pages, not content.md. Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
@@ -48,29 +48,30 @@ Things that are easy to break:
 - The quote form never posts anywhere: it builds WhatsApp / mailto links client-side, like the reference.
 
 ### 3D scenes
-Built so far: the homepage hero port scene (step 13), the Door to door road scene (step 14), the five industry scenes (step 15), and the globe and footer scenes (step 16). The rest are still placeholders, all `<ScenePlaceholder label=...>` (components/ui/ScenePlaceholder.tsx, aria-hidden). Service scene labels live in lib/services.ts (`scene`). In lib/industries.ts `scene` is a key (film, factory, chemicals, autoParts, garments) that components/three/IndustryScene.tsx maps to the scene and its label.
+Every scene of the reference is built (steps 13 to 17). `<ScenePlaceholder>` (components/ui/ScenePlaceholder.tsx, aria-hidden) is used only inside SceneCanvas, as the loading and no-WebGL state; the labels below are what it shows. In lib/industries.ts `scene` is a key (film, factory, chemicals, autoParts, garments) for components/three/IndustryScene.tsx; in lib/services.ts it is a key (air, sea, customs, warehouse, carnet, road) for components/three/HeroScene.tsx, which also has the five overview heroes (services, industries, about, contact, track). PageHero takes the scene as a node.
 | Page | Where | Label |
 | --- | --- | --- |
-| / | Hero | 3D: port scene (BUILT: components/three/scenes/PortScene.tsx) |
-| / | Door to door | 3D: road with 5 steps (BUILT: components/three/scenes/RoadScene.tsx) |
-| / and /industries | Industry blocks (3 big + 2 "Also shipped") | 3D: film set, 3D: factory, 3D: chemical plant, 3D: auto parts, 3D: garments (BUILT: scenes/FilmScene, FactoryScene, ChemicalScene, AutoPartsScene, GarmentScene) |
-| / | Where we ship | 3D: globe (BUILT: scenes/GlobeScene.tsx, wrapper LaneGlobe.tsx) |
-| /services | Hero | 3D: services overview |
-| /services/[slug] | Hero | 3D: air freight, 3D: sea freight, 3D: customs clearance, 3D: warehouse, 3D: ATA Carnet, 3D: road transport |
-| /industries | Hero | 3D: industries overview |
-| /industries/[slug] | Hero | same five scenes as the industry blocks (BUILT) |
-| /routes | Hero (square) | 3D: globe (BUILT, same scene) |
-| /about | Hero | 3D: about |
-| /contact | Hero | 3D: contact |
-| /track | Hero | 3D: tracking |
-| every page | Footer "Everything we do" band | 3D: footer scene (BUILT: scenes/FooterScene.tsx, wrapper FooterBand.tsx) |
+| / | Hero | 3D: port scene (components/three/scenes/PortScene.tsx) |
+| / | Door to door | 3D: road with 5 steps (components/three/scenes/RoadScene.tsx) |
+| / and /industries | Industry blocks (3 big + 2 "Also shipped") | 3D: film set, 3D: factory, 3D: chemical plant, 3D: auto parts, 3D: garments (scenes/FilmScene, FactoryScene, ChemicalScene, AutoPartsScene, GarmentScene) |
+| / | Where we ship | 3D: globe (scenes/GlobeScene.tsx, wrapper LaneGlobe.tsx) |
+| /services | Hero | 3D: services overview (scenes/ServicesScene.tsx: the homepage port, with lorries circling the quay) |
+| /services/[slug] | Hero | 3D: air freight, 3D: sea freight, 3D: customs clearance, 3D: warehouse, 3D: ATA Carnet, 3D: road transport (scenes/AirScene, SeaScene, CustomsScene, WarehouseScene, CarnetScene, DepotScene) |
+| /industries | Hero | 3D: industries overview (same scene as the warehouse service) |
+| /industries/[slug] | Hero | same five scenes as the industry blocks |
+| /routes | Hero (square) | 3D: globe (same scene) |
+| /about | Hero | 3D: about (same scene as air freight) |
+| /contact | Hero | 3D: contact (same scene as road transport) |
+| /track | Hero | 3D: tracking (scenes/TrackScene.tsx: SeaScene with other containers) |
+| every page | Footer "Everything we do" band | 3D: footer scene (scenes/FooterScene.tsx, wrapper FooterBand.tsx) |
 
 How a scene is built (components/three/), so every later scene looks and behaves the same:
 - look.ts: PALETTE, CAMERA (orthographic, 40° elevation, -23° azimuth; the reference is perspective, this is the closest ortho match), FIT and LIGHTS. Lights are tuned so a lit top face shows its palette colour. No three import.
 - Framing is automatic: every scene passes `bounds` (its ground box, pulled in by rounded corners) to Stage, and fitCamera() zooms so the ground fills the box's width and sits FIT.drop below the middle, as on the reference. Never hand-tune zoom per scene.
-- parts.tsx: low-poly parts made of shared boxes/cylinders and cached flat-shaded Lambert materials: Box, Cyl, Platform (rounded slab), Container (BOX sizes), ContainerStack, Truck (cargoRef), Plane, LampPost, Worker, Bollard, Crane (trolley/hoist/load refs, GANTRY sizes), Ship (shipRowX, SHIP_DECK), Warehouse, Building, Booth, DocumentBoard (stampRef), Barrier (armRef), Tree, Crate, Forklift (loadRef), Cone, DrumPallet, LiquidTank, EdgedCase, ClothesRail. A Truck without `containerColor` is a flatbed whose children are its load. Heights are sized so they read like the reference on screen with this camera.
+- parts.tsx: low-poly parts made of shared boxes/cylinders and cached flat-shaded Lambert materials: Box, Cyl, Platform (rounded slab), Container (BOX sizes), ContainerStack, Truck (cargoRef), Plane, LampPost, Worker, Bollard, Crane (trolley/hoist/load refs, GANTRY sizes), Ship (shipRowX, SHIP_DECK), Warehouse, Building, Booth, DocumentBoard (stampRef), Barrier (armRef), Tree, Crate, Forklift (loadRef), Cone, DrumPallet, LiquidTank, EdgedCase, ClothesRail, Lorry (a Truck baked into one mesh, centred, at yard scale), Parcel, Freighter (parked cargo plane), Clapperboard (armRef), Rock. A Truck without `containerColor` is a flatbed whose children are its load. Heights are sized so they read like the reference on screen with this camera.
 - merge.tsx: `<Static>` bakes everything inside it into one or two vertex-coloured meshes. Wrap all non-moving parts in it; mark moving groups `userData={{ dynamic: true }}` so they're left alone. The port scene went from 291 to 26 draw calls per frame.
-- yard.tsx: what the industry scenes share: the 16 x 10 slab (YardGround), the drifting camera from the left or right (Yard), and lorries going up and down the road (RoadTrip). Their keyframe times count from the first frame: use yardTime().
+- yard.tsx: what the industry scenes and the service heroes share: the 16 x 10 slab (YardGround), the drifting camera (Yard: `from` is "left", "right" or an exact angle, `fit` other margins), and lorries going up and down the road (RoadTrip). Their keyframe times count from the first frame: use yardTime().
+- circuit.ts: a rounded-rectangle track for lorries and tugs (`circuit({...}).at(distance)`). unloading.tsx: UnloadingCrane, a crane setting boxes from a ship on the quay. port.tsx: PortGround, the still part of the port scene, shared by PortScene and ServicesScene.
 - Moving groups also get their own `<Static>` inside, so they draw in one or two calls and no shared material keeps a closed scene's renderer in memory.
 - pins.tsx: HTML links pinned to points in a scene (the footer's six service pins, md and up).
 - Globe: arcs come from `places` in lib/lanes.ts, plus `otherPlaces` (arcs the reference shows that belong to no lane). Land dots are in landDots.ts, made from Natural Earth 1:110m land (public domain). Not linked to the lane list, like the reference.
@@ -78,7 +79,8 @@ How a scene is built (components/three/), so every later scene looks and behaves
 - motion.tsx: one SceneClock per scene; `useSceneFrame(t => ...)` with `loop()` / `ease()` / `track()` (keyframes). The clock only runs while frames draw, and stays at STILL_TIME under prefers-reduced-motion.
 - Stage.tsx: the shared Canvas (transparent, `flat`, soft shadows, dpr [1, 2], frameloop "always" only when on screen and motion is allowed, else "demand"; "never" until the shaders have compiled in the background). `resize={{ scroll: false }}` matters: without it scenes do not open until scrolling stops. A scene is `export default function XScene(props: SceneProps) { return <Stage {...props} bounds={...}>...</Stage> }`. Optional per scene: `view` (another camera angle), `fit` (other margins) and `sway` (slow camera drift); the road scene uses all three, the hero none.
 - SceneCanvas.tsx: client wrapper with no three import. It mounts the scene 300px before it scrolls in, pauses it off screen, closes it (freeing its WebGL context) when it is over 900px away or its page is left, and keeps the ScenePlaceholder underneath until the first frame (no layout shift). With no WebGL, or if the scene errors, the placeholder stays.
-- WebGL contexts: one Canvas per scene, not a shared drei `<View>` canvas (that one is page-sized and fixed, so scenes lag behind while scrolling). Closing far-away scenes keeps at most 5 contexts alive.
+- Each opening of a scene has its own number (`session` in SceneCanvas): the scene is keyed by it and "ready" belongs to it. Do not go back to a plain `ready` boolean: when React merged a close and a reopen, the box stayed visible behind a running scene.
+- WebGL contexts: one Canvas per scene, not a shared drei `<View>` canvas (that one is page-sized and fixed, so scenes lag behind while scrolling). Closing far-away scenes keeps at most 5 contexts alive on the homepage and 6 on /industries.
 - A wrapper per scene (e.g. HeroPortScene.tsx) does `dynamic(() => import("./scenes/X"), { ssr: false })` and renders `<SceneCanvas label="3D: ..." className=<same size classes as the placeholder> scene={X} />`. three.js (~245 KB gzip) loads only in that lazy chunk.
 - Known console line: "THREE.Clock: This module has been deprecated" comes from inside @react-three/fiber 9.8, not our code.
 
