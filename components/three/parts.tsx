@@ -5,6 +5,7 @@ import {
   BoxGeometry,
   CylinderGeometry,
   ExtrudeGeometry,
+  IcosahedronGeometry,
   MeshLambertMaterial,
   Shape,
   type Group,
@@ -304,13 +305,21 @@ export function LampPost({ position, height = 4.6, facing = 0 }: { position: Vec
   );
 }
 
-/** Dock worker in a hi-vis vest. */
-export function Worker({ position }: { position: Vec3 }) {
+/** Person: a dock worker in a hi-vis vest and helmet, or anyone else with other colours. */
+export function Worker({
+  position,
+  top = PALETTE.hiVis,
+  hat = PALETTE.yellow,
+}: {
+  position: Vec3;
+  top?: string;
+  hat?: string;
+}) {
   return (
     <group position={position} scale={1.35}>
       <Box size={[0.16, 0.26, 0.14]} position={[0, 0.13, 0]} color={PALETTE.navy} />
-      <Box size={[0.2, 0.2, 0.16]} position={[0, 0.36, 0]} color={PALETTE.hiVis} />
-      <Box size={[0.12, 0.11, 0.12]} position={[0, 0.52, 0]} color={PALETTE.yellow} />
+      <Box size={[0.2, 0.2, 0.16]} position={[0, 0.36, 0]} color={top} />
+      <Box size={[0.12, 0.11, 0.12]} position={[0, 0.52, 0]} color={hat} />
     </group>
   );
 }
@@ -460,6 +469,184 @@ export function Ship({
           )),
         );
       })}
+    </group>
+  );
+}
+
+const crown = new IcosahedronGeometry(1, 4);
+
+/** Round tree on a short trunk; `radius` is the crown's. */
+export function Tree({ position, radius = 0.5 }: { position: Vec3; radius?: number }) {
+  const trunk = radius * 1.3;
+  return (
+    <group position={position}>
+      <Cyl radius={radius * 0.13} height={trunk} position={[0, trunk / 2, 0]} color={PALETTE.trunk} segments={6} />
+      <mesh
+        geometry={crown}
+        material={material(PALETTE.leaf)}
+        scale={radius}
+        position={[0, radius * 1.95, 0]}
+        castShadow
+        receiveShadow
+      />
+    </group>
+  );
+}
+
+/** Carton on a pallet. */
+export function Crate({ position, size = 0.36 }: { position: Vec3; size?: number }) {
+  return (
+    <group position={position}>
+      <Box size={[size * 1.12, 0.06, size * 1.12]} position={[0, 0.03, 0]} color={PALETTE.pallet} />
+      <Box size={[size, size * 0.85, size]} position={[0, 0.06 + size * 0.425, 0]} color={PALETTE.crate} />
+    </group>
+  );
+}
+
+/** Warehouse: white shed, grey roof, blue band and a dark door. `position` is the middle of its front, at ground level. */
+export function Warehouse({
+  position,
+  width = 2.75,
+  depth = 2.3,
+  height = 1.65,
+}: {
+  position: Vec3;
+  width?: number;
+  depth?: number;
+  height?: number;
+}) {
+  return (
+    <group position={position}>
+      <Box size={[width, height, depth]} position={[0, height / 2, -depth / 2]} color={PALETTE.white} />
+      <Box size={[width + 0.03, 0.2, depth + 0.03]} position={[0, height - 0.24, -depth / 2]} color={PALETTE.craneBlue} />
+      <Box size={[width + 0.24, 0.12, depth + 0.24]} position={[0, height + 0.06, -depth / 2]} color={PALETTE.grey} />
+      <Box size={[width * 0.38, height * 0.56, 0.04]} position={[width * 0.03, height * 0.28, 0.01]} color={PALETTE.rubber} shadow={false} />
+    </group>
+  );
+}
+
+/** Two-storey office or shop: navy roof, tan band, windows and a door. `position` as for Warehouse. */
+export function Building({
+  position,
+  width = 2.57,
+  depth = 2.1,
+  height = 2.35,
+}: {
+  position: Vec3;
+  width?: number;
+  depth?: number;
+  height?: number;
+}) {
+  const upper = height * 0.8;
+  const lower = height * 0.29;
+  return (
+    <group position={position}>
+      <Box size={[width, height, depth]} position={[0, height / 2, -depth / 2]} color={PALETTE.white} />
+      <Box size={[width + 0.24, 0.13, depth + 0.24]} position={[0, height + 0.065, -depth / 2]} color={PALETTE.hull} />
+      <Box size={[width + 0.08, 0.3, 0.16]} position={[0, height * 0.57, 0.04]} color={PALETTE.tan} />
+      {[-0.31, 0, 0.31].map((x) => (
+        <Box key={x} size={[width * 0.23, height * 0.2, 0.03]} position={[x * width, upper, 0.01]} color={PALETTE.pane} shadow={false} />
+      ))}
+      {[-0.33, 0.33].map((x) => (
+        <Box key={x} size={[width * 0.24, height * 0.24, 0.03]} position={[x * width, lower, 0.01]} color={PALETTE.pane} shadow={false} />
+      ))}
+      <Box size={[width * 0.28, height * 0.4, 0.04]} position={[0, height * 0.2, 0.01]} color={PALETTE.rubber} shadow={false} />
+    </group>
+  );
+}
+
+/** Customs booth: white base, glass all round, navy roof. */
+export function Booth({ position }: { position: Vec3 }) {
+  return (
+    <group position={position}>
+      <Box size={[0.82, 0.5, 0.75]} position={[0, 0.25, 0]} color={PALETTE.white} />
+      <Box size={[0.76, 0.34, 0.69]} position={[0, 0.67, 0]} color={PALETTE.pane} />
+      <Box size={[1.02, 0.14, 0.95]} position={[0, 0.91, 0]} color={PALETTE.hull} />
+    </group>
+  );
+}
+
+/**
+ * Document board on two legs. The stamp (hidden until a scene scales `stampRef` up)
+ * shows the papers have been cleared.
+ */
+export function DocumentBoard({
+  position,
+  stampRef,
+  stampColor = PALETTE.green,
+}: {
+  position: Vec3;
+  stampRef?: Ref<Group>;
+  stampColor?: string;
+}) {
+  const lines = [0.58, 0.7, 0.52, 0.7];
+  return (
+    <group position={position}>
+      {[-0.34, 0.34].map((x) => (
+        <Cyl key={x} radius={0.03} height={0.5} position={[x, 0.25, 0]} color={PALETTE.steel} segments={6} />
+      ))}
+      <Box size={[1, 1.05, 0.06]} position={[0, 0.94, 0]} color={PALETTE.white} />
+      {lines.map((w, i) => (
+        <Box key={i} size={[w, 0.05, 0.02]} position={[-0.36 + w / 2, 1.27 - i * 0.155, 0.035]} color={PALETTE.grey} shadow={false} />
+      ))}
+      <Box size={[0.7, 0.08, 0.02]} position={[-0.01, 0.6, 0.035]} color={PALETTE.craneBlue} shadow={false} />
+      <group ref={stampRef} position={[0.27, 0.72, 0.07]} scale={0.001} userData={{ dynamic: true }}>
+        <Cyl radius={0.17} height={0.04} rotation={[Math.PI / 2, 0, 0]} color={stampColor} segments={20} shadow={false} />
+      </group>
+    </group>
+  );
+}
+
+/** Gate barrier: a post with a red and white arm reaching towards +z. Turn `armRef` by -x to lift it. */
+export function Barrier({ position, length = 1.25, armRef }: { position: Vec3; length?: number; armRef?: Ref<Group> }) {
+  const bands = 8;
+  const band = length / bands;
+  return (
+    <group position={position}>
+      <Box size={[0.15, 0.62, 0.15]} position={[0, 0.31, 0]} color={PALETTE.rubber} />
+      <group ref={armRef} position={[0, 0.54, 0]} userData={{ dynamic: true }}>
+        <Static>
+          {Array.from({ length: bands }, (_, i) => (
+            <Box
+              key={i}
+              size={[0.08, 0.08, band]}
+              position={[0, 0, 0.1 + band * (i + 0.5)]}
+              color={i % 2 ? PALETTE.white : PALETTE.red}
+            />
+          ))}
+        </Static>
+      </group>
+    </group>
+  );
+}
+
+/** Forklift facing +x, forks at ground level; `loaded` puts a carton on them. */
+export function Forklift({ position, rotation, loaded = false }: { position: Vec3; rotation?: Vec3; loaded?: boolean }) {
+  return (
+    <group position={position} rotation={rotation}>
+      {/* Body, counterweight and seat */}
+      <Box size={[0.62, 0.26, 0.42]} position={[0, 0.25, 0]} color={PALETTE.yellow} />
+      <Box size={[0.2, 0.16, 0.42]} position={[-0.21, 0.45, 0]} color={PALETTE.rubber} />
+      {/* Roof on four posts */}
+      {[-0.27, 0.25].map((x) =>
+        [-0.18, 0.18].map((z) => (
+          <Box key={`${x}${z}`} size={[0.03, 0.55, 0.03]} position={[x, 0.64, z]} color={PALETTE.rubber} />
+        )),
+      )}
+      <Box size={[0.6, 0.04, 0.42]} position={[-0.01, 0.93, 0]} color={PALETTE.rubber} />
+      {/* Mast and forks */}
+      {[-0.13, 0.13].map((z) => (
+        <group key={z}>
+          <Box size={[0.04, 1.0, 0.04]} position={[0.36, 0.54, z]} color={PALETTE.steel} />
+          <Box size={[0.42, 0.03, 0.06]} position={[0.57, 0.06, z]} color={PALETTE.steel} />
+        </group>
+      ))}
+      {[-0.2, 0.2].map((x) =>
+        [-0.21, 0.21].map((z) => (
+          <Cyl key={`${x}${z}`} radius={0.11} height={0.08} position={[x, 0.11, z]} rotation={[Math.PI / 2, 0, 0]} color={PALETTE.rubber} />
+        )),
+      )}
+      {loaded && <Crate position={[0.6, 0.08, 0]} />}
     </group>
   );
 }
