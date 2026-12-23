@@ -22,8 +22,6 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * `userData={{ dynamic: true }}` and it (and everything under it) is left as is.
  */
 
-const baked = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-
 function bake(root: Group) {
   root.updateWorldMatrix(true, true);
   const toRoot = new Matrix4().copy(root.matrixWorld).invert();
@@ -33,15 +31,18 @@ function bake(root: Group) {
 
   const walk = (o: Object3D) => {
     if (o.userData.dynamic || !o.visible) return;
-    if (o instanceof Mesh && o.material instanceof MeshLambertMaterial && !o.userData.baked) {
+    if (o instanceof Mesh && o.material instanceof MeshLambertMaterial) {
       const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
       g.deleteAttribute("uv");
       g.applyMatrix4(local.multiplyMatrices(toRoot, o.matrixWorld));
-      const { r, g: gr, b } = o.material.color;
-      const n = g.getAttribute("position").count;
-      const colours = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) colours.set([r, gr, b], i * 3);
-      g.setAttribute("color", new BufferAttribute(colours, 3));
+      // A mesh baked by a <Static> further in (a parked Truck's, say) has its colours already.
+      if (!o.userData.baked) {
+        const { r, g: gr, b } = o.material.color;
+        const n = g.getAttribute("position").count;
+        const colours = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) colours.set([r, gr, b], i * 3);
+        g.setAttribute("color", new BufferAttribute(colours, 3));
+      }
       buckets[o.castShadow ? "cast" : "plain"].push(g);
       o.visible = false;
       hidden.push(o);
@@ -50,6 +51,9 @@ function bake(root: Group) {
   };
   root.children.forEach(walk);
 
+  // One material per bake, not a shared one: a shared material would keep every closed
+  // scene's renderer in memory through its listeners.
+  const baked = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const added: Mesh[] = [];
   for (const [kind, parts] of Object.entries(buckets)) {
     if (!parts.length) continue;
@@ -66,6 +70,7 @@ function bake(root: Group) {
       root.remove(m);
       m.geometry.dispose();
     });
+    baked.dispose();
     hidden.forEach((o) => (o.visible = true));
   };
 }

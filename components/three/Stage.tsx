@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Vector3 } from "three";
 import { CAMERA, FIT, LIGHTS, STILL_TIME, type Fit, type View } from "@/components/three/look";
 import { SceneClock, useSceneFrame } from "@/components/three/motion";
@@ -50,12 +50,12 @@ export function fitCamera([min, max]: Bounds, width: number, height: number, vie
   const zoom = Math.min((width * (1 - 2 * fit.side)) / (x1 - x0), (height * fit.maxHeight) / (y1 - y0));
   const target = right
     .multiplyScalar((x0 + x1) / 2 - (fit.shift * width) / zoom)
-    .add(up.multiplyScalar((y0 + y1) / 2 + (fit.drop * height) / zoom));
+    .add(up.multiplyScalar((y0 + y1) / 2 + (fit.drop * height + fit.dropWidth * width) / zoom));
   return { target, position: target.clone().add(toCamera.multiplyScalar(CAMERA.distance)), zoom };
 }
 
-/** A slow side-to-side turn of the camera: `deg` either way, once per `period` seconds. */
-export type Sway = { deg: number; period: number };
+/** A slow side-to-side turn of the camera: `deg` either way, once per `period` seconds, starting `offset` seconds in. */
+export type Sway = { deg: number; period: number; offset?: number };
 
 type RigProps = { bounds: Bounds; view: View; fit: Fit; sway?: Sway };
 
@@ -81,7 +81,7 @@ function CameraRig({ bounds, view, fit, sway }: RigProps) {
   useSceneFrame((t) => {
     if (!sway) return;
     const { camera } = get();
-    const turn = sway.deg * Math.sin((2 * Math.PI * (t - STILL_TIME)) / sway.period);
+    const turn = sway.deg * Math.sin((2 * Math.PI * (t - STILL_TIME + (sway.offset ?? 0))) / sway.period);
     const direction = viewDirection({ ...view, azimuthDeg: view.azimuthDeg + turn });
     camera.position.copy(target.current).addScaledVector(direction, CAMERA.distance);
     camera.lookAt(target.current);
@@ -115,13 +115,30 @@ function Lights() {
   );
 }
 
+/** Once the shaders are compiled: draws (also in "demand" mode) and reports the first picture. */
+function FirstFrame({ compiled, onReady }: { compiled: boolean; onReady: () => void }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const report = useRef(onReady);
+  useEffect(() => {
+    if (!compiled) return;
+    invalidate();
+    // Two frames later the first picture is on screen.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => report.current());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [compiled, invalidate]);
+  return null;
+}
+
 /**
  * The shared canvas every scene renders into: transparent background, flat colours
  * (no tone mapping), soft shadows, pixel ratio capped at 2, and the isometric camera
  * fitted to the scene's `bounds` (see FIT in look.ts). `view`, `fit` and `sway` are for
  * scenes the reference films from another angle, with other margins or a drifting camera.
  * It only runs the render loop while active and motion is allowed; otherwise it
- * draws on demand (once when shown, again on resize).
+ * draws on demand (once when shown, again on resize). Nothing is drawn until the shaders
+ * have compiled in the background, so a scene opening mid-scroll does not hold up the page.
  */
 export function Stage({
   active,
@@ -133,24 +150,30 @@ export function Stage({
   sway,
   children,
 }: SceneProps & { bounds: Bounds; view?: View; fit?: Partial<Fit>; sway?: Sway; children: ReactNode }) {
+  const [compiled, setCompiled] = useState(false);
   return (
     <Canvas
       orthographic
       flat
       shadows="percentage"
       dpr={[1, 2]}
-      frameloop={active && !reducedMotion ? "always" : "demand"}
+      // Size only. By default it also tracks scrolling (for pointer events, unused here), and
+      // then holds back a new scene until the page has stopped scrolling.
+      resize={{ scroll: false, debounce: 0 }}
+      frameloop={!compiled ? "never" : active && !reducedMotion ? "always" : "demand"}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       camera={{ position: [0, CAMERA.distance, CAMERA.distance], near: 0.1, far: 200, zoom: 1 }}
-      onCreated={() => {
-        // Two frames later the first picture is on screen.
-        requestAnimationFrame(() => requestAnimationFrame(onReady));
+      onCreated={({ gl, scene, camera }) => {
+        gl.debug.checkShaderErrors = false; // the check would wait for the compiler
+        const done = () => setCompiled(true);
+        gl.compileAsync(scene, camera).then(done, done);
       }}
       fallback={null}
       aria-hidden="true"
       style={{ position: "absolute", inset: 0 }}
     >
       <Lights />
+      <FirstFrame compiled={compiled} onReady={onReady} />
       <SceneClock still={reducedMotion}>
         <CameraRig bounds={bounds} view={view} fit={{ ...FIT, ...fit }} sway={sway} />
         {children}

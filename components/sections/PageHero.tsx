@@ -9,8 +9,8 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   intro: string;
-  /** Label for the 3D placeholder. Leave out for text-only heroes (FAQ, glossary, legal). */
-  scene?: string;
+  /** A 3D scene, or a label for its placeholder. Leave out for text-only heroes (FAQ, glossary, legal). */
+  scene?: ReactNode;
   /** Optional buttons under the intro. */
   actions?: ReactNode;
   /**
@@ -18,7 +18,7 @@ type PageHeroProps = {
    * industry pages have one button that keeps its own width (pass "").
    */
   actionsClassName?: string;
-  /** Size of the scene. Most pages use 4:3; /routes has a square globe. */
+  /** Size of the placeholder. Most pages use 4:3; /routes has a square globe. */
   sceneClassName?: string;
 };
 
@@ -47,7 +47,7 @@ export function PageHero({
             <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">{intro}</p>
             {actions && <div className={`mt-8 ${actionsClassName}`}>{actions}</div>}
           </div>
-          {scene && <ScenePlaceholder label={scene} className={sceneClassName} />}
+          {typeof scene === "string" ? <ScenePlaceholder label={scene} className={sceneClassName} /> : scene}
         </div>
       </Container>
     </section>

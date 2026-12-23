@@ -5,6 +5,7 @@ import { DetailSection } from "@/components/sections/DetailSection";
 import { IndustryQuote } from "@/components/sections/industry/IndustryQuote";
 import { LinkCardSection } from "@/components/sections/LinkCardSection";
 import { PageHero } from "@/components/sections/PageHero";
+import { IndustryScene } from "@/components/three/IndustryScene";
 import { Button } from "@/components/ui/Button";
 import { getIndustry, industries, industryHref } from "@/lib/industries";
 import { getService, serviceHref } from "@/lib/services";
@@ -51,7 +52,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         eyebrow="Industry"
         title={industry.name}
         intro={industry.intro}
-        scene={industry.scene}
+        scene={<IndustryScene scene={industry.scene} className="aspect-[4/3]" />}
         actions={<Button href="/quote">Get a quote</Button>}
         actionsClassName=""
       />

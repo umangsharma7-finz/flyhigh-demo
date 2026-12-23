@@ -38,3 +38,13 @@ export function ease(p: number, from: number, to: number) {
   const x = Math.min(1, Math.max(0, (p - from) / (to - from)));
   return x * x * (3 - 2 * x);
 }
+
+/** Value at time `t` along [time, value] keyframes, easing in and out of each one. */
+export function track(t: number, keys: readonly (readonly [number, number])[]) {
+  const i = keys.findIndex(([at]) => at > t);
+  if (i < 0) return keys[keys.length - 1][1];
+  if (i === 0) return keys[0][1];
+  const [t0, v0] = keys[i - 1];
+  const [t1, v1] = keys[i];
+  return v0 + (v1 - v0) * ease(t, t0, t1);
+}

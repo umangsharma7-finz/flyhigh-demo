@@ -153,7 +153,9 @@ function Animated() {
       </Static>
       {/* The box waiting on deck; it becomes the crane's load when picked */}
       <group ref={onDeck}>
-        <Container color={orange} length={BOX.short} position={[CRANE_AT[0], PICK_Y, SHIP_Z]} />
+        <Static>
+          <Container color={orange} length={BOX.short} position={[CRANE_AT[0], PICK_Y, SHIP_Z]} />
+        </Static>
       </group>
       <Truck
         ref={tractor}

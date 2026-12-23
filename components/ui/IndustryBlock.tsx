@@ -1,6 +1,10 @@
+import { IndustryScene } from "@/components/three/IndustryScene";
 import { ClientChip } from "@/components/ui/ClientChip";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import { TextLink } from "@/components/ui/TextLink";
+import type { IndustrySceneKey } from "@/lib/industries";
+
+/** Soft blue fade behind a scene. */
+const SCENE_BACKGROUND = "bg-[linear-gradient(160deg,var(--color-blue-wash),var(--color-paper)_70%)]";
 
 /** Block titles are h3 on the homepage (under the section h2) and h2 on /industries. */
 type HeadingLevel = "h2" | "h3";
@@ -12,7 +16,7 @@ type IndustryBlockProps = {
   clients: string[];
   href: string;
   linkText: string;
-  scene: string;
+  scene: IndustrySceneKey;
   headingLevel?: HeadingLevel;
   /** Put the 3D scene on the right (desktop only). */
   sceneRight?: boolean;
@@ -31,9 +35,9 @@ export function IndustryBlock({
 }: IndustryBlockProps) {
   return (
     <article className="grid overflow-hidden rounded-[20px] border border-line bg-white lg:grid-cols-[1.05fr_1fr]">
-      <div className={`relative lg:min-h-[420px] ${sceneRight ? "lg:order-2" : ""}`}>
-        <ScenePlaceholder
-          label={scene}
+      <div className={`relative lg:min-h-[420px] ${SCENE_BACKGROUND} ${sceneRight ? "lg:order-2" : ""}`}>
+        <IndustryScene
+          scene={scene}
           bleed
           className="aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto"
         />
@@ -62,7 +66,7 @@ type AlsoShippedCardProps = {
   text: string;
   href: string;
   linkText: string;
-  scene: string;
+  scene: IndustrySceneKey;
   headingLevel?: HeadingLevel;
 };
 
@@ -77,11 +81,9 @@ export function AlsoShippedCard({
 }: AlsoShippedCardProps) {
   return (
     <article className="overflow-hidden rounded-[20px] border border-line bg-white">
-      <ScenePlaceholder
-        label={scene}
-        bleed
-        className="aspect-[4/3] sm:aspect-[16/10]"
-      />
+      <div className={SCENE_BACKGROUND}>
+        <IndustryScene scene={scene} bleed className="aspect-[4/3] sm:aspect-[16/10]" />
+      </div>
       <div className="p-6 sm:p-8">
         <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
           Also shipped

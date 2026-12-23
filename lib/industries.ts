@@ -14,6 +14,9 @@ export type IndustrySlug =
   | "automotive"
   | "apparel-textiles";
 
+/** The 3D scenes in components/three/IndustryScene.tsx. */
+export type IndustrySceneKey = "film" | "factory" | "chemicals" | "autoParts" | "garments";
+
 /** Service slugs from lib/services.ts. */
 type ServiceSlug = "air" | "sea" | "customs" | "warehouse" | "carnet" | "road";
 
@@ -24,8 +27,8 @@ export type Industry = {
   summary: string;
   /** Hero paragraph; the reference also uses it as the meta description. */
   intro: string;
-  /** Label of the 3D scene placeholder (hero, homepage and overview blocks). */
-  scene: string;
+  /** Its 3D scene (hero, homepage and overview blocks). */
+  scene: IndustrySceneKey;
   /** "How we ship for…" link text on the homepage and overview. */
   linkText: string;
   /** Big block with client chips (true) or a smaller "Also shipped" card (false). */
@@ -44,7 +47,7 @@ export const industries: Industry[] = [
     summary: "Shoot equipment out of India and back, on an ATA Carnet.",
     intro:
       "A shoot abroad means cameras, lights and grip crossing borders on fixed dates, then coming home. FlyHigh moves equipment for production houses and international event organisers.",
-    scene: "3D: film set",
+    scene: "film",
     linkText: "How we ship for film and entertainment",
     featured: true,
     howWeHandleIt: [
@@ -70,7 +73,7 @@ export const industries: Industry[] = [
     summary: "Machinery and industrial goods, imported and exported.",
     intro:
       "Engineering cargo is heavy, often oversized, and expensive to damage. FlyHigh ships machinery, components and industrial goods by sea and by air for manufacturers across India.",
-    scene: "3D: factory",
+    scene: "factory",
     linkText: "How we ship for engineering goods",
     featured: true,
     howWeHandleIt: [
@@ -96,7 +99,7 @@ export const industries: Industry[] = [
     summary: "Regulated goods, with paperwork that has to be right first time.",
     intro:
       "Chemical and pharmaceutical shipments carry more documents than most cargo and less room for error. FlyHigh forwards for manufacturers and exporters in both industries.",
-    scene: "3D: chemical plant",
+    scene: "chemicals",
     linkText: "How we ship for chemicals and pharmaceuticals",
     featured: true,
     howWeHandleIt: [
@@ -118,7 +121,7 @@ export const industries: Industry[] = [
     summary: "Parts and components for exporters and importers.",
     intro:
       "Auto parts move in steady volumes against production schedules. FlyHigh takes on parts and component shipments for exporters and importers, by sea for planned stock and by air when a line is waiting.",
-    scene: "3D: auto parts",
+    scene: "autoParts",
     linkText: "How we ship auto parts",
     featured: false,
     howWeHandleIt: [
@@ -134,7 +137,7 @@ export const industries: Industry[] = [
     summary: "Seasonal goods that have to reach the shelf on a date.",
     intro:
       "Garments and merchandise are shipped against a season or a launch, so the date matters as much as the rate. FlyHigh takes on garment and merchandise shipments for exporters and importers.",
-    scene: "3D: garments",
+    scene: "garments",
     linkText: "How we ship garments and merchandise",
     featured: false,
     howWeHandleIt: [

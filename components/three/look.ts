@@ -41,6 +41,8 @@ export const PALETTE = {
   pallet: "#C79A60",
   skin: "#EBC19B",
   pane: "#BBD7E9",
+  amber: "#FBB92B",
+  flightCase: "#2C3848",
 } as const;
 
 /** Container colours, in the order stacks pick them. */
@@ -69,13 +71,14 @@ export const CAMERA = {
  * reference: it fills the width with a hair of margin each side (`side`, a fraction of
  * the width), and its centre sits `drop` (a fraction of the box height) below the box's
  * middle, which leaves the sky above it for cranes, lamp posts and the plane. `shift`
- * moves it sideways (a fraction of the width, right is positive).
+ * moves it sideways (a fraction of the width, right is positive). `dropWidth` is a drop
+ * measured in box widths instead, for scenes shown in boxes of several shapes.
  */
-export const FIT = { side: 0.01, drop: 0.12, shift: 0, maxHeight: 0.9 } as const;
+export const FIT = { side: 0.01, drop: 0.12, dropWidth: 0, shift: 0, maxHeight: 0.9 } as const;
 
 /** Per-scene overrides (Stage's `view` and `fit`) for scenes the reference films from another angle. */
 export type View = { elevationDeg: number; azimuthDeg: number };
-export type Fit = { side: number; drop: number; shift: number; maxHeight: number };
+export type Fit = { side: number; drop: number; dropWidth: number; shift: number; maxHeight: number };
 
 /** Soft daylight from the front left; shadows fall back and to the right. Tuned so a lit top face shows its palette colour. */
 export const LIGHTS = {

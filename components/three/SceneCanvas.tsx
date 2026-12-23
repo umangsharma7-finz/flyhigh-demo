@@ -18,7 +18,17 @@ import type { SceneProps } from "@/components/three/Stage";
  * box first comes near the viewport. Until the first frame is drawn, the usual
  * placeholder panel fills the same box, so nothing moves when the scene appears.
  * If WebGL is missing or the scene fails, the placeholder simply stays.
+ *
+ * Each scene has a WebGL context of its own, and browsers only allow so many at once
+ * (about 16, fewer on phones). So a scene also closes again, freeing its context and
+ * memory, once it is well away from the viewport or its page is left, and reopens if it
+ * comes back.
  */
+
+/** Open a scene this close to the viewport... */
+const OPEN_MARGIN = "300px 0px";
+/** ...and close it only when it is this far away, so small scrolls never reopen it. */
+const CLOSE_MARGIN = "900px 0px";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -37,13 +47,19 @@ export function useReducedMotion() {
   );
 }
 
+let webgl: boolean | undefined;
+/** Tested once per page load; the test's own context is released straight away. */
 function webglAvailable() {
-  try {
-    const canvas = document.createElement("canvas");
-    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
+  if (webgl === undefined) {
+    try {
+      const context = document.createElement("canvas").getContext("webgl2");
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+      webgl = !!context;
+    } catch {
+      webgl = false;
+    }
   }
+  return webgl;
 }
 
 /** Keeps the placeholder if the scene chunk fails to load or WebGL errors out. */
@@ -64,11 +80,13 @@ type SceneCanvasProps = {
   className?: string;
   /** The scene, loaded with next/dynamic and ssr: false. */
   scene: ComponentType<SceneProps>;
+  /** Fill the edge of a card: the placeholder has no own border or rounding. */
+  bleed?: boolean;
 };
 
-export function SceneCanvas({ label, className = "", scene: Scene }: SceneCanvasProps) {
+export function SceneCanvas({ label, className = "", scene: Scene, bleed }: SceneCanvasProps) {
   const box = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false); // near the viewport at least once
+  const [mounted, setMounted] = useState(false); // near the viewport
   const [supported, setSupported] = useState(true);
   const [visible, setVisible] = useState(false); // on screen right now
   const [ready, setReady] = useState(false);
@@ -84,17 +102,31 @@ export function SceneCanvas({ label, className = "", scene: Scene }: SceneCanvas
         const ok = webglAvailable();
         setSupported(ok);
         setMounted(ok);
-        near.disconnect();
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: OPEN_MARGIN },
+    );
+    const far = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) return;
+        setMounted(false);
+        setReady(false);
+      },
+      { rootMargin: CLOSE_MARGIN },
     );
     // Animate only while some of it is actually visible.
     const onScreen = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     near.observe(el);
+    far.observe(el);
     onScreen.observe(el);
     return () => {
       near.disconnect();
+      far.disconnect();
       onScreen.disconnect();
+      // Next keeps the page you just left hidden, and runs this when it hides it: close the
+      // scene, or contexts would pile up while browsing. Coming back opens it again.
+      setMounted(false);
+      setReady(false);
+      setVisible(false);
     };
   }, []);
 
@@ -102,6 +134,7 @@ export function SceneCanvas({ label, className = "", scene: Scene }: SceneCanvas
     <div ref={box} className={`relative w-full ${className}`}>
       <ScenePlaceholder
         label={label}
+        bleed={bleed}
         className={`absolute inset-0 h-full transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
       />
       {mounted && supported && (
