@@ -25,7 +25,7 @@ export function Portrait({ caption }: { caption: ReactNode }) {
         aria-label="Warris Sayed, who runs FlyHigh Freight Services"
         className="absolute bottom-0 left-1/2 flex h-[92%] w-[62%] -translate-x-1/2 items-center justify-center rounded-t-[999px] bg-[#8a96a8]"
       >
-        <span aria-hidden="true" className="font-mono text-xs text-white/80">Photo: Warris Sayed</span>
+        <span aria-hidden="true" className="font-mono text-xs text-[#0b1d33]">Photo: Warris Sayed</span>
       </div>
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1d33] to-transparent" />
       <PhotoChip className="absolute top-4 left-4 sm:top-6 sm:left-6">Since 2017</PhotoChip>

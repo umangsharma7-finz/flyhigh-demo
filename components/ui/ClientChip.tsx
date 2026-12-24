@@ -13,7 +13,7 @@ export function initials(name: string) {
 }
 
 // The reference rotates the initials-mark colour by position: navy, deep blue, dark gold.
-const markColours = ["bg-navy", "bg-blue-deep", "bg-tan-deep"];
+const markColours = ["bg-navy", "bg-action", "bg-tan-deep"];
 
 type ClientChipProps = {
   name: string;
@@ -33,7 +33,7 @@ export function ClientChip({ name, index }: ClientChipProps) {
         <span
           aria-hidden="true"
           className={`grid h-12 w-[84px] flex-none place-items-center overflow-hidden rounded-[9px] border px-2 py-1.5 font-display text-[13px] font-bold tracking-[0.02em] ${
-            logo === "dark" ? "border-navy bg-navy text-white" : "border-line bg-white text-soft"
+            logo === "dark" ? "border-navy bg-navy text-white" : "border-line bg-card text-soft"
           }`}
         >
           {initials(name)}

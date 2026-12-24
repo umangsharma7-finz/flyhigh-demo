@@ -38,7 +38,7 @@ export function ClientMarquee({ names, duration = 60 }: ClientMarqueeProps) {
                     role="img"
                     aria-label={name}
                     className={`grid h-11 min-w-[96px] place-items-center rounded-[10px] border px-3 py-1.5 text-[15px] ${
-                      logo === "dark" ? "border-navy bg-navy text-white" : "border-line bg-white"
+                      logo === "dark" ? "border-navy bg-navy text-white" : "border-line bg-card"
                     }`}
                   >
                     <span aria-hidden="true">{initials(name)}</span>

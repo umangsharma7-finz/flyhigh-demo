@@ -43,7 +43,7 @@ export function Footer() {
               <li key={label}>
                 <Link
                   href={href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-ink/25 bg-white px-4 text-[15px] font-semibold hover:border-ink"
+                  className="inline-flex min-h-11 items-center rounded-full border border-ink/25 bg-card px-4 text-[15px] font-semibold hover:border-ink"
                 >
                   {label}
                 </Link>

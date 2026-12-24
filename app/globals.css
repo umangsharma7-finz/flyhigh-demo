@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
-/* Design tokens, measured from the reference site. */
-@theme inline {
+/*
+ * Design tokens. Light values are measured from the reference site; the dark ones below
+ * are built on the same navy. @theme static (not inline) keeps every colour a CSS variable,
+ * so changing data-theme on <html> recolours the whole page at once.
+ */
+@theme static {
   --color-paper: #f3f6f9;
   --color-card: #ffffff;
   --color-ink: #0c1b2e;
@@ -14,15 +18,68 @@
   --color-navy: #0f2742;
   --color-tan: #bf9f62;
   --color-tan-deep: #7a6130;
+  --color-navy-ink: #0f2742; /* navy as text: wordmark, link hover */
+  --color-action: #00629c; /* fill of primary buttons, under white text */
+  --color-action-hover: #0f2742;
+  --color-field-line: #d8e0ea; /* border of a form field */
+  --color-field-ring: #e4f2fb; /* ring around the focused form field */
+  --color-error: #b42318;
 
+  /* The flat drawings (components/illustrations) */
+  --color-art-sky: #e4f2fb;
+  --color-art-navy: #0f2742;
+  --color-art-deep: #00629c;
+  --color-art-blue: #0090dc;
+  --color-art-pale: #bfddf1;
+  --color-art-line: #d8e0ea;
+  --color-art-tan: #bf9f62;
+  --color-art-white: #ffffff;
+}
+
+[data-theme="dark"] {
+  --color-paper: #0b1728;
+  --color-card: #13243a;
+  --color-ink: #e8eff7;
+  --color-soft: #a9b9cc;
+  --color-line: #263b55;
+  --color-rule: #4b6380;
+  --color-blue: #3aa9ea;
+  --color-blue-deep: #74c0f2;
+  --color-blue-wash: #14304b;
+  --color-navy: #1a3c61;
+  --color-tan: #d0b174;
+  --color-tan-deep: #7a6130;
+  --color-navy-ink: #f3f6f9;
+  --color-action: #0a73b3;
+  --color-action-hover: #00629c;
+  --color-field-line: #64809f;
+  --color-field-ring: #1f4d75;
+  --color-error: #ff9b8f;
+
+  --color-art-sky: #1d4468;
+  --color-art-navy: #0a1626;
+  --color-art-deep: #5fb2ea;
+  --color-art-blue: #2f97d8;
+  --color-art-pale: #3f7099;
+  --color-art-line: #8fa8c0;
+  --color-art-tan: #cda963;
+  --color-art-white: #eaf1f8;
+}
+
+@theme inline {
   --font-sans: var(--font-plex), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
+  color-scheme: light; /* scrollbars, form controls */
   scroll-behavior: smooth;
   scroll-padding-top: 88px; /* clears the sticky header */
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -129,6 +186,39 @@ blockquote {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .faq[open] summary::after { transform: rotate(45deg); }
+
+/*
+ * Theme switch (lib/theme.ts). The new theme is a snapshot on top of the old one, uncovered by
+ * a growing circle that lib/theme.ts animates. The browser's default cross-fade is off.
+ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* The switch sits above the wipe as a live picture, so its squish plays from the first frame. */
+.theme-switch {
+  view-transition-name: theme-switch;
+}
+::view-transition-group(theme-switch),
+::view-transition-new(theme-switch) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(theme-switch) {
+  display: none;
+}
+/* Colours change at once while the theme switches: no element may lag behind on its own fade. */
+.theme-switching *:not(.theme-switch *) {
+  transition: none !important;
+}
+/* Until React takes over, the server's HTML has the thumb on the left: show it on the right in dark. */
+[data-theme="dark"] .theme-switch[data-waiting] [role="switch"] > span > span {
+  transform: translateX(var(--thumb-on)) !important;
+}
 
 /* Reduced motion: no looping animations, no smooth scroll, near-instant hover transitions.
    Animations are removed rather than paused, so every illustration shows its finished frame. */

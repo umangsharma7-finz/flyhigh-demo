@@ -15,10 +15,11 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-[10px] border-[1.5px] font-semibold transition-colors active:translate-y-px";
 
 const variants = {
-  primary: "border-transparent bg-blue-deep text-white hover:bg-navy",
-  secondary: "border-ink bg-transparent text-ink hover:bg-ink hover:text-white",
+  primary: "border-transparent bg-action text-white hover:bg-action-hover",
+  secondary: "border-ink bg-transparent text-ink hover:bg-ink hover:text-card",
   // For dark (navy) backgrounds:
-  white: "border-transparent bg-white text-navy hover:bg-blue-wash",
+  // White in both themes, so its hover is a fixed pale blue.
+  white: "border-transparent bg-white text-navy hover:bg-[#e4f2fb]",
   "outline-light": "border-white/40 bg-transparent text-white hover:bg-white/10",
 };
 

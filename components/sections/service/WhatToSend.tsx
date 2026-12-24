@@ -10,7 +10,7 @@ export function WhatToSend({ items }: { items: string[] }) {
           <h2 className="text-3xl sm:text-4xl">What to send us</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {items.map((item) => (
-              <li key={item} className="rounded-xl bg-white p-5">
+              <li key={item} className="rounded-xl bg-card p-5">
                 {item}
               </li>
             ))}

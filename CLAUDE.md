@@ -35,7 +35,7 @@ These win over "copy the reference as-is", content.md, the design tokens and "Cu
 20. Dithering
 
 ## Stack
-Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. next/font for fonts. Keep components small: components/sections/<Section>.tsx, components/ui/ for shared bits (Button, SectionHeading, Container).
+Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, motion (only for the dark mode switch), no src/ dir. next/font for fonts. Keep components small: components/sections/<Section>.tsx, components/ui/ for shared bits (Button, SectionHeading, Container).
 
 ## Design tokens (measured from the reference)
 - Page background: #F3F6F9. Cards: #FFFFFF with 1px border #D8E0EA, radius ~12px.
@@ -60,7 +60,7 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "One forwarder for..." band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 21d)
+## Current state (after step 21b)
 All 23 pages of the reference are built. They matched it up to step 18; since step 20 the design rules take the site away from it on purpose. So the "Homepage only" and "#" rules above no longer apply; Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
@@ -68,6 +68,12 @@ Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet
 Homepage layout (steps 21 to 21d): no cards. Only the navy CTA band is boxed. Sections are 96px apart (128px from lg), a darker `border-rule` rule opens each group and pale `border-line` rules separate the rows inside it. The gap between industry rows must stay clearly smaller than the gap between sections. The CTA heading (48px) is larger than the footer band heading (36px) on every page. /industries still uses the old boxed IndustryBlocks until step 22: switch it to IndustryRows headingLevel="h2" there, then delete IndustryBlocks, IndustryBlock and ClientChip. The homepage has no client marquee any more; /industries still shows it: delete ClientMarquee, its CSS in globals.css, clientLogos and allClients there too.
 
 Customs wording, everywhere: FlyHigh "arranges" customs at both ends; its partners clear at the destination.
+
+### Dark mode (step 21b)
+- data-theme on <html> is the one source of truth. lib/theme.ts has the inline <head> script (saved choice in localStorage "theme", else the system setting) and switchTheme(), the circle wipe with View Transitions (instant without the API or with reduced motion). components/ui/ThemeSwitch.tsx wraps SquishSwitch.tsx (React Bits, uses `motion`).
+- Colours: only use the tokens in globals.css, each has a light and a dark value. No `bg-white`, `text-navy` or hex colours for page surfaces and text: use `bg-card`, `text-navy-ink` (navy as text), `bg-action` / `bg-action-hover` (button fills under white text), `text-blue-deep` (links only, it is light in dark mode), `text-error`, `border-field-line`. `bg-navy` with white text works in both. The `art-*` tokens colour the flat drawings.
+- Colours are in `@theme static`, not `@theme inline`: inline would bake the light values into the classes.
+- The 3D scenes keep their daytime colours in dark mode; night versions are a later step.
 
 Things that are easy to break:
 - next.config has cacheComponents + partialPrefetching. The two [slug] pages export `ensureStatic = "navigation"` and await params at the top (no Suspense), so they prerender in full. proxy.ts rewrites unknown slugs to the 404 page so the first request gets status 404 with real HTML. Run `npx next typegen` after adding a route.

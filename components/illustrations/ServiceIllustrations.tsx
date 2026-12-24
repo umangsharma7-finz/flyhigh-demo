@@ -6,15 +6,16 @@ import type { ReactNode } from "react";
  * Motif and the colours C are reused by AboutIllustrations.
  */
 
+/** Tokens from globals.css, so the drawings have a night version in dark mode. */
 export const C = {
-  navy: "#0F2742",
-  deep: "#00629C",
-  blue: "#0090DC",
-  wash: "#E4F2FB",
-  pale: "#BFDDF1",
-  line: "#D8E0EA",
-  tan: "#BF9F62",
-  white: "#FFFFFF",
+  navy: "var(--color-art-navy)",
+  deep: "var(--color-art-deep)",
+  blue: "var(--color-art-blue)",
+  wash: "var(--color-art-sky)",
+  pale: "var(--color-art-pale)",
+  line: "var(--color-art-line)",
+  tan: "var(--color-art-tan)",
+  white: "var(--color-art-white)",
 };
 
 export function Motif({ children }: { children: ReactNode }) {
@@ -23,7 +24,7 @@ export function Motif({ children }: { children: ReactNode }) {
       aria-hidden="true"
       viewBox="0 0 160 90"
       preserveAspectRatio="xMidYMid slice"
-      className="motif block aspect-video w-full overflow-hidden rounded-xl bg-blue-wash"
+      className="motif block aspect-video w-full overflow-hidden rounded-xl bg-art-sky"
     >
       {children}
     </svg>

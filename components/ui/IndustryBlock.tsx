@@ -32,7 +32,7 @@ export function IndustryBlock({
   sceneRight = false,
 }: IndustryBlockProps) {
   return (
-    <article className="grid overflow-hidden rounded-[20px] border border-line bg-white lg:grid-cols-[1.05fr_1fr]">
+    <article className="grid overflow-hidden rounded-[20px] border border-line bg-card lg:grid-cols-[1.05fr_1fr]">
       <div className={`relative lg:min-h-[420px] ${SCENE_BACKGROUND} ${sceneRight ? "lg:order-2" : ""}`}>
         <IndustryScene
           scene={scene}
@@ -76,7 +76,7 @@ export function AlsoShippedCard({
   headingLevel: Heading = "h3",
 }: AlsoShippedCardProps) {
   return (
-    <article className="overflow-hidden rounded-[20px] border border-line bg-white">
+    <article className="overflow-hidden rounded-[20px] border border-line bg-card">
       <div className={SCENE_BACKGROUND}>
         <IndustryScene scene={scene} bleed className="aspect-[4/3] sm:aspect-[16/10]" />
       </div>

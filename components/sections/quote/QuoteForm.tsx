@@ -74,7 +74,7 @@ function buildMessage(v: Values) {
 
 const labelClasses = "mb-1.5 block text-[14px] font-semibold";
 const fieldBase =
-  "block min-h-12 w-full rounded-[10px] border-[1.5px] bg-white px-[14px] py-[11px] text-[16px] text-ink focus:shadow-[0_0_0_3px_var(--color-blue-wash)] focus:outline-none";
+  "block min-h-12 w-full rounded-[10px] border-[1.5px] bg-card px-[14px] py-[11px] text-[16px] text-ink placeholder:text-soft focus:shadow-[0_0_0_3px_var(--color-field-ring)] focus:outline-none";
 const sendBase =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border-[1.5px] px-[22px] text-base font-semibold transition-colors active:translate-y-px";
 
@@ -111,14 +111,14 @@ export function QuoteForm() {
       onChange: set(field),
       "aria-invalid": error ? true : undefined,
       "aria-describedby": error ? `q-${field}-error` : undefined,
-      className: `${fieldBase} ${error ? "border-[#b42318] focus:border-[#b42318]" : "border-line focus:border-blue-deep"}`,
+      className: `${fieldBase} ${error ? "border-error focus:border-error" : "border-field-line focus:border-blue-deep"}`,
     };
   };
 
   const errorText = (field: Field) => {
     const error = errorFor(field);
     return error ? (
-      <p id={`q-${field}-error`} className="mt-1.5 text-sm font-medium text-[#b42318]">
+      <p id={`q-${field}-error`} className="mt-1.5 text-sm font-medium text-error">
         {error}
       </p>
     ) : null;
@@ -192,14 +192,14 @@ export function QuoteForm() {
           target="_blank"
           rel="noopener"
           onClick={guard}
-          className={`${sendBase} border-transparent bg-blue-deep text-white hover:bg-navy ${faded}`}
+          className={`${sendBase} border-transparent bg-action text-white hover:bg-action-hover ${faded}`}
         >
           Send on WhatsApp
         </a>
         <a
           href={mailtoHref("Quote request", message)}
           onClick={guard}
-          className={`${sendBase} border-ink bg-transparent text-ink hover:bg-ink hover:text-white ${faded}`}
+          className={`${sendBase} border-ink bg-transparent text-ink hover:bg-ink hover:text-card ${faded}`}
         >
           Send by email
         </a>

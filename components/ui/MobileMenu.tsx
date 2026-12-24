@@ -63,7 +63,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
         <nav
           id="mobile-menu"
           aria-label="Menu"
-          className="absolute top-[54px] right-0 w-[min(280px,calc(100vw-40px))] rounded-2xl border border-line bg-white p-2 shadow-xl"
+          className="absolute top-[54px] right-0 w-[min(280px,calc(100vw-40px))] rounded-2xl border border-line bg-card p-2 shadow-xl"
         >
           {links.map(({ label, href }) => (
             <Link
