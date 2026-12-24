@@ -42,30 +42,32 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 - Text: ink #0C1B2E (headings, body); muted #47566E (paragraphs).
 - Primary blue: #00629C (primary buttons, links). Dark navy #0F2742 (dark sections, footer). Light blue tint #E4F2FB (illustration backgrounds). Accent gold #BF9F62 (used sparingly, e.g. logo).
 - Fonts: Archivo (headings, weight 700, tight letter spacing about -0.02em), IBM Plex Sans (body 16px / 1.6, buttons 15px weight 500), IBM Plex Mono (breadcrumbs, scene placeholders). No eyebrow labels above headings.
-- Sizes: h1 68px / 1.08, h2 48px / 1.08, h3 24px / 1.08.
+- Sizes: h1 68px / 1.08, h2 48px / 1.08. Homepage h3s use three sizes only: 36px (featured industries, 24px on phones), 24px (services, also shipped), 18px (steps, factors, lanes, questions).
 - Buttons: radius 10px, height ~44px. Primary: bg #00629C, white text. Secondary: white bg, #0F2742 text, 1px border.
 - Content width: about 1160px max, 20-24px side padding.
 
 ## Homepage sections (top to bottom)
 1. Header: logo left (placeholder "FlyHigh" wordmark), links Services, Industries, Where we ship, About, Contact; "Get a quote" primary button right. Sticky, white-ish.
-2. Hero: big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right; a row of 4 facts below under one rule (Formed, Pickup, Freight, Office), no box, not styled as stats.
+2. Hero: big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right; a row of 4 facts below under one rule (Pickup, Freight, IATA membership, ATA Carnets), no box, not styled as stats, then one line explaining "ATA Carnet" with a link to /resources/glossary#ata-carnet.
 3. Services: 6 rows in two columns (ServiceRow), a rule above each: flat illustration on the left, then h3, text, "Read more". The whole row is the link, with a white hover and focus background.
 4. Door to door: heading + intro, a wide 3D road scene (placeholder), then 5 step columns each with a top rule, bold "1. Pickup" title (a true sequence, so it keeps its numbers), text.
-5. Air or sea: heading + intro and two buttons on the left; 4 factors in two plain columns, a rule above each.
-6. Industries: heading + intro, a scrolling marquee of client names, then IndustryRows: 3 rows of 3D scene beside text (h3, text, client count, plain two-column list of names, link), and under a rule "We also ship auto parts, garments and merchandise." with 2 plain columns.
-7. Testimonials: 2 large plain quotes (ClientQuote), a rule above each, name on the left on desktop.
+5. Air or sea: heading + intro, "Get a quote" button and two text links on the left; 4 factors in two plain columns.
+6. Industries: heading + intro, then IndustryRows: 3 rows of 3D scene beside text (h3, text, client count, plain two-column list of names, link), and under a rule "We also ship auto parts, garments and merchandise." with 2 plain columns.
+7. Testimonials: 2 large plain quotes (ClientQuote), a rule above each, name on the left on desktop. The one full-width pale blue band (bg-blue-wash) on the page.
 8. Where we ship: heading, intro, 3 lanes, a link, map/3D placeholder.
 9. Founder: portrait panel beside the heading "You deal with Warris Sayed", text, "Call" + "About FlyHigh" buttons. No outer box.
 10. FAQ: 6 questions as an accordion, "See all questions" link.
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "One forwarder for..." band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 21)
+## Current state (after step 21d)
 All 23 pages of the reference are built. They matched it up to step 18; since step 20 the design rules take the site away from it on purpose. So the "Homepage only" and "#" rules above no longer apply; Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
 
-Homepage layout (step 21): no cards. Only the navy CTA band is boxed. Sections are 96px apart (128px from lg), thin `border-line` rules open each group or row. /industries still uses the old boxed IndustryBlocks until step 22: switch it to IndustryRows headingLevel="h2" there, then delete IndustryBlocks, IndustryBlock and ClientChip's chip (ClientMarquee still needs initials()).
+Homepage layout (steps 21 to 21d): no cards. Only the navy CTA band is boxed. Sections are 96px apart (128px from lg), a darker `border-rule` rule opens each group and pale `border-line` rules separate the rows inside it. The gap between industry rows must stay clearly smaller than the gap between sections. The CTA heading (48px) is larger than the footer band heading (36px) on every page. /industries still uses the old boxed IndustryBlocks until step 22: switch it to IndustryRows headingLevel="h2" there, then delete IndustryBlocks, IndustryBlock and ClientChip. The homepage has no client marquee any more; /industries still shows it: delete ClientMarquee, its CSS in globals.css, clientLogos and allClients there too.
+
+Customs wording, everywhere: FlyHigh "arranges" customs at both ends; its partners clear at the destination.
 
 Things that are easy to break:
 - next.config has cacheComponents + partialPrefetching. The two [slug] pages export `ensureStatic = "navigation"` and await params at the top (no Suspense), so they prerender in full. proxy.ts rewrites unknown slugs to the 404 page so the first request gets status 404 with real HTML. Run `npx next typegen` after adding a route.

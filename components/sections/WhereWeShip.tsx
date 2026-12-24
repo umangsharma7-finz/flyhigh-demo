@@ -14,11 +14,11 @@ export function WhereWeShip() {
             title="Out of Mumbai, to wherever the buyer is"
             intro="FlyHigh ships worldwide through a network of agents and partners. These are lanes our clients have told us about."
           />
-          <ul className="mt-6 divide-y divide-line border-y border-line">
+          <ul className="mt-6 divide-y divide-line border-t border-rule">
             {lanes.map((lane) => (
               <li key={lane.title} className="py-4">
-                <p className="font-display text-lg font-bold">{lane.title}</p>
-                <p className="text-soft">{lane.text}</p>
+                <h3 className="text-lg">{lane.title}</h3>
+                <p className="mt-1.5 text-soft">{lane.text}</p>
               </li>
             ))}
           </ul>

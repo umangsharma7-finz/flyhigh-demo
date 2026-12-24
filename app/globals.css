@@ -6,7 +6,8 @@
   --color-card: #ffffff;
   --color-ink: #0c1b2e;
   --color-soft: #47566e;
-  --color-line: #d8e0ea;
+  --color-line: #d8e0ea; /* rules inside a list */
+  --color-rule: #a3b3c6; /* the darker rule that opens a group */
   --color-blue: #0090dc;
   --color-blue-deep: #00629c;
   --color-blue-wash: #e4f2fb;

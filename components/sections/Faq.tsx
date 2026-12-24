@@ -9,7 +9,7 @@ export function Faq() {
     <section className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading title="Questions people ask before a first shipment" />
-        <div className="mt-8 max-w-3xl border-t border-line">
+        <div className="mt-8 max-w-3xl border-t border-rule">
           {homepageFaqs.map((f) => (
             <FaqItem key={f.question} question={f.question} answer={f.answer} />
           ))}

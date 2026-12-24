@@ -16,12 +16,12 @@ type IndustryRowProps = {
 export function IndustryRow({ industry, headingLevel: Heading, sceneRight = false }: IndustryRowProps) {
   const { name, summary, clients, slug, linkText, scene } = industry;
   return (
-    <article className="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
+    <article className="grid items-start gap-6 lg:grid-cols-2 lg:gap-16">
       <div className={sceneRight ? "lg:order-2" : ""}>
         <IndustryScene scene={scene} className="aspect-[4/3]" />
       </div>
       <div>
-        <Heading className="text-3xl sm:text-4xl">{name}</Heading>
+        <Heading className="text-2xl sm:text-4xl">{name}</Heading>
         <p className="mt-3 max-w-[52ch] text-[1.125rem] text-soft">{summary}</p>
         <p className="mt-6 border-t border-line pt-5 font-semibold">
           {clients.length} companies have shipped with us

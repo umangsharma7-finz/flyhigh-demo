@@ -25,7 +25,7 @@ export default function GlossaryPage() {
         <Container>
           <dl className="mt-10 grid gap-4 md:grid-cols-2">
             {glossary.map((g) => (
-              <div key={g.term} className={`${cardClasses} p-6`}>
+              <div key={g.term} id={g.id} className={`${cardClasses} p-6`}>
                 <dt className="font-display text-xl font-bold">{g.term}</dt>
                 <dd className="mt-2 text-soft">{g.definition}</dd>
               </div>

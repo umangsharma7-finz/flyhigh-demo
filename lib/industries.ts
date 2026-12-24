@@ -78,7 +78,7 @@ export const industries: Industry[] = [
     featured: true,
     howWeHandleIt: [
       "One client imported a polymer machine from China and needed its precision kept intact through the journey. We handled it door to door, and his account of it is below.",
-      "Loads that do not fit a standard container go as break bulk or on special equipment. Customs clearance at both ends and delivery to the factory floor are part of the same job.",
+      "Loads that do not fit a standard container go as break bulk or on special equipment. We arrange customs clearance at both ends, and delivery to the factory floor is part of the same job.",
     ],
     clients: [
       "Galco Extrusions Pvt Ltd",
@@ -126,7 +126,7 @@ export const industries: Industry[] = [
     featured: false,
     howWeHandleIt: [
       "Regular volumes go in full containers of 20 or 40 feet. Smaller lots share a container and pay for the space they use. Our own closed-body trucks collect from the plant round the clock.",
-      "Clearance at origin and destination is handled by our brokers and partners, and the goods are delivered to the buyer's door. Tell us the route and the volumes and we'll plan the movement with you.",
+      "We arrange customs at both ends, our partners clear at the destination, and the goods are delivered to the buyer's door. Tell us the route and the volumes and we'll plan the movement with you.",
     ],
     clients: [],
     services: ["sea", "air", "road"],
@@ -142,7 +142,7 @@ export const industries: Industry[] = [
     featured: false,
     howWeHandleIt: [
       "Planned orders go by sea, in a container of your own or a shared one. When a date is at risk the goods fly, and we hold space with most airlines for that.",
-      "Goods can wait in insured warehousing until the rest of an order is ready, then ship together. We handle the export documents and the customs clearance at both ends.",
+      "Goods can wait in insured warehousing until the rest of an order is ready, then ship together. We handle the export documents and arrange customs clearance at both ends.",
     ],
     clients: [],
     services: ["air", "sea", "warehouse"],

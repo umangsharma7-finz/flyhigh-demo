@@ -1,5 +1,10 @@
 /** Freight terms for /resources/glossary, in the reference's order. */
-export type GlossaryTerm = { term: string; definition: string };
+export type GlossaryTerm = {
+  term: string;
+  definition: string;
+  /** Set on terms other pages link to: /resources/glossary#id. */
+  id?: string;
+};
 
 export const glossary: GlossaryTerm[] = [
   {
@@ -41,6 +46,7 @@ export const glossary: GlossaryTerm[] = [
       "The international code that classifies a product for customs. The duty on a product depends on it.",
   },
   {
+    id: "ata-carnet",
     term: "ATA Carnet",
     definition:
       "A customs document for goods that leave a country for a short time and come back, such as film equipment, exhibits and samples. Duty is not paid at each border.",

@@ -8,7 +8,7 @@ export function IndustryRows({ headingLevel }: { headingLevel: "h2" | "h3" }) {
 
   return (
     <>
-      <div className="grid gap-12 lg:gap-20">
+      <div className="grid gap-12 lg:gap-14">
         {featured.map((industry, i) => (
           <IndustryRow
             key={industry.slug}
@@ -18,7 +18,7 @@ export function IndustryRows({ headingLevel }: { headingLevel: "h2" | "h3" }) {
           />
         ))}
       </div>
-      <div className="mt-16 border-t border-line pt-8 lg:mt-20">
+      <div className="mt-14 border-t border-rule pt-8">
         <p className="text-[1.125rem] text-soft">We also ship auto parts, garments and merchandise.</p>
         <div className="mt-6 grid gap-x-16 gap-y-12 md:grid-cols-2">
           {alsoShipped.map((industry) => (

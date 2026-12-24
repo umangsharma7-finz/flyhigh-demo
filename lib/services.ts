@@ -41,7 +41,7 @@ export const services: Service[] = [
       "Export and import by air",
       "Guaranteed space with most airlines",
       "Pickup round the clock by closed-body truck",
-      "Customs clearance at origin and destination",
+      "Customs clearance arranged at origin and destination",
       "Tracking and documents through to delivery",
     ],
     sendUs: [
@@ -68,7 +68,7 @@ export const services: Service[] = [
       "Part loads that share a container (LCL)",
       "Break bulk and special equipment",
       "Stuffing and destuffing at ports and inland depots",
-      "Door to door with clearance at both ends",
+      "Door to door, with clearance arranged at both ends",
     ],
     sendUs: [
       "What the goods are",

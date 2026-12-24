@@ -26,7 +26,7 @@ export function Services() {
     <section id="services" className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading title="Six services that add up to one shipment" />
-        <ul className="mt-10 grid gap-x-12 lg:grid-cols-2">
+        <ul className="mt-10 grid gap-x-12 border-t border-rule lg:grid-cols-2">
           {services.map((s) => (
             <ServiceRow
               key={s.slug}

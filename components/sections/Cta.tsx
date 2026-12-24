@@ -16,7 +16,7 @@ export function Cta({
     <section className="mt-24">
       <Container>
         <div className="rounded-3xl bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
-          <h2 className="text-3xl sm:text-4xl">{title}</h2>
+          <h2 className="text-3xl sm:text-5xl">{title}</h2>
           <p className="mt-4 max-w-xl text-lg text-white/80">{text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/quote" variant="white">

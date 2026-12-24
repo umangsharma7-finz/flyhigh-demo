@@ -5,10 +5,10 @@ import { StepColumn } from "@/components/ui/StepColumn";
 
 const steps = [
   { title: "Pickup", text: "We collect round the clock in a closed-body truck." },
-  { title: "Clearance out", text: "We prepare the export documents and clear customs." },
+  { title: "Clearance out", text: "We prepare the documents and arrange export customs." },
   { title: "Flight or sailing", text: "Your cargo flies or sails in space we've booked." },
-  { title: "Clearance in", text: "We or our partners clear customs at the destination." },
-  { title: "Delivery", text: "Your goods arrive at the consignee's door." },
+  { title: "Clearance in", text: "We arrange it, and our partners clear customs at the destination." },
+  { title: "Delivery", text: "Your goods arrive at the buyer's door." },
 ];
 
 export function DoorToDoor() {

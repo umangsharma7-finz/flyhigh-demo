@@ -31,7 +31,7 @@ export function Footer() {
       {/* "Everything we do" band */}
       <section aria-labelledby="everything" className="bg-gradient-to-b from-paper to-blue-wash pt-16">
         <Container>
-          <h2 id="everything" className="max-w-3xl text-3xl sm:text-5xl">
+          <h2 id="everything" className="max-w-3xl text-2xl sm:text-4xl">
             One forwarder for the airport, the port and the road between
           </h2>
           <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">

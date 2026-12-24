@@ -5,7 +5,7 @@ export const faqs: Faq[] = [
   {
     question: "What does FlyHigh Freight Services do?",
     answer:
-      "FlyHigh is a freight forwarder in Mumbai. It moves export and import cargo by air and by sea, clears it through customs, stores it, and carries it by road at both ends. It was formed in 2017.",
+      "FlyHigh is a freight forwarder in Mumbai. It moves export and import cargo by air and by sea, arranges customs, stores the goods, and carries them by road at both ends. It was formed in 2017.",
   },
   {
     question: "Where is the office?",
@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you handle both imports and exports?",
     answer:
-      "Yes, FlyHigh offers import and export freight forwarding, with customs clearance at origin and at destination.",
+      "Yes, FlyHigh offers import and export freight forwarding, with customs clearance arranged at origin and at destination.",
   },
   {
     question: "How do I choose between air and sea?",
