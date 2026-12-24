@@ -1,14 +1,16 @@
 "use client";
 
+import { useThree } from "@react-three/fiber";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import {
   BufferAttribute,
+  BufferGeometry,
   Matrix4,
   Mesh,
   MeshLambertMaterial,
-  type BufferGeometry,
   type Group,
   type Object3D,
+  type Scene,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -23,66 +25,106 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  *
  * `single` puts everything in one shadow-casting mesh, which saves a draw call; worth it
  * for small moving things.
+ *
+ * Merged geometry is kept: a scene that opens again, or another with the same parts, reuses
+ * it. That relies on the parts' own geometries being shared too (see shared() in parts.tsx).
  */
 
-function bake(root: Group, single: boolean) {
+type Kind = "cast" | "plain";
+type Part = { mesh: Mesh; matrix: Matrix4; kind: Kind };
+type Merged = { kind: Kind; id: string; geometry: BufferGeometry };
+
+/** Merged geometry by what went into it: every part's shape, colour and place. */
+const cache = new Map<string, Merged[]>();
+
+/** One vertex-coloured material per scene. Not one for all: that would keep closed renderers in memory. */
+const materials = new WeakMap<Scene, MeshLambertMaterial>();
+function bakedMaterial(scene: Scene) {
+  let m = materials.get(scene);
+  if (!m) {
+    m = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
+    materials.set(scene, m);
+  }
+  return m;
+}
+
+const colourOf = (mesh: Mesh) => (mesh.material as MeshLambertMaterial).color;
+
+function describe({ mesh, matrix, kind }: Part) {
+  const shape = mesh.userData.baked ?? `${mesh.geometry.uuid} ${colourOf(mesh).getHex()}`;
+  return `${kind} ${shape} ${matrix.elements.map((v) => Math.round(v * 1e5))}`;
+}
+
+function mergeParts(parts: Part[]) {
+  const geometries = parts.map(({ mesh, matrix }) => {
+    const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+    g.deleteAttribute("uv");
+    g.applyMatrix4(matrix);
+    // A mesh baked by a <Static> further in (a parked Truck's, say) has its colours already.
+    if (!mesh.userData.baked) {
+      const { r, g: gr, b } = colourOf(mesh);
+      const n = g.getAttribute("position").count;
+      const colours = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) colours.set([r, gr, b], i * 3);
+      g.setAttribute("color", new BufferAttribute(colours, 3));
+    }
+    return g;
+  });
+  return mergeGeometries(geometries);
+}
+
+function bake(root: Group, single: boolean, scene: Scene) {
   root.updateWorldMatrix(true, true);
   const toRoot = new Matrix4().copy(root.matrixWorld).invert();
-  const buckets: Record<"cast" | "plain", BufferGeometry[]> = { cast: [], plain: [] };
-  const hidden: Object3D[] = [];
-  const local = new Matrix4();
+  const parts: Part[] = [];
 
   const walk = (o: Object3D) => {
     if (o.userData.dynamic || !o.visible) return;
     if (o instanceof Mesh && o.material instanceof MeshLambertMaterial) {
-      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-      g.deleteAttribute("uv");
-      g.applyMatrix4(local.multiplyMatrices(toRoot, o.matrixWorld));
-      // A mesh baked by a <Static> further in (a parked Truck's, say) has its colours already.
-      if (!o.userData.baked) {
-        const { r, g: gr, b } = o.material.color;
-        const n = g.getAttribute("position").count;
-        const colours = new Float32Array(n * 3);
-        for (let i = 0; i < n; i++) colours.set([r, gr, b], i * 3);
-        g.setAttribute("color", new BufferAttribute(colours, 3));
-      }
-      buckets[single || o.castShadow ? "cast" : "plain"].push(g);
+      const matrix = new Matrix4().multiplyMatrices(toRoot, o.matrixWorld);
+      parts.push({ mesh: o, matrix, kind: single || o.castShadow ? "cast" : "plain" });
       o.visible = false;
-      hidden.push(o);
     }
     o.children.forEach(walk);
   };
   root.children.forEach(walk);
 
-  // One material per bake, not a shared one: a shared material would keep every closed
-  // scene's renderer in memory through its listeners.
-  const baked = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const added: Mesh[] = [];
-  for (const [kind, parts] of Object.entries(buckets)) {
-    if (!parts.length) continue;
-    const mesh = new Mesh(mergeGeometries(parts), baked);
+  const key = parts.map(describe).join("|");
+  let merged = cache.get(key);
+  if (!merged) {
+    merged = [];
+    for (const kind of ["cast", "plain"] as const) {
+      const ofKind = parts.filter((p) => p.kind === kind);
+      if (ofKind.length) merged.push({ kind, id: `baked${cache.size}${kind}`, geometry: mergeParts(ofKind) });
+    }
+    cache.set(key, merged);
+  }
+
+  const added = merged.map(({ kind, id, geometry }) => {
+    // A geometry of its own over the kept data, so disposing it only touches this scene.
+    const mesh = new Mesh(new BufferGeometry(), bakedMaterial(scene));
+    for (const [name, data] of Object.entries(geometry.attributes)) mesh.geometry.setAttribute(name, data);
     mesh.castShadow = kind === "cast";
     mesh.receiveShadow = true;
-    mesh.userData.baked = true;
-    parts.forEach((p) => p.dispose());
+    mesh.userData.baked = id;
     root.add(mesh);
-    added.push(mesh);
-  }
+    return mesh;
+  });
   return () => {
     added.forEach((m) => {
       root.remove(m);
       m.geometry.dispose();
     });
-    baked.dispose();
-    hidden.forEach((o) => (o.visible = true));
+    parts.forEach(({ mesh }) => (mesh.visible = true));
   };
 }
 
 export function Static({ single = false, children }: { single?: boolean; children: ReactNode }) {
   const root = useRef<Group>(null);
+  const scene = useThree((s) => s.scene);
   useLayoutEffect(() => {
     if (!root.current) return;
-    return bake(root.current, single);
-  }, [single]);
+    return bake(root.current, single, scene);
+  }, [single, scene]);
   return <group ref={root}>{children}</group>;
 }

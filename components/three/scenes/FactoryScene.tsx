@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { BoxGeometry, type Group } from "three";
 import { PALETTE } from "@/components/three/look";
 import { Static } from "@/components/three/merge";
 import { ease, loop, track, useSceneFrame } from "@/components/three/motion";
-import { Box, Cyl, EdgedCase, Forklift, LampPost, Truck, Warehouse, Worker, material, truckCentre } from "@/components/three/parts";
+import { Box, Cyl, EdgedCase, Forklift, LampPost, Truck, Warehouse, Worker, material, shared, truckCentre } from "@/components/three/parts";
 import type { SceneProps } from "@/components/three/Stage";
 import { RoadTrip, Yard, YardGround, yardTime } from "@/components/three/yard";
 
@@ -23,12 +23,12 @@ const FACTORY = { x: -4.75, front: -1.6, width: 4.5, depth: 2.4, height: 2.05 };
 function SawRoof() {
   const width = FACTORY.width + 0.24;
   const depth = FACTORY.depth + 0.24;
-  const plate = useMemo(() => {
+  const plate = shared("saw-roof plate", () => {
     const g = new BoxGeometry(1, 0.06, 1);
     const p = g.getAttribute("position");
     for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.48 * (p.getX(i) + 0.5) * (0.5 - p.getZ(i)));
     return g;
-  }, []);
+  });
   const middle: [number, number, number] = [FACTORY.x, FACTORY.height + 0.05, FACTORY.front + 0.12 - depth / 2];
   return (
     <group position={middle}>

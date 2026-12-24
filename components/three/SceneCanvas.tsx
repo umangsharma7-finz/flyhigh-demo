@@ -9,6 +9,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
+import { queueOpening } from "@/components/three/openQueue";
 import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
 import type { SceneProps } from "@/components/three/Stage";
 
@@ -25,10 +26,10 @@ import type { SceneProps } from "@/components/three/Stage";
  * comes back.
  */
 
-/** Open a scene this close to the viewport... */
-const OPEN_MARGIN = "300px 0px";
+/** Queue a scene to open (see openQueue.ts) this close to the viewport... */
+const OPEN_MARGIN = "900px 0px";
 /** ...and close it only when it is this far away, so small scrolls never reopen it. */
-const CLOSE_MARGIN = "900px 0px";
+const CLOSE_MARGIN = "1300px 0px";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -94,6 +95,7 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
   const [readySession, setReadySession] = useState(0);
   const openings = useRef(0);
   const [visible, setVisible] = useState(false); // on screen right now
+  const endTurn = useRef<(() => void) | null>(null); // set from joining the queue until it closes
   const reducedMotion = useReducedMotion();
   const ready = session !== 0 && readySession === session;
 
@@ -105,14 +107,18 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
       ([entry]) => {
         if (!entry.isIntersecting) return;
         if (!webglAvailable()) return; // the placeholder stays
-        const next = ++openings.current;
-        setSession((open) => open || next);
+        endTurn.current ??= queueOpening(() => setSession(++openings.current));
       },
       { rootMargin: OPEN_MARGIN },
     );
+    const close = () => {
+      endTurn.current?.();
+      endTurn.current = null;
+      setSession(0);
+    };
     const far = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) setSession(0);
+        if (!entry.isIntersecting) close();
       },
       { rootMargin: CLOSE_MARGIN },
     );
@@ -127,7 +133,7 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
       onScreen.disconnect();
       // Next keeps the page you just left hidden, and runs this when it hides it: close the
       // scene, or contexts would pile up while browsing. Coming back opens it again.
-      setSession(0);
+      close();
       setVisible(false);
     };
   }, []);
@@ -141,7 +147,12 @@ export function SceneCanvas({ label, className = "", scene: Scene, bleed }: Scen
       />
       {session !== 0 && (
         <SceneBoundary key={session}>
-          <Scene active={visible} reducedMotion={reducedMotion} onReady={() => setReadySession(session)} />
+          <Scene
+            active={visible}
+            reducedMotion={reducedMotion}
+            onMounted={() => endTurn.current?.()} // the next scene may open
+            onReady={() => setReadySession(session)}
+          />
         </SceneBoundary>
       )}
     </div>

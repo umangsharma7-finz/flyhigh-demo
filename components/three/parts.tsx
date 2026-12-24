@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useMemo, type ReactNode, type Ref } from "react";
+import { forwardRef, type ReactNode, type Ref } from "react";
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -8,6 +8,7 @@ import {
   IcosahedronGeometry,
   MeshLambertMaterial,
   Shape,
+  type BufferGeometry,
   type Group,
 } from "three";
 import { PALETTE } from "@/components/three/look";
@@ -39,15 +40,18 @@ export function material(color: string) {
   }
   return m;
 }
-const cylinders = new Map<string, CylinderGeometry>();
-function cylinder(top: number, bottom: number, height: number, segments: number) {
-  const key = `${top}/${bottom}/${height}/${segments}`;
-  let g = cylinders.get(key);
+const geometries = new Map<string, BufferGeometry>();
+/** A geometry made once per `key` and shared by every scene (merge.tsx needs that to reuse its work). */
+export function shared(key: string, make: () => BufferGeometry) {
+  let g = geometries.get(key);
   if (!g) {
-    g = new CylinderGeometry(top, bottom, height, segments);
-    cylinders.set(key, g);
+    g = make();
+    geometries.set(key, g);
   }
   return g;
+}
+function cylinder(top: number, bottom: number, height: number, segments: number) {
+  return shared(`cylinder/${top}/${bottom}/${height}/${segments}`, () => new CylinderGeometry(top, bottom, height, segments));
 }
 
 /** A box sized [w, h, d], centred on `position`. */
@@ -147,7 +151,7 @@ export function Platform({
   color: string;
   children?: ReactNode;
 }) {
-  const geometry = useMemo(() => roundedSlab(width, depth, height, radius), [width, depth, height, radius]);
+  const geometry = shared(`slab/${width}/${depth}/${height}/${radius}`, () => roundedSlab(width, depth, height, radius));
   return (
     <group>
       <mesh geometry={geometry} material={material(color)} position={[0, -height, 0]} receiveShadow />
@@ -529,7 +533,7 @@ export function Ship({
   /** Container rows on deck, stern to bow: each an array of [colour (or one per level), height in boxes]. */
   deckRows: [string | string[], number][][];
 }) {
-  const hull = useMemo(() => {
+  const hull = shared(`hull/${length}/${beam}`, () => {
     const s = new Shape();
     const l = length / 2;
     const b = beam / 2;
@@ -542,7 +546,7 @@ export function Ship({
     const g = new ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 5 });
     g.rotateX(-Math.PI / 2);
     return g;
-  }, [length, beam]);
+  });
   const l = length / 2;
   const hullHeight = 0.8;
   return (

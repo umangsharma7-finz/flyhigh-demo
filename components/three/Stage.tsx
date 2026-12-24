@@ -2,7 +2,7 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Vector3 } from "three";
+import { Group, Mesh, Vector3, type Camera, type Scene, type WebGLRenderer } from "three";
 import { CAMERA, FIT, LIGHTS, STILL_TIME, type Fit, type View } from "@/components/three/look";
 import { SceneClock, useSceneFrame } from "@/components/three/motion";
 
@@ -12,6 +12,8 @@ export type SceneProps = {
   active: boolean;
   /** prefers-reduced-motion: draw one still frame, no animation. */
   reducedMotion: boolean;
+  /** Called once the scene is built and its shaders are compiling, so the next scene can open. */
+  onMounted: () => void;
   /** Called once the first frame is on screen, so the placeholder can fade out. */
   onReady: () => void;
 };
@@ -115,6 +117,24 @@ function Lights() {
   );
 }
 
+/** Pixel ratio: at most 2, and 1.5 on small screens, where the extra pixels cost most and show least. */
+const DPR: [number, number] = [1, 2];
+const DPR_SMALL: [number, number] = [1, 1.5];
+const SMALL_SCREEN = "(max-width: 767px)";
+
+/**
+ * Compile the shaders of what is actually drawn, in the background. compile() also visits
+ * hidden meshes, such as the hundreds of loose parts <Static> has merged: that is wasted work,
+ * and ties their shared materials to this renderer after it closes. So hand it the visible ones.
+ */
+function precompile(gl: WebGLRenderer, scene: Scene, camera: Camera) {
+  const drawn = new Group();
+  scene.traverseVisible((o) => {
+    if (o instanceof Mesh) drawn.children.push(o); // listed only: add() would move it
+  });
+  return gl.compileAsync(drawn, camera, scene);
+}
+
 /** Once the shaders are compiled: draws (also in "demand" mode) and reports the first picture. */
 function FirstFrame({ compiled, onReady }: { compiled: boolean; onReady: () => void }) {
   const invalidate = useThree((s) => s.invalidate);
@@ -133,7 +153,7 @@ function FirstFrame({ compiled, onReady }: { compiled: boolean; onReady: () => v
 
 /**
  * The shared canvas every scene renders into: transparent background, flat colours
- * (no tone mapping), soft shadows, pixel ratio capped at 2, and the isometric camera
+ * (no tone mapping), soft shadows, pixel ratio capped (see DPR), and the isometric camera
  * fitted to the scene's `bounds` (see FIT in look.ts). `view`, `fit` and `sway` are for
  * scenes the reference films from another angle, with other margins or a drifting camera.
  * It only runs the render loop while active and motion is allowed; otherwise it
@@ -143,6 +163,7 @@ function FirstFrame({ compiled, onReady }: { compiled: boolean; onReady: () => v
 export function Stage({
   active,
   reducedMotion,
+  onMounted,
   onReady,
   bounds,
   view = CAMERA,
@@ -156,7 +177,7 @@ export function Stage({
       orthographic
       flat
       shadows="percentage"
-      dpr={[1, 2]}
+      dpr={window.matchMedia(SMALL_SCREEN).matches ? DPR_SMALL : DPR}
       // Size only. By default it also tracks scrolling (for pointer events, unused here), and
       // then holds back a new scene until the page has stopped scrolling.
       resize={{ scroll: false, debounce: 0 }}
@@ -166,7 +187,8 @@ export function Stage({
       onCreated={({ gl, scene, camera }) => {
         gl.debug.checkShaderErrors = false; // the check would wait for the compiler
         const done = () => setCompiled(true);
-        gl.compileAsync(scene, camera).then(done, done);
+        precompile(gl, scene, camera).then(done, done);
+        onMounted();
       }}
       fallback={null}
       aria-hidden="true"
