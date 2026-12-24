@@ -10,6 +10,30 @@ Practice project: replicate the homepage of https://flyhigh-freight-redo.vercel.
 - All page text is in content.md. Use it word for word.
 - Client logos / photos: use simple placeholders (initials in a circle, grey boxes). Don't hotlink assets from the reference site.
 
+## Design rules: never use
+These win over "copy the reference as-is", content.md, the design tokens and "Current state" below wherever they disagree. They cover code, copy, drawings and 3D scenes on every page. Some older instances are still on the site (audited in step 19) and go in later steps: do not add new ones or copy them.
+
+1. Arrows on every button
+2. Little dots between words (" · ")
+3. Overused eyebrows (small labels above headings)
+4. Cream backgrounds
+5. One italic word in the headline
+6. Sparkle icons
+7. Everything in a card
+8. The word "quiet"
+9. Numbered sections
+10. Pulsing green dots
+11. Blurry glows behind the hero
+12. Instrument Serif
+13. Coloured left borders
+14. Three icon cards in a row
+15. Pills above the headline
+16. The word "real"
+17. Made-up stats
+18. Two-word sentences
+19. Sections fading in on scroll
+20. Dithering
+
 ## Stack
 Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. next/font for fonts. Keep components small: components/sections/<Section>.tsx, components/ui/ for shared bits (Button, Eyebrow, Container).
 
