@@ -75,7 +75,7 @@ export function Footer() {
               <ul className="mt-3">
                 {col.links.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className="flex min-h-10 items-center text-white/85 hover:text-white">
+                    <Link href={href} className="flex min-h-11 items-center text-white/85 hover:text-white">
                       {label}
                     </Link>
                   </li>

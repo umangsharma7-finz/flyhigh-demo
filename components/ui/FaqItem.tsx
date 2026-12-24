@@ -7,8 +7,8 @@ type FaqItemProps = {
 export function FaqItem({ question, answer }: FaqItemProps) {
   return (
     <details className="faq border-b border-line">
-      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3.5">
-        <h3 className="font-sans! text-lg leading-snug! font-semibold! tracking-normal!">
+      <summary className="group flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3.5">
+        <h3 className="font-sans! text-lg leading-snug! font-semibold! tracking-normal! text-pretty! transition-colors group-hover:text-blue-deep">
           {question}
         </h3>
       </summary>

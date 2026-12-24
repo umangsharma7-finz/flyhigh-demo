@@ -46,7 +46,7 @@ export function PinLinks({ pins, links }: { pins: Pin[]; links: Links }) {
         links.current[i] = a;
       }}
       style={{ opacity: 0 }}
-      className="absolute left-0 top-0 hidden whitespace-nowrap rounded-full bg-navy px-3 py-[7px] text-[13px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(12,27,46,0.7)] transition-[opacity,background-color] duration-200 after:absolute after:left-1/2 after:top-full after:h-4 after:w-[1.5px] after:bg-navy after:content-[''] hover:bg-blue-deep md:block"
+      className="absolute left-0 top-0 hidden whitespace-nowrap rounded-full bg-navy px-3 py-[7px] text-[13px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(12,27,46,0.7)] transition-[opacity,background-color] duration-200 before:absolute before:inset-x-0 before:-inset-y-[5px] before:content-[''] after:absolute after:left-1/2 after:top-full after:h-4 after:w-[1.5px] after:bg-navy after:content-[''] hover:bg-blue-deep md:block"
     >
       {label}
     </Link>

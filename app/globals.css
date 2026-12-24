@@ -42,6 +42,14 @@ h3 {
   text-wrap: balance;
 }
 
+/* Running text: no single word left alone on the last line. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
 /* Service illustrations: slow, subtle CSS loops. */
 .motif [class*="fh-"] {
   transform-box: fill-box;
