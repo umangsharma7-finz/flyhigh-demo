@@ -10,7 +10,6 @@ export function Industries() {
     <section className="mt-24">
       <Container>
         <SectionHeading
-          eyebrow="Who we ship for"
           title="Film sets, factories and chemical plants"
           intro="22 companies in film, engineering and chemicals have shipped with FlyHigh."
         />

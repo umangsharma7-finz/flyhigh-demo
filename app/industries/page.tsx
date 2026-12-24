@@ -18,7 +18,6 @@ export default function IndustriesPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Industries" }]}
-        eyebrow="Industries"
         title="Industries we ship for"
         intro="A camera kit has to come back, a machine can't be jolted and a chemical needs its papers in order. FlyHigh ships for film, engineering, chemical and pharmaceutical companies, and takes on auto parts and garments."
         scene={<HeroScene scene="industries" />}

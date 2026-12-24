@@ -16,7 +16,6 @@ export default function FaqPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Questions" }]}
-        eyebrow="Questions"
         title="Questions and answers"
         intro="What exporters and importers ask before they send a first shipment with FlyHigh."
       />
@@ -31,7 +30,7 @@ export default function FaqPage() {
       </section>
       <Cta
         title="Didn't find your question?"
-        text="Ask the team. Someone who handles shipments every day will answer."
+        text="Ask the team, and someone who handles shipments every day will answer."
       />
     </main>
   );

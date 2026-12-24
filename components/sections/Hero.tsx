@@ -1,13 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HeroPortScene } from "@/components/three/HeroPortScene";
 
-const stats = [
-  { value: "2017", label: "The year FlyHigh was formed" },
-  { value: "Pan India", label: "Pickup and delivery across the country" },
-  { value: "Air and sea", label: "Freight to and from ports and airports worldwide" },
-  { value: "100+", label: "Countries where the businesses we serve are based" },
+const facts = [
+  { label: "Formed", text: "In 2017" },
+  { label: "Pickup", text: "Across India, round the clock" },
+  { label: "Freight", text: "By air and sea, worldwide" },
+  { label: "Office", text: "At Sahar Cargo, Mumbai" },
 ];
 
 export function Hero() {
@@ -16,14 +15,13 @@ export function Hero() {
       <Container className="pt-10 sm:pt-14">
         <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <Eyebrow>Sahar Cargo, Mumbai · Since 2017</Eyebrow>
-            <h1 className="mt-4 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
               Freight forwarding from Mumbai, door to door.
             </h1>
             <p className="mt-6 max-w-[62ch] text-[1.125rem] text-soft">
-              FlyHigh Freight Services moves export and import cargo by air and
-              sea. One team picks it up, clears customs at both ends and
-              delivers it.
+              Since 2017, FlyHigh Freight Services has moved export and import
+              cargo by air and sea from Sahar Cargo, Mumbai. One team picks it
+              up, clears customs at both ends and delivers it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/quote">Get a quote</Button>
@@ -38,17 +36,13 @@ export function Hero() {
         </div>
 
         <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-4">
-          {stats.map((stat) => (
+          {facts.map((fact) => (
             <div
-              key={stat.value}
+              key={fact.label}
               className="border-line p-5 sm:p-6 [&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:[&:not(:last-child)]:border-r lg:[&:nth-child(-n+2)]:border-b-0"
             >
-              <dt className="font-display text-2xl font-bold sm:text-3xl">
-                {stat.value}
-              </dt>
-              <dd className="mt-1 text-sm text-soft sm:text-[15px]">
-                {stat.label}
-              </dd>
+              <dt className="font-semibold">{fact.label}</dt>
+              <dd className="mt-1 text-soft">{fact.text}</dd>
             </div>
           ))}
         </dl>

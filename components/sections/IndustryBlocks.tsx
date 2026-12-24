@@ -14,7 +14,6 @@ export function IndustryBlocks({ headingLevel }: { headingLevel: "h2" | "h3" }) 
       {featured.map((industry, i) => (
         <IndustryBlock
           key={industry.slug}
-          label={`${String(i + 1).padStart(2, "0")} · ${industry.clients.length} clients`}
           title={industry.name}
           text={industry.summary}
           clients={industry.clients}
@@ -25,6 +24,9 @@ export function IndustryBlocks({ headingLevel }: { headingLevel: "h2" | "h3" }) 
           sceneRight={i % 2 === 1}
         />
       ))}
+      <p className="mt-6 max-w-[62ch] text-[1.125rem] text-soft">
+        We also ship auto parts, garments and merchandise.
+      </p>
       <div className="grid gap-5 md:grid-cols-2">
         {alsoShipped.map((industry) => (
           <AlsoShippedCard

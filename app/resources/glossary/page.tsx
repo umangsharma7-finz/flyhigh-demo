@@ -18,7 +18,6 @@ export default function GlossaryPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Glossary" }]}
-        eyebrow="Glossary"
         title="Freight terms explained"
         intro="The terms you'll meet on a quote, a booking or a customs document, in plain words."
       />

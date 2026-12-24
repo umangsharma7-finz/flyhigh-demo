@@ -25,15 +25,13 @@ export default function OpengraphImage() {
           <BrandMark size={120} />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 30, color: "#00629C", letterSpacing: 4, textTransform: "uppercase" }}>
-            Sahar Cargo, Mumbai · Since 2017
-          </div>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.08, marginTop: 20 }}>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.08 }}>
             FlyHigh Freight Services
           </div>
           <div style={{ fontSize: 36, color: "#47566E", marginTop: 20 }}>
             Freight forwarding from Mumbai, by air and sea
           </div>
+          <div style={{ fontSize: 30, color: "#00629C", marginTop: 16 }}>At Sahar Cargo, Mumbai, since 2017</div>
         </div>
       </div>
     ),

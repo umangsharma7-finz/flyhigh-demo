@@ -25,15 +25,11 @@ export function Services() {
   return (
     <section id="services" className="mt-24">
       <Container>
-        <SectionHeading
-          eyebrow="What we do"
-          title="Six services that add up to one shipment"
-        />
+        <SectionHeading title="Six services that add up to one shipment" />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
+          {services.map((s) => (
             <ServiceCard
               key={s.slug}
-              number={String(i + 1).padStart(2, "0")}
               title={s.name}
               text={s.summary}
               illustration={illustrations[s.slug]}

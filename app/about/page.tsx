@@ -19,7 +19,6 @@ export default function AboutPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "About" }]}
-        eyebrow="Since 2017"
         title="A Mumbai forwarder with partners around the world"
         intro="Formed in 2017, FlyHigh gives exporters and importers one window for the whole supply chain, by air and by sea."
         scene={<HeroScene scene="about" />}
@@ -37,7 +36,7 @@ export default function AboutPage() {
               caption={
                 <div>
                   <p className="font-display text-2xl font-bold text-white sm:text-3xl">Warris Sayed</p>
-                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#e6cf9c]">
+                  <p className="text-[15px] text-white/85">
                     Runs FlyHigh Freight Services
                   </p>
                 </div>

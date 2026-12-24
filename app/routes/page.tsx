@@ -18,7 +18,6 @@ export default function RoutesPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Where we ship" }]}
-        eyebrow="Reach"
         title="Where we ship"
         intro="FlyHigh moves cargo between India and the rest of the world by air and by sea. The businesses we serve are in over 100 countries."
         scene={<LaneGlobe className="mx-auto aspect-square max-w-[520px]" />}

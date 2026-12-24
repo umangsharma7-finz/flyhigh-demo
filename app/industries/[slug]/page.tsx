@@ -49,7 +49,6 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           { label: "Industries", href: "/industries" },
           { label: industry.name },
         ]}
-        eyebrow="Industry"
         title={industry.name}
         intro={industry.intro}
         scene={<IndustryScene scene={industry.scene} className="aspect-[4/3]" />}

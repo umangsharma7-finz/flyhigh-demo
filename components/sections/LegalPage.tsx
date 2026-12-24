@@ -3,7 +3,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 
 type LegalPageProps = {
-  /** Breadcrumb label and eyebrow, e.g. "Privacy". */
+  /** Breadcrumb label, e.g. "Privacy". */
   label: string;
   title: string;
   intro: string;
@@ -16,7 +16,6 @@ export function LegalPage({ label, title, intro, sections }: LegalPageProps) {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label }]}
-        eyebrow={label}
         title={title}
         intro={intro}
       />

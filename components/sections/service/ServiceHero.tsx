@@ -11,7 +11,6 @@ export function ServiceHero({ service }: { service: Service }) {
         { label: "Services", href: "/services" },
         { label: service.name },
       ]}
-      eyebrow="Service"
       title={service.name}
       intro={service.intro}
       scene={<HeroScene scene={service.scene} />}

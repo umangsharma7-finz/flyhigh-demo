@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you handle both imports and exports?",
     answer:
-      "Yes. FlyHigh offers import and export freight forwarding, with customs clearance at origin and at destination.",
+      "Yes, FlyHigh offers import and export freight forwarding, with customs clearance at origin and at destination.",
   },
   {
     question: "How do I choose between air and sea?",
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Can you collect cargo at night or on a holiday?",
-    answer: "Yes. Pickup runs round the clock, on our own fleet of closed-body trucks.",
+    answer: "Yes, pickup runs round the clock, on our own fleet of closed-body trucks.",
   },
   {
     question: "Which countries do you ship to?",

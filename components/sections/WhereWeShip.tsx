@@ -11,7 +11,6 @@ export function WhereWeShip() {
         <LaneGlobe className="mx-auto aspect-square max-w-[520px]" />
         <div>
           <SectionHeading
-            eyebrow="Where we ship"
             title="Out of Mumbai, to wherever the buyer is"
             intro="FlyHigh ships worldwide through a network of agents and partners. These are lanes our clients have told us about."
           />

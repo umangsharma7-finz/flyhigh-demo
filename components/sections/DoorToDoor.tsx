@@ -4,11 +4,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepColumn } from "@/components/ui/StepColumn";
 
 const steps = [
-  { title: "Pickup", text: "Round the clock, by closed-body truck." },
-  { title: "Clearance out", text: "Export documents and customs at origin." },
-  { title: "Flight or sailing", text: "Booked space, by air or by sea." },
-  { title: "Clearance in", text: "Customs at the destination." },
-  { title: "Delivery", text: "To the consignee's door." },
+  { title: "Pickup", text: "We collect round the clock in a closed-body truck." },
+  { title: "Clearance out", text: "We prepare the export documents and clear customs." },
+  { title: "Flight or sailing", text: "Your cargo flies or sails in space we've booked." },
+  { title: "Clearance in", text: "We or our partners clear customs at the destination." },
+  { title: "Delivery", text: "Your goods arrive at the consignee's door." },
 ];
 
 export function DoorToDoor() {
@@ -16,7 +16,6 @@ export function DoorToDoor() {
     <section className="mt-24">
       <Container>
         <SectionHeading
-          eyebrow="Door to door"
           title="One company answerable from pickup to delivery"
           intro="A shipment goes through the five steps below, and you deal with the same team at each one."
         />

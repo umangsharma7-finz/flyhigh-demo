@@ -10,7 +10,6 @@ const SCENE_BACKGROUND = "bg-[linear-gradient(160deg,var(--color-blue-wash),var(
 type HeadingLevel = "h2" | "h3";
 
 type IndustryBlockProps = {
-  label: string;
   title: string;
   text: string;
   clients: string[];
@@ -23,7 +22,6 @@ type IndustryBlockProps = {
 };
 
 export function IndustryBlock({
-  label,
   title,
   text,
   clients,
@@ -43,12 +41,10 @@ export function IndustryBlock({
         />
       </div>
       <div className="p-6 sm:p-9">
-        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
-          {label}
-        </p>
-        <Heading className="mt-3 text-3xl sm:text-4xl">{title}</Heading>
+        <Heading className="text-3xl sm:text-4xl">{title}</Heading>
         <p className="mt-3 max-w-[52ch] text-soft">{text}</p>
-        <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+        <p className="mt-6 font-semibold">{clients.length} companies have shipped with us</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {clients.map((name, i) => (
             <ClientChip key={name} name={name} index={i} />
           ))}
@@ -85,10 +81,7 @@ export function AlsoShippedCard({
         <IndustryScene scene={scene} bleed className="aspect-[4/3] sm:aspect-[16/10]" />
       </div>
       <div className="p-6 sm:p-8">
-        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-blue-deep">
-          Also shipped
-        </p>
-        <Heading className="mt-3 text-2xl sm:text-3xl">{title}</Heading>
+        <Heading className="text-2xl sm:text-3xl">{title}</Heading>
         <p className="mt-3 text-soft">{text}</p>
         <TextLink href={href} className="mt-4 py-2">
           {linkText}

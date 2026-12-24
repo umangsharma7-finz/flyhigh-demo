@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FooterBand } from "@/components/three/FooterBand";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { industries, industryHref } from "@/lib/industries";
 import { serviceHref, services } from "@/lib/services";
 
@@ -32,8 +31,7 @@ export function Footer() {
       {/* "Everything we do" band */}
       <section aria-labelledby="everything" className="bg-gradient-to-b from-paper to-blue-wash pt-16">
         <Container>
-          <Eyebrow>Everything we do</Eyebrow>
-          <h2 id="everything" className="mt-3 max-w-3xl text-3xl sm:text-5xl">
+          <h2 id="everything" className="max-w-3xl text-3xl sm:text-5xl">
             One forwarder for the airport, the port and the road between
           </h2>
           <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">
@@ -63,7 +61,7 @@ export function Footer() {
           <div>
             <p className="font-display text-2xl font-bold">FlyHigh Freight Services</p>
             <p className="mt-3 max-w-xs text-white/75">
-              Freight forwarding from Mumbai since 2017. Air, sea, customs, warehousing and transport.
+              Freight forwarding from Mumbai since 2017, by air and sea, with customs, warehousing and transport.
             </p>
             <address className="mt-5 leading-7 not-italic text-white/85">
               Arjun House, Sahar Cargo
@@ -73,7 +71,7 @@ export function Footer() {
           </div>
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <Eyebrow className="text-white/60!">{col.title}</Eyebrow>
+              <h2 className="text-lg">{col.title}</h2>
               <ul className="mt-3">
                 {col.links.map(({ label, href }) => (
                   <li key={label}>

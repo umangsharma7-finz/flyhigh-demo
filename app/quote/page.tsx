@@ -1,7 +1,6 @@
 import { QuoteForm } from "@/components/sections/quote/QuoteForm";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { linkTextClasses } from "@/components/ui/TextLink";
 import { TickList } from "@/components/ui/TickList";
 import { contact } from "@/lib/contact";
@@ -22,8 +21,7 @@ export default function QuotePage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Get a quote" }]} />
           <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.2fr]">
             <div>
-              <Eyebrow>Quote</Eyebrow>
-              <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl">Get a freight quote</h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl">Get a freight quote</h1>
               <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">
                 A freight price depends on the goods, the two places and the date. Fill in what you
                 know and send it to us on WhatsApp or by email.
@@ -39,7 +37,7 @@ export default function QuotePage() {
                   "The date the goods must arrive",
                 ]}
               />
-              <h2 className="mt-10 text-2xl">Prefer to talk?</h2>
+              <h2 className="mt-10 text-2xl">Would you rather talk to someone?</h2>
               <p className="mt-3 text-soft">
                 Call Warris Sayed on{" "}
                 <a href={contact.mobileHref} className={linkTextClasses}>

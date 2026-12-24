@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 
 const title = "Contact | FlyHigh Freight Services";
 const description =
-  "Contact FlyHigh Freight Services at Arjun House, Sahar Cargo, Andheri East, Mumbai 400099. Phone, WhatsApp and email.";
+  "Contact FlyHigh Freight Services at Arjun House, Sahar Cargo, Andheri East, Mumbai 400099, by phone, WhatsApp or email.";
 
 export const metadata = pageMetadata({ title, description, path: "/contact" });
 
@@ -18,7 +18,6 @@ export default function ContactPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-        eyebrow="Contact"
         title="Contact FlyHigh Freight Services"
         intro="The office is at Sahar Cargo in Andheri East, next to Mumbai's air cargo complex. Tell us what you need to ship."
         scene={<HeroScene scene="contact" />}

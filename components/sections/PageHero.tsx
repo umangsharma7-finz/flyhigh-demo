@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 type PageHeroProps = {
   breadcrumb: { label: string; href?: string }[];
-  eyebrow: string;
   title: string;
   intro: string;
   /** A 3D scene. Leave out for text-only heroes (FAQ, glossary, legal). */
@@ -25,7 +23,6 @@ type PageHeroProps = {
  */
 export function PageHero({
   breadcrumb,
-  eyebrow,
   title,
   intro,
   scene,
@@ -38,8 +35,7 @@ export function PageHero({
         <Breadcrumb items={breadcrumb} />
         <div className={scene ? "mt-6 grid items-center gap-8 lg:grid-cols-2" : "mt-6"}>
           <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
             <p className="mt-5 max-w-[62ch] text-[1.125rem] text-soft">{intro}</p>
             {actions && <div className={`mt-8 ${actionsClassName}`}>{actions}</div>}
           </div>

@@ -10,8 +10,8 @@ type ClientMarqueeProps = {
 /**
  * The reference's `.ticker`: an endless sideways scroll of clients. Clients with a
  * logo show it in a 44px white box (we draw their initials there as a placeholder,
- * announced by name like the reference's logo alt text); the rest show their name
- * after a gold dot. The second row is a copy for the seamless loop.
+ * announced by name like the reference's logo alt text); the rest show their
+ * name. The second row is a copy for the seamless loop.
  */
 export function ClientMarquee({ names, duration = 60 }: ClientMarqueeProps) {
   return (
@@ -31,7 +31,7 @@ export function ClientMarquee({ names, duration = 60 }: ClientMarqueeProps) {
             return (
               <li
                 key={name}
-                className="flex items-center whitespace-nowrap pr-7 font-display text-[1.0625rem] font-semibold text-soft"
+                className="flex items-center whitespace-nowrap pr-10 font-display text-[1.0625rem] font-semibold text-soft"
               >
                 {logo ? (
                   <span
@@ -44,10 +44,7 @@ export function ClientMarquee({ names, duration = 60 }: ClientMarqueeProps) {
                     <span aria-hidden="true">{initials(name)}</span>
                   </span>
                 ) : (
-                  <>
-                    <span className="mr-7 size-1.5 rounded-full bg-tan" />
-                    {name}
-                  </>
+                  name
                 )}
               </li>
             );

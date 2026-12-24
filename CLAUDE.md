@@ -7,7 +7,7 @@ Practice project: replicate the homepage of https://flyhigh-freight-redo.vercel.
 - Copy the reference as-is: same layout, spacing, type and colours. No redesign, no extra features.
 - Homepage only. Links to other pages can point to "#".
 - 3D scenes: all built now (see "3D scenes" below). The placeholder panel is only the loading and no-WebGL state: a rounded rectangle in #E4F2FB with a faint 1px #D8E0EA border and a small mono label like "3D: port scene", at the same size and position.
-- All page text is in content.md. Use it word for word.
+- Page text lives in the code (components/ and lib/). content.md is the original reference copy, kept for history: step 20 rewrote parts of it.
 - Client logos / photos: use simple placeholders (initials in a circle, grey boxes). Don't hotlink assets from the reference site.
 
 ## Design rules: never use
@@ -35,33 +35,33 @@ These win over "copy the reference as-is", content.md, the design tokens and "Cu
 20. Dithering
 
 ## Stack
-Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. next/font for fonts. Keep components small: components/sections/<Section>.tsx, components/ui/ for shared bits (Button, Eyebrow, Container).
+Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. next/font for fonts. Keep components small: components/sections/<Section>.tsx, components/ui/ for shared bits (Button, SectionHeading, Container).
 
 ## Design tokens (measured from the reference)
 - Page background: #F3F6F9. Cards: #FFFFFF with 1px border #D8E0EA, radius ~12px.
 - Text: ink #0C1B2E (headings, body); muted #47566E (paragraphs).
-- Primary blue: #00629C (primary buttons, eyebrow labels, links). Dark navy #0F2742 (dark sections, footer). Light blue tint #E4F2FB (illustration backgrounds). Accent gold #BF9F62 (used sparingly, e.g. logo).
-- Fonts: Archivo (headings, weight 700, tight letter spacing about -0.02em), IBM Plex Sans (body 16px / 1.6, buttons 15px weight 500), IBM Plex Mono (eyebrow labels: 12px, weight 500, uppercase, letter spacing ~0.12em, colour #00629C).
+- Primary blue: #00629C (primary buttons, links). Dark navy #0F2742 (dark sections, footer). Light blue tint #E4F2FB (illustration backgrounds). Accent gold #BF9F62 (used sparingly, e.g. logo).
+- Fonts: Archivo (headings, weight 700, tight letter spacing about -0.02em), IBM Plex Sans (body 16px / 1.6, buttons 15px weight 500), IBM Plex Mono (breadcrumbs, scene placeholders). No eyebrow labels above headings.
 - Sizes: h1 68px / 1.08, h2 48px / 1.08, h3 24px / 1.08.
 - Buttons: radius 10px, height ~44px. Primary: bg #00629C, white text. Secondary: white bg, #0F2742 text, 1px border.
 - Content width: about 1160px max, 20-24px side padding.
 
 ## Homepage sections (top to bottom)
 1. Header: logo left (placeholder "FlyHigh" wordmark), links Services, Industries, Where we ship, About, Contact; "Get a quote" primary button right. Sticky, white-ish.
-2. Hero: eyebrow, big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right (placeholder); a row of 4 stats below.
-3. Services: 6 white cards in a 3x2 grid, each with a flat illustration in a light-blue box (simple SVG: plane, ship, document + barrier, shelves, briefcase + passport, truck), mono number, h3, text, "Read more" link.
-4. Door to door: heading + intro, a wide 3D road scene (placeholder), then 5 step columns each with a top rule, mono "STEP n", title, text.
-5. Air or sea: heading + intro, a toggle (Air freight / Sea freight) and 4 numbered factors.
-6. Industries: heading + intro, a scrolling marquee of client names, then 3 big industry blocks (number + client count, h3, text, client chips, link, 3D scene placeholder) and 2 smaller "ALSO SHIPPED" blocks.
+2. Hero: big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right (placeholder); a row of 4 facts below (Formed, Pickup, Freight, Office), not styled as stats.
+3. Services: 6 white cards in a 3x2 grid, each with a flat illustration in a light-blue box (simple SVG: plane, ship, document + barrier, shelves, briefcase + passport, truck), h3, text, "Read more" link.
+4. Door to door: heading + intro, a wide 3D road scene (placeholder), then 5 step columns each with a top rule, bold "1. Pickup" title (a true sequence, so it keeps its numbers), text.
+5. Air or sea: heading + intro, a toggle (Air freight / Sea freight) and 4 factors.
+6. Industries: heading + intro, a scrolling marquee of client names, then 3 big industry blocks (h3, text, client count, client chips, link, 3D scene placeholder) and 2 smaller blocks under the line "We also ship auto parts, garments and merchandise.".
 7. Testimonials: 2 quote cards.
 8. Where we ship: heading, intro, 3 lanes, a link, map/3D placeholder.
-9. Founder: Warris Sayed card with eyebrows, quote, "Call" + "About FlyHigh" buttons, photo placeholder.
+9. Founder: Warris Sayed card with heading "You deal with Warris Sayed", text, "Call" + "About FlyHigh" buttons, photo placeholder.
 10. FAQ: 6 questions as an accordion, "See all questions" link.
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
-12. Footer (dark navy): "EVERYTHING WE DO" band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
+12. Footer (dark navy): "One forwarder for..." band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 18)
-All 23 pages of the reference are built and match it, so the "Homepage only" and "#" rules above no longer apply; inner-page text comes from the reference pages, not content.md. Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
+## Current state (after step 20)
+All 23 pages of the reference are built. They matched it up to step 18; since step 20 the design rules take the site away from it on purpose. So the "Homepage only" and "#" rules above no longer apply; Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
 
@@ -114,7 +114,7 @@ Not 3D: the service and about-page drawings are hand-drawn SVGs (components/illu
 ### Code layout
 - app/: one folder per route (page.tsx + metadata), plus layout.tsx (header, footer, fonts, skip link), not-found.tsx, robots.ts, sitemap.ts, icon/apple-icon/opengraph-image.tsx. proxy.ts at the root.
 - components/sections/: page sections. Shared across pages: PageHero, DetailSection, LinkCardSection, InfoColumns, IndustryBlocks, LegalPage, Cta, Header, Footer. Page-specific ones sit in subfolders (service/, services/, industry/, about/, contact/, quote/, routes/).
-- components/ui/: small shared pieces (Button, Container, Eyebrow, Card classes, TextLink, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
+- components/ui/: small shared pieces (Button, Container, SectionHeading, Card classes, TextLink, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
 - components/three/: the 3D foundation and scenes (see "3D scenes" above).
 - components/illustrations/: the flat SVG drawings.
 - lib/: all data and settings: services.ts, industries.ts, testimonials.ts, lanes.ts, faq.ts, glossary.ts, contact.ts (phone, email, WhatsApp and Maps links), site.ts (URL, SEO), brandImage.tsx (icon and share-image drawing).

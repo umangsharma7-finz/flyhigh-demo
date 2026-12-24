@@ -16,7 +16,6 @@ export function AirOrSea() {
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div>
           <SectionHeading
-            eyebrow="Air or sea"
             title="Four things decide how your cargo travels"
             intro="We ask about these before we quote, then suggest the mode that fits."
           />
@@ -29,16 +28,11 @@ export function AirOrSea() {
             </Button>
           </div>
         </div>
-        <ol className="grid gap-4 sm:grid-cols-2">
-          {factors.map((f, i) => (
-            <FactorCard
-              key={f.title}
-              number={String(i + 1).padStart(2, "0")}
-              title={f.title}
-              text={f.text}
-            />
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {factors.map((f) => (
+            <FactorCard key={f.title} title={f.title} text={f.text} />
           ))}
-        </ol>
+        </ul>
       </Container>
     </section>
   );

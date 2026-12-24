@@ -20,7 +20,6 @@ export default function TrackPage() {
     <main id="main">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Track a shipment" }]}
-        eyebrow="Tracking"
         title="Where is my shipment?"
         intro="FlyHigh gives every client tracking and documentation support through to delivery. Ask the team and they'll tell you where your cargo is and what happens next."
         scene={<HeroScene scene="track" />}
