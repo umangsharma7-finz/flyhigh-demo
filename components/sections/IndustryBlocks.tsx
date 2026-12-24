@@ -3,7 +3,7 @@ import { industries, industryHref } from "@/lib/industries";
 
 /**
  * The three big industry blocks (scene side alternating) and the two "Also shipped"
- * cards. Shared by the homepage and /industries; only the heading level differs.
+ * cards. Used by /industries only: the homepage has IndustryRows, without boxes.
  */
 export function IndustryBlocks({ headingLevel }: { headingLevel: "h2" | "h3" }) {
   const featured = industries.filter((i) => i.featured);

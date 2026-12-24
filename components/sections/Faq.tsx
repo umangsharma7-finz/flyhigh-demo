@@ -6,7 +6,7 @@ import { homepageFaqs } from "@/lib/faq";
 
 export function Faq() {
   return (
-    <section className="mt-24">
+    <section className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading title="Questions people ask before a first shipment" />
         <div className="mt-8 max-w-3xl border-t border-line">

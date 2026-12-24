@@ -24,7 +24,10 @@ export default function Home() {
       <WhereWeShip />
       <Founder />
       <Faq />
-      <Cta />
+      {/* Same gap above the band as between the sections, which is wider here than on inner pages */}
+      <div className="lg:pt-8">
+        <Cta />
+      </div>
     </main>
   );
 }

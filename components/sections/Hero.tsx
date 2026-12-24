@@ -35,12 +35,9 @@ export function Hero() {
           <HeroPortScene className="aspect-[4/3] lg:aspect-[5/4]" />
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-4">
+        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 lg:grid-cols-4">
           {facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="border-line p-5 sm:p-6 [&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:[&:not(:last-child)]:border-r lg:[&:nth-child(-n+2)]:border-b-0"
-            >
+            <div key={fact.label}>
               <dt className="font-semibold">{fact.label}</dt>
               <dd className="mt-1 text-soft">{fact.text}</dd>
             </div>

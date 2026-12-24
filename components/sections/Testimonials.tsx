@@ -1,5 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { QuoteCard } from "@/components/ui/QuoteCard";
+import { ClientQuote } from "@/components/ui/ClientQuote";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonials } from "@/lib/testimonials";
 
@@ -7,12 +7,12 @@ const quotes = [testimonials.ameeth, testimonials.suchi];
 
 export function Testimonials() {
   return (
-    <section className="mt-24">
+    <section className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading title="What two clients said" />
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid gap-12">
           {quotes.map((q) => (
-            <QuoteCard key={q.name} name={q.name} quote={q.quote} />
+            <ClientQuote key={q.name} name={q.name} quote={q.quote} />
           ))}
         </div>
       </Container>

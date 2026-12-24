@@ -6,7 +6,7 @@ import { lanes } from "@/lib/lanes";
 
 export function WhereWeShip() {
   return (
-    <section className="mt-24">
+    <section className="mt-24 lg:mt-32">
       <Container className="grid items-center gap-8 lg:grid-cols-2">
         <LaneGlobe className="mx-auto aspect-square max-w-[520px]" />
         <div>

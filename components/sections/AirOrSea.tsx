@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { FactorCard } from "@/components/ui/FactorCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const factors = [
@@ -12,8 +11,8 @@ const factors = [
 
 export function AirOrSea() {
   return (
-    <section className="mt-24">
-      <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <section className="mt-24 lg:mt-32">
+      <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <SectionHeading
             title="Four things decide how your cargo travels"
@@ -28,9 +27,12 @@ export function AirOrSea() {
             </Button>
           </div>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
           {factors.map((f) => (
-            <FactorCard key={f.title} title={f.title} text={f.text} />
+            <li key={f.title} className="border-t border-line pt-5">
+              <h3 className="text-xl">{f.title}</h3>
+              <p className="mt-2 text-soft">{f.text}</p>
+            </li>
           ))}
         </ul>
       </Container>

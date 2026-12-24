@@ -48,22 +48,24 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, no src/ dir. n
 
 ## Homepage sections (top to bottom)
 1. Header: logo left (placeholder "FlyHigh" wordmark), links Services, Industries, Where we ship, About, Contact; "Get a quote" primary button right. Sticky, white-ish.
-2. Hero: big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right (placeholder); a row of 4 facts below (Formed, Pickup, Freight, Office), not styled as stats.
-3. Services: 6 white cards in a 3x2 grid, each with a flat illustration in a light-blue box (simple SVG: plane, ship, document + barrier, shelves, briefcase + passport, truck), h3, text, "Read more" link.
+2. Hero: big h1 over ~6 short lines on the left, intro paragraph, buttons "Get a quote" + "See the services"; 3D port scene on the right; a row of 4 facts below under one rule (Formed, Pickup, Freight, Office), no box, not styled as stats.
+3. Services: 6 rows in two columns (ServiceRow), a rule above each: flat illustration on the left, then h3, text, "Read more". The whole row is the link, with a white hover and focus background.
 4. Door to door: heading + intro, a wide 3D road scene (placeholder), then 5 step columns each with a top rule, bold "1. Pickup" title (a true sequence, so it keeps its numbers), text.
-5. Air or sea: heading + intro, a toggle (Air freight / Sea freight) and 4 factors.
-6. Industries: heading + intro, a scrolling marquee of client names, then 3 big industry blocks (h3, text, client count, client chips, link, 3D scene placeholder) and 2 smaller blocks under the line "We also ship auto parts, garments and merchandise.".
-7. Testimonials: 2 quote cards.
+5. Air or sea: heading + intro and two buttons on the left; 4 factors in two plain columns, a rule above each.
+6. Industries: heading + intro, a scrolling marquee of client names, then IndustryRows: 3 rows of 3D scene beside text (h3, text, client count, plain two-column list of names, link), and under a rule "We also ship auto parts, garments and merchandise." with 2 plain columns.
+7. Testimonials: 2 large plain quotes (ClientQuote), a rule above each, name on the left on desktop.
 8. Where we ship: heading, intro, 3 lanes, a link, map/3D placeholder.
-9. Founder: Warris Sayed card with heading "You deal with Warris Sayed", text, "Call" + "About FlyHigh" buttons, photo placeholder.
+9. Founder: portrait panel beside the heading "You deal with Warris Sayed", text, "Call" + "About FlyHigh" buttons. No outer box.
 10. FAQ: 6 questions as an accordion, "See all questions" link.
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "One forwarder for..." band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 20)
+## Current state (after step 21)
 All 23 pages of the reference are built. They matched it up to step 18; since step 20 the design rules take the site away from it on purpose. So the "Homepage only" and "#" rules above no longer apply; Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
+
+Homepage layout (step 21): no cards. Only the navy CTA band is boxed. Sections are 96px apart (128px from lg), thin `border-line` rules open each group or row. /industries still uses the old boxed IndustryBlocks until step 22: switch it to IndustryRows headingLevel="h2" there, then delete IndustryBlocks, IndustryBlock and ClientChip's chip (ClientMarquee still needs initials()).
 
 Things that are easy to break:
 - next.config has cacheComponents + partialPrefetching. The two [slug] pages export `ensureStatic = "navigation"` and await params at the top (no Suspense), so they prerender in full. proxy.ts rewrites unknown slugs to the 404 page so the first request gets status 404 with real HTML. Run `npx next typegen` after adding a route.

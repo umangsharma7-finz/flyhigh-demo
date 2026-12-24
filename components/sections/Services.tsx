@@ -9,7 +9,7 @@ import {
 } from "@/components/illustrations/ServiceIllustrations";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ServiceCard } from "@/components/ui/ServiceCard";
+import { ServiceRow } from "@/components/ui/ServiceRow";
 import { serviceHref, services } from "@/lib/services";
 
 const illustrations: Record<string, ReactNode> = {
@@ -23,12 +23,12 @@ const illustrations: Record<string, ReactNode> = {
 
 export function Services() {
   return (
-    <section id="services" className="mt-24">
+    <section id="services" className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading title="Six services that add up to one shipment" />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-12 lg:grid-cols-2">
           {services.map((s) => (
-            <ServiceCard
+            <ServiceRow
               key={s.slug}
               title={s.name}
               text={s.summary}
@@ -36,7 +36,7 @@ export function Services() {
               href={serviceHref(s.slug)}
             />
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
