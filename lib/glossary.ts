@@ -2,7 +2,7 @@
 export type GlossaryTerm = {
   term: string;
   definition: string;
-  /** Set on terms other pages link to: /resources/glossary#id. */
+  /** Set on terms other pages link to: /resources/glossary#id. It is the phrase used there, as a slug. */
   id?: string;
 };
 
@@ -23,16 +23,19 @@ export const glossary: GlossaryTerm[] = [
       "A sea shipment that shares a container with other shippers' goods. You pay for the space your cargo takes.",
   },
   {
+    id: "break-bulk",
     term: "Break bulk",
     definition:
       "Cargo that is too large or too heavy for a container and is loaded on the vessel as separate pieces.",
   },
   {
+    id: "inland-container-depots",
     term: "ICD (inland container depot)",
     definition:
       "A customs facility away from the port where containers are stuffed, destuffed, stored and cleared. It is often called a dry port.",
   },
   {
+    id: "stuffing-and-destuffing",
     term: "Stuffing and destuffing",
     definition: "Loading goods into a container, and unloading them from it.",
   },
@@ -41,6 +44,7 @@ export const glossary: GlossaryTerm[] = [
     definition: "A licensed agent who files import and export documents with customs for the shipper.",
   },
   {
+    id: "hs-code",
     term: "HS code",
     definition:
       "The international code that classifies a product for customs. The duty on a product depends on it.",
@@ -75,11 +79,25 @@ export const glossary: GlossaryTerm[] = [
       "One forwarder collects the goods from the sender and delivers them to the receiver, with freight and customs in between.",
   },
   {
+    id: "consignee",
     term: "Consignee",
     definition: "The person or company the shipment is delivered to.",
   },
   {
+    id: "hinterland",
     term: "Hinterland",
     definition: "The inland area served by a port or an airport.",
   },
 ];
+
+/** Address of a term's entry: glossaryHref("break bulk"). Fails the build if there is no such entry. */
+export function glossaryHref(phrase: string) {
+  const id = phrase.toLowerCase().replaceAll(" ", "-");
+  if (!glossary.some((g) => g.id === id)) throw new Error(`No glossary entry with id "${id}"`);
+  return `/resources/glossary#${id}`;
+}
+
+/** Text without the [brackets] that mark glossary links (see GlossaryText), e.g. for a meta description. */
+export function plainText(text: string) {
+  return text.replace(/[[\]]/g, "");
+}

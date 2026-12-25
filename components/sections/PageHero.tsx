@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 type PageHeroProps = {
   breadcrumb: { label: string; href?: string }[];
   title: string;
-  intro: string;
+  intro: ReactNode;
   /** A 3D scene. Leave out for text-only heroes (FAQ, glossary, legal). */
   scene?: ReactNode;
   /** Optional buttons under the intro. */

@@ -1,20 +1,15 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { TickList } from "@/components/ui/TickList";
 
-/** Light-blue panel listing what to send for a quote. */
+/** What to send for a quote: the one blue panel on a service page. */
 export function WhatToSend({ items }: { items: string[] }) {
   return (
-    <section className="mt-16">
+    <section className="mt-24">
       <Container>
-        <div className="rounded-3xl border border-line bg-blue-wash p-6 sm:p-10">
+        <div className="rounded-3xl bg-blue-wash p-6 sm:p-10">
           <h2 className="text-3xl sm:text-4xl">What to send us</h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {items.map((item) => (
-              <li key={item} className="rounded-xl bg-card p-5">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <TickList items={items} className="mt-4 grid gap-x-12 sm:grid-cols-2" />
           <Button href="/quote" className="mt-8">
             Get a quote
           </Button>

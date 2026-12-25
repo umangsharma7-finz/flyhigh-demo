@@ -1,7 +1,7 @@
 /*
  * The six services. Drives the homepage cards, the footer links and the
  * /services/[slug] pages. Page text is copied word for word from the reference
- * service pages; `summary` is the homepage card text from content.md.
+ * service pages, with [brackets] round terms that link to the glossary (GlossaryText); `summary` is the homepage card text from content.md.
  * Industry data lives in lib/industries.ts.
  */
 
@@ -60,8 +60,8 @@ export const services: Service[] = [
       "Sea freight is the economical way to move heavy, bulky or planned shipments. FlyHigh books guaranteed space with the major shipping lines.",
     scene: "sea",
     howItWorks: [
-      "You can take a full container of your own, in 20 foot or 40 foot, or share one and pay for the space you use. Cargo that does not fit in a container goes as break bulk or on special equipment.",
-      "We arrange the stuffing and destuffing of containers at ports and inland container depots, and the customs work at both ends. The same team then delivers to the consignee's door.",
+      "You can take a full container of your own, in 20 foot or 40 foot, or share one and pay for the space you use. Cargo that does not fit in a container goes as [break bulk], loaded on the ship as separate pieces, or on special equipment.",
+      "We arrange the loading and unloading of containers ([stuffing and destuffing]) at ports and [inland container depots], which are customs sites away from the port, and the customs work at both ends. The same team then delivers to the door of the [consignee], the person or company receiving the goods.",
     ],
     covered: [
       "Full container loads: 20 foot and 40 foot",
@@ -86,7 +86,7 @@ export const services: Service[] = [
       "Customs clearance is where most shipments get delayed. Our customs brokers handle the import and export paperwork and stay with it until it's released.",
     scene: "customs",
     howItWorks: [
-      "The work covers customs documentation, carting and receiving the goods, examination of the shipment, and the handling of stuffing and destuffing at ports, inland container depots and the customs warehouse.",
+      "The work covers customs documentation, carting and receiving the goods, examination of the shipment, and the loading and unloading of containers ([stuffing and destuffing]) at ports, [inland container depots] and the customs warehouse. Inland depots are customs sites away from the port.",
       "We clear consignments that come by sea, land and air. The aim is a shorter lead time and the correct duty paid, with compliance handled by people who do this work every day.",
     ],
     covered: [
@@ -98,7 +98,7 @@ export const services: Service[] = [
     ],
     sendUs: [
       "Commercial invoice and packing list",
-      "What the goods are, with the HS code if you have it",
+      "What the goods are, with the [HS code], the customs code for the product, if you have it",
       "Port or airport of arrival or departure",
       "Your import export code details",
     ],
@@ -112,14 +112,14 @@ export const services: Service[] = [
       "Warehousing for goods waiting on a vessel, an order or the rest of a consignment. FlyHigh arranges insured private storage with checks on every entry and exit.",
     scene: "warehouse",
     howItWorks: [
-      "There is also space at the inland container depots, for goods carted straight there. Storage and consolidation centres are placed to serve a wide range of industries.",
+      "There is also space at the [inland container depots], customs sites away from the port, for goods carted straight there. Storage and consolidation centres are placed to serve a wide range of industries.",
       "For goods that need it, warehousing can be part of a clean room or temperature-controlled supply chain. Tell us what the product needs and for how long.",
     ],
     covered: [
       "Insured private warehousing",
       "Storage at inland container depots",
       "Entry and exit checks on all goods",
-      "Consolidation before shipping",
+      "Small loads combined before shipping (consolidation)",
       "Clean room and temperature-controlled storage",
     ],
     sendUs: [
@@ -135,7 +135,7 @@ export const services: Service[] = [
     name: "ATA Carnet",
     summary: "Film, event and exhibition equipment out of India and back on one document.",
     intro:
-      "An ATA Carnet lets equipment leave India for a shoot, an event or an exhibition and come back without duty being paid at each border. FlyHigh clears carnet shipments for both import and export.",
+      "An [ATA Carnet] is a customs document that lets equipment leave India for a shoot, an event or an exhibition and come back without duty being paid at each border. FlyHigh clears carnet shipments for both import and export.",
     scene: "carnet",
     howItWorks: [
       "FlyHigh is on the panel of FICCI for obtaining the ATA Carnet for shipments going out of India. We prepare the carnet, move the equipment, and clear it out and back in.",
@@ -164,7 +164,7 @@ export const services: Service[] = [
       "Road transport covers a shipment's first and last legs. FlyHigh runs its own fleet of closed-body trucks and picks up round the clock.",
     scene: "road",
     howItWorks: [
-      "Air cargo that has been cleared by customs in the hinterland is carried to the international airport. Import cargo is carried from the point of discharge to inland destinations, with our overseas partner handling the other end.",
+      "Air cargo that has been cleared by customs in the [hinterland], the inland area an airport serves, is carried to the international airport. Import cargo is carried from the point of discharge, where it comes off the ship or plane, to inland destinations, with our overseas partner handling the other end.",
       "Add freight and clearance, and it's one door-to-door movement with one company answerable for it.",
     ],
     covered: [

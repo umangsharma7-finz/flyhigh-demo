@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { linkTextClasses } from "@/components/ui/TextLink";
+import { CarnetNote } from "@/components/ui/CarnetNote";
 import { HeroPortScene } from "@/components/three/HeroPortScene";
 
 const facts = [
@@ -45,13 +44,7 @@ export function Hero() {
             </div>
           ))}
         </dl>
-        <p className="mt-6 text-soft">
-          An{" "}
-          <Link href="/resources/glossary#ata-carnet" className={linkTextClasses}>
-            ATA Carnet
-          </Link>{" "}
-          is a customs document for goods that leave the country for a short time and come back.
-        </p>
+        <CarnetNote className="mt-6" />
       </Container>
     </section>
   );
