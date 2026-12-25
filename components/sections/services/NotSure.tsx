@@ -8,11 +8,11 @@ export function NotSure() {
     <SplitSection title="Not sure which you need?">
       <div className="max-w-[60ch] text-[1.125rem] text-soft">
         <p>
-          Tell us the goods, the two places and the date, and we&apos;ll suggest the mode that fits.
-          You don&apos;t have to pick a service first.
+          Four things decide how cargo travels: how urgent it is, what the goods are, where they
+          have to go, and the budget. You don&apos;t have to pick a service first.
         </p>
         <p className="mt-4">
-          <GlossaryText text="You can also hand us the whole movement [from pickup to delivery](/#door-to-door), with the same team at each step." />
+          <GlossaryText text="You can also hand us the whole shipment [from pickup to delivery](/#door-to-door), with one company answerable for it." />
         </p>
       </div>
       <TextLink href="/resources/faq" className="mt-3">

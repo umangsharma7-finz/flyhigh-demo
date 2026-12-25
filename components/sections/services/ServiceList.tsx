@@ -6,7 +6,7 @@ import { SplitSection } from "@/components/ui/SplitSection";
 import { getService, serviceGroups, serviceHref } from "@/lib/services";
 
 const notes: Record<string, ReactNode> = {
-  "Moving the goods": "Take one of these on its own, or a mix of them as one movement.",
+  "Moving the goods": "Take one of these on its own, or combine them for one shipment.",
   Customs: carnetNote,
 };
 

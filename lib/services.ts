@@ -7,6 +7,7 @@
  */
 
 import { whatsappHref } from "@/lib/contact";
+import { plainText } from "@/lib/glossary";
 import type { IndustrySlug } from "@/lib/industries";
 
 export type ServiceSceneKey = "air" | "sea" | "customs" | "warehouse" | "carnet" | "road";
@@ -237,4 +238,10 @@ export function quoteHref(service: Service) {
 /** WhatsApp with a first line about this service already typed. */
 export function serviceWhatsappHref(service: Service) {
   return whatsappHref(`Hello, I'd like to ask about ${service.inSentence}.`);
+}
+
+/** WhatsApp with the "What to send us" list typed as lines to fill in. */
+export function sendListWhatsappHref(service: Service) {
+  const lines = service.sendUs.map((item) => `${plainText(item)}: `);
+  return whatsappHref([`Hello, I'd like a quote for ${service.inSentence}.`, "", ...lines].join("\n"));
 }

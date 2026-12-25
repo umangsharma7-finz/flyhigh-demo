@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { TickList } from "@/components/ui/TickList";
-import { quoteHref, serviceWhatsappHref, type Service } from "@/lib/services";
+import { quoteHref, sendListWhatsappHref, type Service } from "@/lib/services";
 
 /** What to send for a quote: the one blue panel on a service page. */
 export function WhatToSend({ service }: { service: Service }) {
@@ -13,7 +13,7 @@ export function WhatToSend({ service }: { service: Service }) {
           <TickList items={service.sendUs} className="mt-4 grid gap-x-12 sm:grid-cols-2" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href={quoteHref(service)}>Get a quote</Button>
-            <Button href={serviceWhatsappHref(service)} variant="secondary" external>
+            <Button href={sendListWhatsappHref(service)} variant="secondary" external>
               Send it on WhatsApp
             </Button>
           </div>

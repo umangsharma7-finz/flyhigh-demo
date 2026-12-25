@@ -7,7 +7,7 @@ import { ServiceHero } from "@/components/sections/service/ServiceHero";
 import { WhatToSend } from "@/components/sections/service/WhatToSend";
 import { TickList } from "@/components/ui/TickList";
 import { plainText } from "@/lib/glossary";
-import { getService, serviceHref, services } from "@/lib/services";
+import { getService, quoteHref, serviceHref, services, serviceWhatsappHref } from "@/lib/services";
 import { pageMetadata } from "@/lib/site";
 
 export const ensureStatic = "navigation";
@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       />
       <WhatToSend service={service} />
       <RelatedLinks service={service} />
-      <Cta />
+      <Cta quoteHref={quoteHref(service)} whatsappHref={serviceWhatsappHref(service)} />
     </main>
   );
 }
