@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { NavLink } from "@/components/ui/NavLink";
 
 type MobileMenuProps = {
   links: { label: string; href: string }[];
@@ -66,14 +66,13 @@ export function MobileMenu({ links }: MobileMenuProps) {
           className="absolute top-[54px] right-0 w-[min(280px,calc(100vw-40px))] rounded-2xl border border-line bg-card p-2 shadow-xl"
         >
           {links.map(({ label, href }) => (
-            <Link
+            <NavLink
               key={label}
               href={href}
+              label={label}
               onClick={close}
               className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium hover:bg-blue-wash"
-            >
-              {label}
-            </Link>
+            />
           ))}
           <a
             href="tel:+919322627766"

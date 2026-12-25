@@ -13,7 +13,7 @@ const steps = [
 
 export function DoorToDoor() {
   return (
-    <section className="mt-24 lg:mt-32">
+    <section id="door-to-door" className="mt-24 lg:mt-32">
       <Container>
         <SectionHeading
           title="One company answerable from pickup to delivery"

@@ -1,25 +1,8 @@
-import type { ReactNode } from "react";
-import {
-  CarnetIllustration,
-  CustomsIllustration,
-  PlaneIllustration,
-  ShipIllustration,
-  TruckIllustration,
-  WarehouseIllustration,
-} from "@/components/illustrations/ServiceIllustrations";
+import { serviceIllustrations } from "@/components/illustrations/ServiceIllustrations";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceRow } from "@/components/ui/ServiceRow";
 import { serviceHref, services } from "@/lib/services";
-
-const illustrations: Record<string, ReactNode> = {
-  air: <PlaneIllustration />,
-  sea: <ShipIllustration />,
-  customs: <CustomsIllustration />,
-  warehouse: <WarehouseIllustration />,
-  carnet: <CarnetIllustration />,
-  road: <TruckIllustration />,
-};
 
 export function Services() {
   return (
@@ -32,7 +15,7 @@ export function Services() {
               key={s.slug}
               title={s.name}
               text={s.summary}
-              illustration={illustrations[s.slug]}
+              illustration={serviceIllustrations[s.slug]}
               href={serviceHref(s.slug)}
             />
           ))}

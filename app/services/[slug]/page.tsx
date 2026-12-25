@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         paragraphs={service.howItWorks}
         aside={{ title: "What is covered", content: <TickList items={service.covered} className="mt-4" /> }}
       />
-      <WhatToSend items={service.sendUs} />
+      <WhatToSend service={service} />
       <RelatedLinks service={service} />
       <Cta />
     </main>

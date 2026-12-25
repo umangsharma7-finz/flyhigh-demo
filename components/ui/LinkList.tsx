@@ -2,18 +2,18 @@ import Link from "next/link";
 import { linkTextClasses } from "@/components/ui/TextLink";
 
 type LinkListProps = {
-  items: { href: string; title: string; text?: string }[];
+  items: { href: string; title: string; text?: string; note?: string }[];
   className?: string;
 };
 
 /**
- * Links as a ruled list, no boxes: a darker rule opens it, pale ones separate the rows.
+ * Links as a ruled list, no boxes: pale rules between the rows. The section around it draws the opening rule.
  * The whole row is the link; its hover area reaches 12px past the text on both sides.
  */
 export function LinkList({ items, className = "" }: LinkListProps) {
   return (
-    <ul className={`divide-y divide-line border-t border-rule ${className}`}>
-      {items.map(({ href, title, text }) => (
+    <ul className={`divide-y divide-line ${className}`}>
+      {items.map(({ href, title, text, note }) => (
         <li key={href} className="py-1">
           <Link
             href={href}
@@ -21,6 +21,7 @@ export function LinkList({ items, className = "" }: LinkListProps) {
           >
             <span className={`text-lg group-hover:text-navy-ink ${linkTextClasses}`}>{title}</span>
             {text && <span className="mt-1 block text-soft">{text}</span>}
+            {note && <span className="mt-1 block text-[14px] text-soft">{note}</span>}
           </Link>
         </li>
       ))}

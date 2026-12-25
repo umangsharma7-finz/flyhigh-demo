@@ -60,16 +60,18 @@ Next.js 16 (App Router) in THIS folder, TypeScript, Tailwind CSS, motion (only f
 11. CTA: "Tell us what has to move" with "Get a quote" + "WhatsApp" buttons.
 12. Footer (dark navy): "One forwarder for..." band with service links and a 3D placeholder, then company info, link columns (Services, Industries, Company), copyright, phone, email, Privacy, Terms.
 
-## Current state (after step 22a)
+## Current state (after step 22a-2)
 All 23 pages of the reference are built. They matched it up to step 18; since step 20 the design rules take the site away from it on purpose. So the "Homepage only" and "#" rules above no longer apply; Every page is fully static (`npm run build` shows ○), unknown URLs return a real 404 with app/not-found.tsx, and no `href="#"` is left except the skip link to #main.
 
 Pages: / · /services + 6 /services/[slug] (air, sea, customs, warehouse, carnet, road) · /industries + 5 /industries/[slug] (films-entertainment, engineering, pharmaceuticals, automotive, apparel-textiles) · /routes · /about · /contact · /quote · /track · /resources/faq · /resources/glossary · /legal/privacy · /legal/terms.
 
 Homepage layout (steps 21 to 21d): no cards. Only the navy CTA band is boxed. Sections are 96px apart (128px from lg), a darker `border-rule` rule opens each group and pale `border-line` rules separate the rows inside it. The gap between industry rows must stay clearly smaller than the gap between sections. The CTA heading (48px) is larger than the footer band heading (36px) on every page. /industries still uses the old boxed IndustryBlocks until step 22: switch it to IndustryRows headingLevel="h2" there, then delete IndustryBlocks, IndustryBlock and ClientChip. The homepage has no client marquee any more; /industries still shows it: delete ClientMarquee, its CSS in globals.css, clientLogos and allClients there too.
 
-Service pages (step 22a): no cards either. /services is ruled rows (ServiceList). /services/[slug] is hero, DetailSection with `plainAside` (a top rule instead of a card), one blue "What to send us" panel (WhatToSend), RelatedLinks ("Who uses it" beside "Other services", both a ruled LinkList), then the CTA. Inner-page h2s are 36px, small h2/h3s 24px, link rows 18px. The other inner pages (industries, about, contact, routes, glossary) still have cards: DetailSection without `plainAside`, LinkCardSection and the rest go in a later part of step 22.
+Service pages (steps 22a, 22a-2): no cards either. Every section is a SplitSection (components/ui): a `border-rule` rule, h2 on the left with an optional note, its list on the right. /services: three groups (serviceGroups in lib/services.ts) of ServiceRows with drawings, then NotSure. /services/[slug]: hero, DetailSection with `plainAside`, one blue "What to send us" panel, "Who uses it" and "Other services" (RelatedLinks, LinkList), CTA. Inner-page h2s are 36px, h3s 24px, link rows 18px. Client names under "Who uses it" are clients of that industry: never write that they used the service. The other inner pages (industries, about, contact, routes, glossary) still have cards: DetailSection without `plainAside`, LinkCardSection and the rest go in a later part of step 22.
 
-Jargon: explain a term in plain words the first time it appears on a page. In lib/services.ts, `[break bulk]` in square brackets becomes a glossary link (GlossaryText); use `plainText()` where markup cannot go, such as meta descriptions. `glossaryHref()` in lib/glossary.ts throws when the glossary has no such entry, so a wrong term fails the build. CarnetNote is the one-line ATA Carnet explanation.
+Asking for a quote: service pages link to /quote?service=<slug> (quoteHref) and to WhatsApp with a typed first line (serviceWhatsappHref). QuoteForm reads the address in the browser only, so /quote stays static. The main menu marks the current section (NavLink).
+
+Jargon: explain a term in plain words the first time it appears on a page. In lib/services.ts, `[break bulk]` in square brackets becomes a glossary link and `[sea freight](/services/sea)` a page link (GlossaryText); use `plainText()` where markup cannot go, such as meta descriptions. `glossaryHref()` in lib/glossary.ts throws when the glossary has no such entry, so a wrong term fails the build. CarnetNote is the one-line ATA Carnet explanation.
 
 Customs wording, everywhere: FlyHigh "arranges" customs at both ends; its partners clear at the destination.
 
@@ -128,7 +130,7 @@ Not 3D: the service and about-page drawings are hand-drawn SVGs (components/illu
 ### Code layout
 - app/: one folder per route (page.tsx + metadata), plus layout.tsx (header, footer, fonts, skip link), not-found.tsx, robots.ts, sitemap.ts, icon/apple-icon/opengraph-image.tsx. proxy.ts at the root.
 - components/sections/: page sections. Shared across pages: PageHero, DetailSection, LinkCardSection, InfoColumns, IndustryBlocks, LegalPage, Cta, Header, Footer. Page-specific ones sit in subfolders (service/, services/, industry/, about/, contact/, quote/, routes/).
-- components/ui/: small shared pieces (Button, Container, SectionHeading, Card classes, TextLink, LinkList, GlossaryText, CarnetNote, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
+- components/ui/: small shared pieces (Button, Container, SectionHeading, Card classes, TextLink, LinkList, GlossaryText, CarnetNote, SplitSection, NavLink, TickList, Breadcrumb, ScenePlaceholder, Portrait, MobileMenu, FaqItem, cards and chips).
 - components/three/: the 3D foundation and scenes (see "3D scenes" above).
 - components/illustrations/: the flat SVG drawings.
 - lib/: all data and settings: services.ts, industries.ts, testimonials.ts, lanes.ts, faq.ts, glossary.ts, contact.ts (phone, email, WhatsApp and Maps links), site.ts (URL, SEO), brandImage.tsx (icon and share-image drawing).

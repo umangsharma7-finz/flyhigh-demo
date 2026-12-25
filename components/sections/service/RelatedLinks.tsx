@@ -1,33 +1,42 @@
-import { CarnetNote } from "@/components/ui/CarnetNote";
-import { Container } from "@/components/ui/Container";
+import { carnetNote } from "@/components/ui/CarnetNote";
 import { LinkList } from "@/components/ui/LinkList";
+import { SplitSection } from "@/components/ui/SplitSection";
 import { getIndustry, industryHref } from "@/lib/industries";
 import { serviceHref, services, type Service } from "@/lib/services";
 
-const headingClasses = "text-3xl sm:text-4xl";
+/** Names belong to the industry, not to this service: the data does not say who used what. */
+function clientsNote(clients: string[]) {
+  if (clients.length === 0) return undefined;
+  const [a, b, c] = clients;
+  return `Clients in this industry include ${a}, ${b} and ${c}.`;
+}
 
-/** The two ruled link lists at the end of a service page, on the same columns as "How it works". */
+/** The two ruled link lists at the end of a service page. */
 export function RelatedLinks({ service }: { service: Service }) {
   const usedBy = service.usedBy.map((slug) => getIndustry(slug)!);
   const others = services.filter((s) => s.slug !== service.slug);
+  // The carnet is explained beside the list that names it first.
+  const filmFirst = service.usedBy.includes("films-entertainment");
+  const isCarnet = service.slug === "carnet";
   return (
-    <div className="mt-24">
-      <Container>
-        <div className="grid gap-x-16 gap-y-16 lg:grid-cols-[1.2fr_1fr]">
-          <section>
-            <h2 className={headingClasses}>Who uses it</h2>
-            <LinkList
-              className="mt-6"
-              items={usedBy.map((i) => ({ href: industryHref(i.slug), title: i.name, text: i.summary }))}
-            />
-          </section>
-          <section>
-            <h2 className={headingClasses}>Other services</h2>
-            <LinkList className="mt-6" items={others.map((s) => ({ href: serviceHref(s.slug), title: s.name }))} />
-          </section>
-        </div>
-        {service.slug !== "carnet" && <CarnetNote className="mt-8" />}
-      </Container>
-    </div>
+    <>
+      <SplitSection title="Who uses it" note={filmFirst && !isCarnet && carnetNote}>
+        <LinkList
+          className="-mt-4"
+          items={usedBy.map((i) => ({
+            href: industryHref(i.slug),
+            title: i.name,
+            text: i.summary,
+            note: clientsNote(i.clients),
+          }))}
+        />
+      </SplitSection>
+      <SplitSection title="Other services" note={!filmFirst && carnetNote}>
+        <LinkList
+          className="-mt-4"
+          items={others.map((s) => ({ href: serviceHref(s.slug), title: s.name, text: s.summary }))}
+        />
+      </SplitSection>
+    </>
   );
 }

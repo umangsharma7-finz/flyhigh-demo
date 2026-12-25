@@ -12,7 +12,7 @@ type DetailSectionProps = {
   side?: ReactNode;
   /** Column split. Defaults to 1.2fr / 1fr; /routes uses two equal columns. */
   gridClassName?: string;
-  /** Aside as a plain column under a rule instead of a card (service pages; the rest follow in step 22). */
+  /** Both columns plain, each under a rule, instead of a card on the right (service pages; the rest follow in step 22). */
   plainAside?: boolean;
   /** Space above the section. */
   className?: string;
@@ -35,17 +35,21 @@ export function DetailSection({
   return (
     <section className={className}>
       <Container className={`grid gap-10 ${gridClassName}`}>
-        <div>
+        <div className={plainAside ? "border-t border-rule pt-6" : ""}>
           <h2 className="text-3xl sm:text-4xl">{title}</h2>
           {paragraphs.map((para) => (
-            <p key={para} className="mt-5 max-w-[65ch] text-lg text-soft">
+            <p key={para} className="mt-5 max-w-[65ch] text-[1.125rem] text-soft">
               <GlossaryText text={para} />
             </p>
           ))}
         </div>
         {aside && (
           <div className={plainAside ? "border-t border-rule pt-6" : `${cardClasses} p-6 sm:p-8`}>
-            <h2 className="text-2xl">{aside.title}</h2>
+            {plainAside ? (
+              <h3 className="text-2xl">{aside.title}</h3>
+            ) : (
+              <h2 className="text-2xl">{aside.title}</h2>
+            )}
             {aside.content}
           </div>
         )}

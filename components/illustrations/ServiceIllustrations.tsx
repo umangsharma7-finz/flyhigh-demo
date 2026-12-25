@@ -238,3 +238,13 @@ export function TruckIllustration() {
     </Motif>
   );
 }
+
+/** The drawing of each service, by slug (homepage and /services). */
+export const serviceIllustrations: Record<string, ReactNode> = {
+  air: <PlaneIllustration />,
+  sea: <ShipIllustration />,
+  customs: <CustomsIllustration />,
+  warehouse: <WarehouseIllustration />,
+  carnet: <CarnetIllustration />,
+  road: <TruckIllustration />,
+};

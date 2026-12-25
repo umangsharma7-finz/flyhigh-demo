@@ -97,7 +97,7 @@ export function glossaryHref(phrase: string) {
   return `/resources/glossary#${id}`;
 }
 
-/** Text without the [brackets] that mark glossary links (see GlossaryText), e.g. for a meta description. */
+/** Text without the link markup of GlossaryText, e.g. for a meta description. */
 export function plainText(text: string) {
-  return text.replace(/[[\]]/g, "");
+  return text.replace(/\[(.+?)\](\(.+?\))?/g, "$1");
 }

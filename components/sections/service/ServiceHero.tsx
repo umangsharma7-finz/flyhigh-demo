@@ -2,7 +2,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { GlossaryText } from "@/components/ui/GlossaryText";
 import { HeroScene } from "@/components/three/HeroScene";
-import type { Service } from "@/lib/services";
+import { quoteHref, serviceWhatsappHref, type Service } from "@/lib/services";
 
 export function ServiceHero({ service }: { service: Service }) {
   return (
@@ -12,14 +12,14 @@ export function ServiceHero({ service }: { service: Service }) {
         { label: "Services", href: "/services" },
         { label: service.name },
       ]}
-      title={service.name}
+      title={service.heading}
       intro={<GlossaryText text={service.intro} />}
       scene={<HeroScene scene={service.scene} />}
       actions={
         <>
-          <Button href="/quote">Get a quote</Button>
-          <Button href="/contact" variant="secondary">
-            Contact details
+          <Button href={quoteHref(service)}>Get a quote</Button>
+          <Button href={serviceWhatsappHref(service)} variant="secondary" external>
+            Ask on WhatsApp
           </Button>
         </>
       }

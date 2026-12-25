@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MobileMenu } from "@/components/ui/MobileMenu";
+import { NavLink } from "@/components/ui/NavLink";
 import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 
 const links = [
@@ -27,13 +28,12 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {links.map(({ label, href }) => (
-            <Link
+            <NavLink
               key={label}
               href={href}
-              className="rounded-lg px-3 py-3 text-[15px] font-medium text-ink hover:bg-blue-wash"
-            >
-              {label}
-            </Link>
+              label={label}
+              className="rounded-lg px-3 py-3 text-[15px] font-medium hover:bg-blue-wash"
+            />
           ))}
         </nav>
 

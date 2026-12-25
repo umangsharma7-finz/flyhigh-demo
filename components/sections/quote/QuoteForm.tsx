@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type MouseEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type ChangeEvent, type MouseEvent } from "react";
 import { cardClasses } from "@/components/ui/Card";
 import { mailtoHref, whatsappHref } from "@/lib/contact";
-import { services } from "@/lib/services";
+import { plainText } from "@/lib/glossary";
+import { getService, services } from "@/lib/services";
 
 /*
  * The quote form, as on the reference: nothing is posted anywhere. The two
@@ -15,7 +16,13 @@ import { services } from "@/lib/services";
  * with Tab and opened with Enter, sending an empty request. Here, using a
  * faded link shows a message under each missing field and moves focus to
  * the first one instead.
+ *
+ * Service pages link here as /quote?service=air: that service starts out chosen.
  */
+
+/** ?service= from the address, read in the browser only, so /quote stays a static page. */
+const noSubscribe = () => () => {};
+const readServiceParam = () => new URLSearchParams(window.location.search).get("service") ?? "";
 
 type Values = {
   name: string;
@@ -79,7 +86,11 @@ const sendBase =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border-[1.5px] px-[22px] text-base font-semibold transition-colors active:translate-y-px";
 
 export function QuoteForm() {
-  const [values, setValues] = useState<Values>(empty);
+  const fromLink = getService(useSyncExternalStore(noSubscribe, readServiceParam, () => ""));
+  const [typed, setValues] = useState<Omit<Values, "service"> & { service?: string }>({ ...empty, service: undefined });
+  // The linked service counts until the visitor picks another one.
+  const values: Values = { ...typed, service: typed.service ?? fromLink?.name ?? "" };
+  const chosen = services.find((s) => s.name === values.service);
   // Messages only appear once someone has tried to send an incomplete form.
   const [showErrors, setShowErrors] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -89,7 +100,7 @@ export function QuoteForm() {
   const message = buildMessage(values);
 
   const set = (field: Field) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setValues({ ...values, [field]: e.target.value });
+    setValues({ ...typed, [field]: e.target.value });
 
   /** Stop an incomplete send, show the messages and focus the first missing field. */
   const guard = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -157,6 +168,17 @@ export function QuoteForm() {
           </select>
         </div>
       </div>
+      {chosen && (
+        <div className="rounded-[10px] bg-blue-wash px-4 py-3 text-[14px]">
+          <p className="font-semibold">What we need to know for {chosen.inSentence}</p>
+          <ul className="mt-1 divide-y divide-rule/40">
+            {chosen.sendUs.map((item) => (
+              <li key={item} className="py-1.5">{plainText(item)}</li>
+            ))}
+          </ul>
+          <p className="mt-1 text-soft">Use &ldquo;Anything else&rdquo; for whatever has no field of its own.</p>
+        </div>
+      )}
       <div>
         <label className={labelClasses} htmlFor="q-goods">What are the goods?</label>
         <input {...fieldProps("goods")} required />
